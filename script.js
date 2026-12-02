@@ -55,20 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ===== Listes dépliables =====
   const mobileQuery = window.matchMedia('(max-width: 899px)');
-  const shortScreenQuery = window.matchMedia('(max-height: 700px)');
-  const aboutDisclosures = document.querySelectorAll('.about__disclosure');
 
-  function syncAboutDisclosures() {
-    const target = document.getElementById(window.location.hash.slice(1));
-    aboutDisclosures.forEach(disclosure => {
-      const compact = mobileQuery.matches || (shortScreenQuery.matches && disclosure.classList.contains('about__identity'));
-      disclosure.open = !compact || disclosure.contains(target);
-    });
-  }
-
-  mobileQuery.addEventListener('change', syncAboutDisclosures);
-  shortScreenQuery.addEventListener('change', syncAboutDisclosures);
-  syncAboutDisclosures();
 
   // Index + détail : un seul service affiché à la fois
   document.querySelectorAll('[data-browser]').forEach(list => {
