@@ -168,7 +168,7 @@ h3 { font-size: var(--t-h3); font-weight: 600; line-height: 1.2; }
 
 @media (min-width: 900px) {
   html { scroll-snap-type: y proximity; }
-  .panel, .hero, .page-hero, .about-section, .services, .band:not(.clim-quote) { scroll-snap-align: start; }
+  .panel, .hero, .page-hero, .about-section, .services, .photo-section, .band:not(.clim-quote) { scroll-snap-align: start; }
 }
 
 .section {
@@ -747,8 +747,24 @@ a.rail__value:hover { color: var(--signal); }
 .js .kpi:not(.visible) .kpi__gauge span { transform: scaleX(0); }
 .kpi p:last-child { margin-top: 0.375rem; color: var(--fg-2); }
 
+/* ===== Sections illustrées ===== */
+.photo-section {
+  --t-intro: max(16px, 1.1875rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  scroll-margin-top: var(--nav-h);
+}
+.photo-section__layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.photo-section__summary { max-width: 52ch; margin-top: var(--gap); font-size: var(--t-intro); }
+.photo-section__image { width: 100%; height: auto; }
+
 /* ===== Méthodologie ===== */
 .steps {
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1221,17 +1237,15 @@ html[lang="en"] .quote::before { content: "“"; }
 }
 
 .statement__big {
-  max-width: 62rem;
   font-stretch: 110%;
   font-weight: 600;
-  font-size: var(--t-h2);
-  line-height: 1.1;
+  font-size: var(--t-lead);
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 .statement__small {
-  max-width: 50rem;
-  margin-top: 2rem;
-  padding-top: 1.25rem;
+  margin-top: var(--gap);
+  padding-top: var(--gap);
   border-top: 1px solid var(--rule-strong);
   font-size: var(--t-intro);
   line-height: 1.45;
@@ -1397,7 +1411,7 @@ html[lang="en"] .quote::before { content: "“"; }
   .clim-quote .band__actions .btn { flex: 0 1 auto; padding-inline: 1.25rem; }
 }
 @media (max-width: 759px) {
-  .clim-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .photo-section__layout, .clim-hero__grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 599px) {
   .services__grid, .clim-services__grid { grid-template-columns: minmax(0, 1fr); }
