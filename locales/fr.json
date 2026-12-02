@@ -117,6 +117,7 @@
   "cta.title": "En<span class=\"text--accent\">vie</span> de performance ?",
   "cta.desc": "Contactez-nous dès aujourd'hui pour un devis gratuit et personnalisé. Présents au Sénégal et en France.",
   "cta.btn": "Nous contacter",
+  "cta.photo.alt": "Échange autour d’un tableau de bord de maintenance",
 
   "faq.tag": "FAQ",
   "faq.title": "Questions fréquentes",
@@ -254,6 +255,7 @@
   "mm.tools.heading": "Nos principaux outils et solutions",
   "mm.tools.conclusion": "Notre approche repose sur la combinaison de méthodes rigoureuses, d'outils digitaux performants et d'une expertise terrain afin d'améliorer durablement la fiabilité, la sécurité et la performance des installations de nos clients.",
   "mm.closing": "Faites confiance à IMMEIT pour optimiser vos activités de maintenance, améliorer la disponibilité de vos équipements et renforcer durablement la performance de votre entreprise. Ensemble, construisons des solutions adaptées à vos enjeux industriels et tertiaires.",
+  "mm.closing.photo.alt": "Techniciens devant les écrans d’une salle de supervision",
 
   "clim.meta.title": "Climatisation résidentielle et tertiaire | IMMEIT",
   "clim.meta.description": "Vente, installation, entretien et dépannage de climatiseurs pour logements, bureaux et commerces à Dakar et à Paris. Devis gratuit avec IMMEIT.",

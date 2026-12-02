@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=55">
+  <link rel="stylesheet" href="/style.css?v=56">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
   <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
@@ -444,11 +444,10 @@
     </div>
   </div>
   <div class="services__grid">
-    <a class="svc on-ink" href="/methodes-maintenance.html">
+    <a class="svc svc--maintenance on-ink" href="/methodes-maintenance.html">
       <picture>
-        <source media="(max-width: 760px)" srcset="/img/engrenages-860.webp" type="image/webp">
-        <source srcset="/img/engrenages.webp" type="image/webp">
-        <img src="/img/engrenages.jpg" alt="" width="1536" height="1024" loading="lazy">
+        <source media="(max-width: 760px)" srcset="/img/atelier-maintenance-768.webp" type="image/webp">
+        <img src="/img/atelier-maintenance.webp" alt="" width="1280" height="853" loading="lazy" decoding="async">
       </picture>
       <span class="svc__body">
         <span class="svc__tags" data-i18n="services.card1.tags">Audit · AMDEC · GMAO · KPI · HSE</span>
@@ -458,9 +457,7 @@
     </a>
     <a class="svc svc--climatisation on-ink" href="/climatisation.html">
       <picture>
-        <img src="/img/climatisation/installation.webp"
-             srcset="/img/climatisation/installation-640.webp 640w, /img/climatisation/installation.webp 1024w"
-             sizes="(max-width: 899px) 100vw, 50vw" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="/img/climatisation/intervention.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
       </picture>
       <span class="svc__body">
         <span class="svc__tags" data-i18n="services.card2.tags">Résidentiel · Tertiaire</span>
@@ -636,10 +633,10 @@
       <a href="#contact" class="btn btn--dark"><span data-i18n="cta.btn">Nous contacter</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
     </div>
   </div>
-  <picture class="band__media">
-    <source srcset="/img/hero-usine.webp" type="image/webp">
-    <img src="/img/hero-usine.jpg" alt="" width="1536" height="864" loading="lazy">
-  </picture>
+  <div class="band__media">
+    <img src="/img/atelier-collaboration.webp" width="1280" height="853" loading="lazy" decoding="async"
+         alt="Échange autour d’un tableau de bord de maintenance" data-i18n="cta.photo.alt" data-i18n-attr="alt">
+  </div>
 </section>
 
 <section class="panel panel--alt" id="faq">
