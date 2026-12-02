@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=56">
+  <link rel="stylesheet" href="/style.css?v=57">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
   <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
@@ -624,17 +624,17 @@
   </div>
 </section>
 
-<section class="band panel">
-  <div class="band__content reveal">
-    <p class="band__eyebrow" data-i18n="why.cta.title">Prêt à collaborer avec IMMEIT ?</p>
-    <h2 class="band__title" data-i18n="cta.title">En<span class="text--accent">vie</span> de performance ?</h2>
-    <p class="band__text" data-i18n="cta.desc">Contactez-nous dès aujourd'hui pour un devis gratuit et personnalisé. Présents au Sénégal et en France.</p>
-    <div class="band__actions">
-      <a href="#contact" class="btn btn--dark"><span data-i18n="cta.btn">Nous contacter</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+<section class="band" id="collaboration" aria-labelledby="collaboration-title">
+  <div class="container band__layout">
+    <div class="reveal">
+      <p class="band__eyebrow" data-i18n="why.cta.title">Prêt à collaborer avec IMMEIT ?</p>
+      <h2 class="band__title" id="collaboration-title" data-i18n="cta.title">En<span class="text--accent">vie</span> de performance ?</h2>
+      <p class="band__text" data-i18n="cta.desc">Contactez-nous dès aujourd'hui pour un devis gratuit et personnalisé. Présents au Sénégal et en France.</p>
+      <div class="band__actions">
+        <a href="#contact" class="btn btn--dark"><span data-i18n="cta.btn">Nous contacter</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
     </div>
-  </div>
-  <div class="band__media">
-    <img src="/img/atelier-collaboration.webp" width="1280" height="853" loading="lazy" decoding="async"
+    <img class="band__media" src="/img/atelier-collaboration.webp" width="1280" height="853" loading="lazy" decoding="async"
          alt="Échange autour d’un tableau de bord de maintenance" data-i18n="cta.photo.alt" data-i18n-attr="alt">
   </div>
 </section>
