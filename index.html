@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=58">
+  <link rel="stylesheet" href="/style.css?v=59">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
   <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
@@ -383,54 +383,64 @@
   </div>
 </section>
 
-<section class="panel" id="about">
-  <div class="container panel__inner">
-    <p class="section__tag"><span class="section__num">01</span><span data-i18n="about.tag">Qui sommes-nous ?</span></p>
-    <div class="section__head reveal">
-      <h2 class="section__title" data-i18n="about.title">Expert en méthodes maintenance &amp; performance industrielle</h2>
-    </div>
-    <div class="about" data-compact>
-    <div class="about__main">
-      <p class="section__text about__claim reveal" data-i18n="about.p4">IMMEIT : Votre partenaire en maintenance, fiabilité et performance industrielle.</p>
-      <div class="about__text reveal">
-        <div class="acc"><div class="acc__head about__more"><h3 data-i18n="about.more.intro">Présentation</h3></div><p class="acc__body intro" data-i18n="about.p1">IMMEIT est une société spécialisée dans les méthodes de maintenance, la performance industrielle, la fiabilisation des équipements, la digitalisation des processus de maintenance et la climatisation.</p></div>
-        <div class="about__cols">
-          <div class="acc"><div class="acc__head about__more"><h3 data-i18n="about.more.approach">Notre accompagnement</h3></div><p class="acc__body" data-i18n="about.p2">Nous accompagnons les entreprises industrielles et tertiaires dans l'optimisation de leurs performances grâce à des solutions adaptées visant à améliorer la disponibilité, la fiabilité, la sécurité et la productivité de leurs installations.</p></div>
-          <div class="acc"><div class="acc__head about__more"><h3 data-i18n="about.more.history">Notre parcours</h3></div><p class="acc__body" data-i18n="about.p3">Fondée en 2024 par Yelli NIANG, IMMEIT s'appuie sur une expertise développée au sein de grands groupes industriels tels que Renault Group, Stellantis, Safran, SNCF, Keolis, Air Liquide, SUEZ et ICM Ingénierie, où son fondateur a occupé des fonctions d'ingénieur méthodes puis de responsable méthodes et performance industrielle.</p></div>
-        </div>
+<section class="about-section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about__overview">
+      <div>
+        <p class="section__tag"><span class="section__num">01</span><span data-i18n="about.tag">Qui sommes-nous ?</span></p>
+        <h2 class="section__title about__title" id="about-title" data-i18n="about.title">Expert en méthodes maintenance <span>&amp;&nbsp;performance industrielle</span></h2>
+        <p class="intro" data-i18n="about.p1">IMMEIT est une société spécialisée dans les méthodes de maintenance, la performance industrielle, la fiabilisation des équipements, la digitalisation des processus de maintenance et la climatisation.</p>
+        <p class="about__detail" data-i18n="about.p2">Nous accompagnons les entreprises industrielles et tertiaires dans l'optimisation de leurs performances grâce à des solutions adaptées visant à améliorer la disponibilité, la fiabilité, la sécurité et la productivité de leurs installations.</p>
+        <p class="about__claim" data-i18n="about.p4">Votre partenaire en maintenance, fiabilité et performance industrielle.</p>
       </div>
-    </div>
-      <aside class="sheet acc reveal">
-        <div class="sheet__head acc__head"><span data-i18n="about.sheet.title">Cartouche</span><span>IMMEIT</span></div>
-        <div class="acc__body">
-          <div class="sheet__brand">
-            <picture><source srcset="/logo-immeit.webp" type="image/webp"><img src="/logo-immeit.jpeg" alt="Logo IMMEIT" width="60" height="60" loading="lazy"></picture>
-            <span data-i18n="nav.tagline">Installation, Méthodes et Maintenance<br>des Equipements Industriels et Tertiaires</span>
-          </div>
-          <dl class="sheet__grid">
-            <div class="sheet__cell"><dt data-i18n="about.sheet.founded.k">Fondée en</dt><dd data-i18n="about.sheet.founded.v">2024, par Yelli NIANG</dd></div>
-            <div class="sheet__cell"><dt data-i18n="about.sheet.office.k">Bureau</dt><dd data-i18n="about.sheet.office.v">Paris, France</dd></div>
-            <div class="sheet__cell sheet__cell--full"><dt data-i18n="about.sheet.hq.k">Siège social</dt><dd data-i18n="about.sheet.hq.v">Cité Safco Niacoulrab, Villa N°40<br />11515 Keur Massar, Dakar – Sénégal</dd></div>
-            <div class="sheet__cell sheet__cell--full"><dt data-i18n="about.sheet.area.k">Interventions</dt><dd data-i18n="about.sheet.area.v">Sénégal, France, Mali, Côte d'Ivoire</dd></div>
-            <div class="sheet__cell sheet__cell--third"><dt data-i18n="hero.stat1.label">Clients accompagnés</dt><dd>2+</dd></div>
-            <div class="sheet__cell sheet__cell--third"><dt data-i18n="hero.stat2.label">Collaborateurs</dt><dd>5</dd></div>
-            <div class="sheet__cell sheet__cell--third"><dt data-i18n="hero.stat3.label">Domaines d'expertise</dt><dd>5+</dd></div>
-          </dl>
+      <aside class="sheet" aria-labelledby="about-identity-title">
+        <h3 class="sheet__head" id="about-identity-title" data-i18n="about.sheet.title">Identité IMMEIT</h3>
+        <div class="sheet__brand">
+          <picture><source srcset="/logo-immeit.webp" type="image/webp"><img src="/logo-immeit.jpeg" alt="" width="60" height="60" loading="lazy"></picture>
+          <span data-i18n="nav.tagline">Installation, Méthodes et Maintenance<br>des Equipements Industriels et Tertiaires</span>
         </div>
+        <dl class="sheet__grid">
+          <div class="sheet__cell"><dt data-i18n="about.sheet.founded.k">Fondation</dt><dd data-i18n="about.sheet.founded.v">2024, par Yelli NIANG</dd></div>
+          <div class="sheet__cell"><dt data-i18n="about.sheet.office.k">Bureau</dt><dd data-i18n="about.sheet.office.v">Paris, France</dd></div>
+          <div class="sheet__cell sheet__cell--full"><dt data-i18n="about.sheet.hq.k">Siège social</dt><dd data-i18n="about.sheet.hq.v">Keur Massar, Dakar — Sénégal</dd></div>
+          <div class="sheet__cell sheet__cell--full"><dt data-i18n="about.sheet.area.k">Interventions</dt><dd data-i18n="about.sheet.area.v">Sénégal, France, Mali, Côte d'Ivoire</dd></div>
+        </dl>
+        <dl class="sheet__stats">
+          <div><dt data-i18n="hero.stat1.label">Clients accompagnés</dt><dd>2+</dd></div>
+          <div><dt data-i18n="hero.stat2.label">Collaborateurs</dt><dd>5</dd></div>
+          <div><dt data-i18n="hero.stat3.label">Domaines d'expertise</dt><dd>5+</dd></div>
+        </dl>
       </aside>
-      <div class="groups acc reveal">
-        <p class="groups__label acc__head" data-i18n="about.groups">Expertise du fondateur, développée au sein de</p>
-        <ul class="groups__list acc__body">
-          <li>Renault Group</li>
-          <li>Stellantis</li>
-          <li>Safran</li>
-          <li>SNCF</li>
-          <li>Keolis</li>
-          <li>Air Liquide</li>
-          <li>SUEZ</li>
-          <li>ICM Ingénierie</li>
-        </ul>
+    </div>
+
+    <section class="founder" id="fondateur" aria-labelledby="founder-title">
+      <div class="founder__portrait">
+        <img src="/img/fondateur-yelli-niang.webp" alt="Portrait de Yelli NIANG" width="1024" height="1536" loading="lazy" decoding="async"
+             data-i18n="about.founder.alt" data-i18n-attr="alt">
       </div>
+      <div class="founder__message">
+        <p class="section__tag" data-i18n="about.founder.eyebrow">Une expertise terrain, une vision durable</p>
+        <h3 class="section__title founder__title" id="founder-title" data-i18n="about.founder.title">Le mot du fondateur</h3>
+        <p class="founder__name">Yelli NIANG</p>
+        <p class="founder__role" data-i18n="about.founder.role">Fondateur d’IMMEIT</p>
+        <p class="founder__paragraph" data-i18n="about.founder.p1">J’ai fondé IMMEIT en 2024 pour aider les industriels à structurer leur maintenance, à fiabiliser leurs équipements et à améliorer durablement leurs performances.</p>
+        <p class="founder__paragraph" data-i18n="about.founder.p2">Notre approche associe expertise terrain, méthodes structurées et solutions digitales, au service de résultats concrets.</p>
+        <blockquote class="founder__quote" data-i18n="about.founder.quote">« Anticiper les défaillances, fiabiliser les installations et faire de la maintenance un levier de performance. »</blockquote>
+      </div>
+    </section>
+
+    <div class="groups">
+      <h3 class="groups__label" data-i18n="about.groups">Expérience industrielle du fondateur</h3>
+      <ul class="groups__list">
+        <li>Renault Group</li>
+        <li>Stellantis</li>
+        <li>Safran</li>
+        <li>SNCF</li>
+        <li>Keolis</li>
+        <li>Air Liquide</li>
+        <li>SUEZ</li>
+        <li>ICM Ingénierie</li>
+      </ul>
     </div>
   </div>
 </section>
