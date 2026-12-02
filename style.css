@@ -560,7 +560,7 @@ a.rail__value:hover { color: var(--signal); }
 }
 .sheet__brand picture { flex: none; }
 .sheet__brand img { width: 3.25rem; height: 3.25rem; mix-blend-mode: multiply; }
-.sheet__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sheet__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .sheet__cell { padding: 0.3125rem 1.125rem; border-bottom: 1px solid var(--rule); }
 .sheet__cell:first-child { border-right: 1px solid var(--rule); }
 .sheet__cell--full { grid-column: 1 / -1; }
