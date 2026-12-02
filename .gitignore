@@ -43,3 +43,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ── Sources de la refonte climatisation ──
+/Photos et clim/
