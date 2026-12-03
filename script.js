@@ -14,13 +14,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const backToTop = document.getElementById('backToTop');
 
   const contactPanel = document.getElementById('contact');
+  const whyContact = document.querySelector('.why-section__closing');
 
   let scrollTicking = false;
   function onScroll() {
-    // Le bouton de retour ne doit pas recouvrir celui du formulaire
+    // Laisser dégagés le bouton de contact et celui du formulaire.
     const contactRect = contactPanel?.getBoundingClientRect();
     const onContact = contactRect && contactRect.top < window.innerHeight / 2 && contactRect.bottom > window.innerHeight / 2;
-    backToTop?.classList.toggle('visible', window.scrollY > 600 && !onContact);
+    const whyContactRect = whyContact?.getBoundingClientRect();
+    const onWhyContact = whyContactRect && whyContactRect.top < window.innerHeight && whyContactRect.bottom > 0;
+    backToTop?.classList.toggle('visible', window.scrollY > 600 && !onContact && !onWhyContact);
     scrollTicking = false;
   }
   window.addEventListener('scroll', () => {
@@ -29,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollTicking = true;
     }
   }, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
   backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -267,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const observed = document.querySelectorAll('.reveal, [data-observe]');
 
   // Décale légèrement les éléments d'une même grille
-  document.querySelectorAll('.kpis, .steps, .pillars, .quotes, .tools, .reasons').forEach(grid => {
+  document.querySelectorAll('.kpis, .steps, .pillars, .quotes, .tools').forEach(grid => {
     Array.from(grid.children).forEach((child, i) => child.style.setProperty('--i', Math.min(i, 5)));
   });
 
