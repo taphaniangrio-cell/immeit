@@ -1,5 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  if (document.documentElement.classList.contains('site-home')) {
+    const redirectEngagement = () => {
+      if (window.location.hash !== '#engagement') return false;
+      window.location.replace('/engagements.html' + window.location.search);
+      return true;
+    };
+    if (redirectEngagement()) return;
+    window.addEventListener('hashchange', redirectEngagement);
+  }
+
   // ===== Navigation =====
   const backToTop = document.getElementById('backToTop');
 
@@ -22,6 +32,38 @@ document.addEventListener('DOMContentLoaded', () => {
   onScroll();
 
   backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ===== Captures des applications =====
+  const applicationPreview = document.getElementById('application-preview');
+  const previewLink = document.getElementById('application-preview-link');
+  if (previewLink && typeof applicationPreview?.showModal === 'function') {
+    const choices = applicationPreview.querySelectorAll('[aria-controls]');
+
+    function selectCapture(selected) {
+      choices.forEach(choice => {
+        const active = choice === selected;
+        const panel = document.getElementById(choice.getAttribute('aria-controls'));
+        choice.setAttribute('aria-pressed', String(active));
+        panel.hidden = !active;
+        if (active) {
+          const frame = panel.querySelector('.app-preview__frame');
+          // Sur un écran étroit, commencer au niveau du contenu de l'application.
+          if (!frame.scrollLeft) frame.scrollLeft = frame.scrollWidth * 0.18;
+        }
+      });
+    }
+
+    previewLink.setAttribute('aria-haspopup', 'dialog');
+    previewLink.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      applicationPreview.showModal();
+      selectCapture(applicationPreview.querySelector('[aria-pressed="true"]'));
+    });
+    choices.forEach(choice => {
+      choice.addEventListener('click', () => selectCapture(choice));
+    });
+  }
 
   // ===== Menu mobile =====
   const hamburger = document.getElementById('hamburger');
@@ -225,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const observed = document.querySelectorAll('.reveal, [data-observe]');
 
   // Décale légèrement les éléments d'une même grille
-  document.querySelectorAll('.kpis, .steps, .pillars, .commitments, .quotes, .tools, .reasons').forEach(grid => {
+  document.querySelectorAll('.kpis, .steps, .pillars, .quotes, .tools, .reasons').forEach(grid => {
     Array.from(grid.children).forEach((child, i) => child.style.setProperty('--i', Math.min(i, 5)));
   });
 

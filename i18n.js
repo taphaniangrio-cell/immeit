@@ -89,6 +89,7 @@
     if (path.includes('methodes-maintenance')) return 'mm.';
     if (path.includes('climatisation')) return 'clim.';
     if (path.includes('developpement-web')) return 'web.';
+    if (path === '/engagements.html') return 'engagement.';
     return '';
   }
 

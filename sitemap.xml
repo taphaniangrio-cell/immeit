@@ -43,6 +43,16 @@
   </url>
 
   <url>
+    <loc>https://www.immeit.com/engagements.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.immeit.com/engagements.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.immeit.com/engagements.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.immeit.com/engagements.html"/>
+  </url>
+
+  <url>
     <loc>https://www.immeit.com/mentions-legales.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
