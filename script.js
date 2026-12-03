@@ -1,14 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // ===== Navigation =====
-  const navbar = document.getElementById('navbar');
   const backToTop = document.getElementById('backToTop');
 
   const contactPanel = document.getElementById('contact');
 
   let scrollTicking = false;
   function onScroll() {
-    navbar?.classList.toggle('scrolled', window.scrollY > 40);
     // Le bouton de retour ne doit pas recouvrir celui du formulaire
     const contactRect = contactPanel?.getBoundingClientRect();
     const onContact = contactRect && contactRect.top < window.innerHeight / 2 && contactRect.bottom > window.innerHeight / 2;
@@ -56,21 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===== Listes dépliables =====
   const mobileQuery = window.matchMedia('(max-width: 899px)');
 
-
-  // Index + détail : un seul service affiché à la fois
-  document.querySelectorAll('[data-browser]').forEach(list => {
-    const items = Array.from(list.querySelectorAll('.browser__item'));
-
-    items.forEach(item => {
-      item.querySelector('.browser__head').addEventListener('click', () => {
-        items.forEach(other => {
-          const isOpen = other === item;
-          other.classList.toggle('is-open', isOpen);
-          other.querySelector('.browser__head').setAttribute('aria-expanded', String(isOpen));
-        });
-      });
-    });
-  });
 
   // Listes [data-compact] : tout est visible sur ordinateur, dépliable sur mobile
   function syncCompactLists() {
@@ -122,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===== Un écran par section =====
   // Réduit le rem tant qu'une section dépasse de l'écran, dans son état le plus long
   // (élément le plus long ouvert dans chaque liste dépliable).
-  const screenPanels = Array.from(document.querySelectorAll('.panel, .hero, .page-hero'));
+  const screenPanels = Array.from(document.querySelectorAll('.panel, .hero'));
 
   function openLongestItems() {
     const restore = [];
@@ -152,9 +135,6 @@ document.addEventListener('DOMContentLoaded', () => {
       forceOpen(Array.from(list.querySelectorAll('.faq__item')), '.faq__answer', detailsState);
     });
     if (mobileQuery.matches) {
-      document.querySelectorAll('[data-browser]').forEach(list => {
-        forceOpen(Array.from(list.querySelectorAll('.browser__item')), '.browser__body', classState);
-      });
       document.querySelectorAll('[data-compact]').forEach(list => {
         forceOpen(Array.from(list.querySelectorAll('.acc')), '.acc__body', classState);
       });
@@ -191,15 +171,19 @@ document.addEventListener('DOMContentLoaded', () => {
   window.I18N?.onLanguageChange(() => requestAnimationFrame(fitPanels));
 
   // ===== Lien actif au défilement =====
-  const navLinkItems = document.querySelectorAll('.nav__link');
+  const navLinkItems = document.querySelectorAll('.nav__link[href^="#"]');
   const sections = document.querySelectorAll('main > section[id]');
 
   if (navLinkItems.length && sections.length) {
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        navLinkItems.forEach(link => link.classList.remove('active'));
-        document.querySelector(`.nav__link[href="#${entry.target.id}"]`)?.classList.add('active');
+        navLinkItems.forEach(link => {
+          const isActive = link.hash === `#${entry.target.id}`;
+          link.classList.toggle('active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
       });
     }, { rootMargin: '-50% 0px -50% 0px' });
     sections.forEach(section => sectionObserver.observe(section));
