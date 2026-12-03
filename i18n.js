@@ -88,6 +88,7 @@
     const path = window.location.pathname;
     if (path.includes('methodes-maintenance')) return 'mm.';
     if (path.includes('climatisation')) return 'clim.';
+    if (path.includes('developpement-web')) return 'web.';
     return '';
   }
 
