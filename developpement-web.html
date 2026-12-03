@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=70">
+  <link rel="stylesheet" href="/style.css?v=71">
   <link rel="canonical" href="https://www.immeit.com/developpement-web.html">
   <link rel="alternate" hreflang="fr" href="https://www.immeit.com/developpement-web.html">
   <link rel="alternate" hreflang="en" href="https://www.immeit.com/developpement-web.html">
@@ -110,11 +110,11 @@
             <img src="/img/solutions/maintenance-kpi.webp"
                  srcset="/img/solutions/maintenance-kpi-720.webp 720w, /img/solutions/maintenance-kpi.webp 1440w"
                  sizes="(max-width: 899px) 94vw, 55vw" width="1440" height="900" fetchpriority="high" decoding="async"
-                 alt="Vue du Planning Unique Maintenance avec les indicateurs et la charge hebdomadaire" data-i18n="web.hero.alt" data-i18n-attr="alt">
+                 alt="Tableau de bord administrateur du Planning Unique Maintenance avec les indicateurs et la charge hebdomadaire" data-i18n="web.hero.alt" data-i18n-attr="alt">
             <figcaption>
               <div class="web-hero__caption" id="web-hero-caption">
                 <a href="#web-maintenance" data-i18n="web.maintenance.title">Planning Unique Maintenance</a>
-                <span data-i18n="web.hero.caption">Indicateurs et charge hebdomadaire</span>
+                <span data-i18n="web.hero.caption">Vue administrateur · Indicateurs et charge</span>
               </div>
               <a href="/img/solutions/maintenance-kpi.webp" target="_blank" rel="noopener" aria-describedby="web-hero-caption" data-i18n="web.projects.enlarge">Agrandir la capture</a>
             </figcaption>
@@ -164,7 +164,10 @@
       <div class="container">
         <div class="section__head">
           <h2 class="section__title" id="web-projects-title" data-i18n="web.projects.title">Nos réalisations</h2>
-          <p class="section__text" data-i18n="web.projects.note">Les captures montrent les interfaces des applications avec des données de démonstration.</p>
+          <div class="web-projects__intro">
+            <p class="section__text" data-i18n="web.projects.note">Les captures des applications présentent les vues administrateur avec des données de démonstration.</p>
+            <a href="/#contact" data-i18n="web.contact.cta">Demander une démonstration</a>
+          </div>
         </div>
         <nav class="detail-index" aria-label="Accès aux réalisations" data-i18n="web.projects.navigation" data-i18n-attr="aria-label">
           <a href="#web-maintenance" data-i18n="web.maintenance.title">Planning Unique Maintenance</a>
@@ -173,42 +176,58 @@
           <a href="#web-showcase" data-i18n="web.showcase.title">Site vitrine IMMEIT</a>
         </nav>
 
-        <article class="web-case" id="web-maintenance" aria-labelledby="web-maintenance-title">
+        <article class="web-case web-case--application" id="web-maintenance" aria-labelledby="web-maintenance-title">
           <div class="web-case__copy">
             <h3 id="web-maintenance-title" data-i18n="web.maintenance.title">Planning Unique Maintenance</h3>
-            <p data-i18n="web.maintenance.description">Les responsables de maintenance disposent d’une vue commune des interventions à préparer et repèrent les semaines les plus chargées.</p>
+            <p data-i18n="web.maintenance.description">Les responsables simulent des reports d’intervention selon la capacité disponible, puis valident les déplacements retenus dans le planning.</p>
             <ul class="web-case__features" role="list">
-              <li data-i18n="web.maintenance.feature1">Charge hebdomadaire et comparaison des sites</li>
-              <li data-i18n="web.maintenance.feature2">Calendrier des interventions par équipement</li>
+              <li data-i18n="web.maintenance.feature1">Comparaison de la charge de maintenance entre sites</li>
+              <li data-i18n="web.maintenance.feature2">Édition du planning et historique des modifications</li>
               <li data-i18n="web.maintenance.feature3">Registre des ordres et export CSV</li>
             </ul>
           </div>
-          <figure class="web-shot">
-            <img src="/img/solutions/maintenance-calendrier.webp"
-                 srcset="/img/solutions/maintenance-calendrier-720.webp 720w, /img/solutions/maintenance-calendrier.webp 1440w"
+          <figure class="web-shot web-shot--primary">
+            <img src="/img/solutions/maintenance-optimisation.webp"
+                 srcset="/img/solutions/maintenance-optimisation-720.webp 720w, /img/solutions/maintenance-optimisation.webp 1440w"
                  sizes="(max-width: 899px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="Écran d’optimisation de la charge avec les périodes de capacité réduite, les reports proposés et le bouton de validation" data-i18n="web.maintenance.admin.alt" data-i18n-attr="alt">
+            <figcaption>
+              <span id="web-maintenance-admin-caption" data-i18n="web.maintenance.admin.preview">Simulation de charge et validation des reports</span>
+              <a href="/img/solutions/maintenance-optimisation.webp" target="_blank" rel="noopener" aria-describedby="web-maintenance-admin-caption" data-i18n="web.projects.enlarge">Agrandir la capture</a>
+            </figcaption>
+          </figure>
+          <figure class="web-shot web-shot--secondary">
+            <img src="/img/solutions/maintenance-calendrier-720.webp" width="720" height="450" loading="lazy" decoding="async"
                  alt="Calendrier du Planning Unique Maintenance avec les interventions par équipement" data-i18n="web.maintenance.alt" data-i18n-attr="alt">
             <figcaption>
-              <span id="web-maintenance-caption" data-i18n="web.maintenance.preview">Frise de planification par équipement</span>
+              <span id="web-maintenance-caption" data-i18n="web.maintenance.preview">Calendrier des interventions par équipement</span>
               <a href="/img/solutions/maintenance-calendrier.webp" target="_blank" rel="noopener" aria-describedby="web-maintenance-caption" data-i18n="web.projects.enlarge">Agrandir la capture</a>
             </figcaption>
           </figure>
         </article>
 
-        <article class="web-case" id="web-team" aria-labelledby="web-team-title">
+        <article class="web-case web-case--application" id="web-team" aria-labelledby="web-team-title">
           <div class="web-case__copy">
             <h3 id="web-team-title" data-i18n="web.team.title">Planning d’équipe</h3>
-            <p data-i18n="web.team.description">Le planning rassemble les présences, les congés et les formations dans une seule grille. Les responsables peuvent vérifier la couverture d’un site avant de traiter une demande d’absence.</p>
+            <p data-i18n="web.team.description">Les responsables vérifient la couverture d’un site avant de valider ou de refuser une demande d’absence. Les congés validés apparaissent dans le planning.</p>
             <ul class="web-case__features" role="list">
-              <li data-i18n="web.team.feature1">Vues par site, période et personne</li>
-              <li data-i18n="web.team.feature2">Consultation des soldes et demandes de congé</li>
-              <li data-i18n="web.team.feature3">Circuit de validation par le responsable d’équipe</li>
+              <li data-i18n="web.team.feature1">Présences, congés et formations par site et par personne</li>
+              <li data-i18n="web.team.feature2">Affectation des agents et responsables par équipe</li>
+              <li data-i18n="web.team.feature3">Suivi des soldes de congés et gestion des droits d’accès</li>
             </ul>
           </div>
-          <figure class="web-shot">
-            <img src="/img/solutions/planning-equipe.webp"
-                 srcset="/img/solutions/planning-equipe-720.webp 720w, /img/solutions/planning-equipe.webp 1440w"
+          <figure class="web-shot web-shot--primary">
+            <img src="/img/solutions/demandes-equipe.webp"
+                 srcset="/img/solutions/demandes-equipe-720.webp 720w, /img/solutions/demandes-equipe.webp 1440w"
                  sizes="(max-width: 899px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="Vue de gestion des demandes avec le détail d’un congé et les boutons Valider et Refuser" data-i18n="web.team.admin.alt" data-i18n-attr="alt">
+            <figcaption>
+              <span id="web-team-admin-caption" data-i18n="web.team.admin.preview">Traitement d’une demande de congé</span>
+              <a href="/img/solutions/demandes-equipe.webp" target="_blank" rel="noopener" aria-describedby="web-team-admin-caption" data-i18n="web.projects.enlarge">Agrandir la capture</a>
+            </figcaption>
+          </figure>
+          <figure class="web-shot web-shot--secondary">
+            <img src="/img/solutions/planning-equipe-720.webp" width="720" height="450" loading="lazy" decoding="async"
                  alt="Interface du planning d’équipe avec grille des présences et indicateurs de la période" data-i18n="web.team.alt" data-i18n-attr="alt">
             <figcaption>
               <span id="web-team-caption" data-i18n="web.team.preview">Vue mensuelle des présences, congés et formations</span>
@@ -217,20 +236,28 @@
           </figure>
         </article>
 
-        <article class="web-case" id="web-dashboard" aria-labelledby="web-dashboard-title">
+        <article class="web-case web-case--application" id="web-dashboard" aria-labelledby="web-dashboard-title">
           <div class="web-case__copy">
             <h3 id="web-dashboard-title" data-i18n="web.dashboard.title">Tableau de bord d’activité</h3>
-            <p data-i18n="web.dashboard.description">Les équipes suivent les demandes, les délais et la conformité à partir du classeur Excel sur SharePoint. Elles peuvent passer d’une vue d’ensemble aux demandes qui nécessitent une action.</p>
+            <p data-i18n="web.dashboard.description">Les responsables suivent les demandes de maintenance et mettent à jour leur registre Excel sur SharePoint depuis la même application.</p>
             <ul class="web-case__features" role="list">
-              <li data-i18n="web.dashboard.feature1">Indicateurs et filtres par site, période ou statut</li>
-              <li data-i18n="web.dashboard.feature2">Mise à jour du registre par les personnes habilitées</li>
-              <li data-i18n="web.dashboard.feature3">Assistant d’analyse pour interroger les données</li>
+              <li data-i18n="web.dashboard.feature1">Édition du registre et contrôle des rapports reçus</li>
+              <li data-i18n="web.dashboard.feature2">Gestion des accès et historique des modifications</li>
+              <li data-i18n="web.dashboard.feature3">Indicateurs d’activité et assistant d’analyse</li>
             </ul>
           </div>
-          <figure class="web-shot">
-            <img src="/img/solutions/tableau-de-bord.webp"
-                 srcset="/img/solutions/tableau-de-bord-720.webp 720w, /img/solutions/tableau-de-bord.webp 1440w"
+          <figure class="web-shot web-shot--primary">
+            <img src="/img/solutions/edition-sharepoint.webp"
+                 srcset="/img/solutions/edition-sharepoint-720.webp 720w, /img/solutions/edition-sharepoint.webp 1440w"
                  sizes="(max-width: 899px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="Éditeur du fichier de suivi SharePoint avec les lignes de demandes, les filtres et l’ajout de lignes" data-i18n="web.dashboard.admin.alt" data-i18n-attr="alt">
+            <figcaption>
+              <span id="web-dashboard-admin-caption" data-i18n="web.dashboard.admin.preview">Édition du fichier de suivi SharePoint</span>
+              <a href="/img/solutions/edition-sharepoint.webp" target="_blank" rel="noopener" aria-describedby="web-dashboard-admin-caption" data-i18n="web.projects.enlarge">Agrandir la capture</a>
+            </figcaption>
+          </figure>
+          <figure class="web-shot web-shot--secondary">
+            <img src="/img/solutions/tableau-de-bord-720.webp" width="720" height="450" loading="lazy" decoding="async"
                  alt="Tableau de bord montrant les indicateurs de conformité et l’évolution mensuelle des demandes" data-i18n="web.dashboard.alt" data-i18n-attr="alt">
             <figcaption>
               <span id="web-dashboard-caption" data-i18n="web.dashboard.preview">Indicateurs et évolution mensuelle des demandes</span>
@@ -298,11 +325,11 @@
     <section class="band service-contact" aria-labelledby="web-contact-title">
       <div class="container service-contact__layout">
         <div>
-          <h2 class="section__title" id="web-contact-title" data-i18n="web.contact.title">Parlons de votre projet numérique</h2>
-          <p class="band__text" data-i18n="web.contact.lead">Dites-nous ce que vous souhaitez améliorer, les outils que vous utilisez et à qui s’adresse le projet.</p>
+          <h2 class="section__title" id="web-contact-title" data-i18n="web.contact.title">Une démonstration adaptée à votre activité</h2>
+          <p class="band__text" data-i18n="web.contact.lead">Indiquez-nous la solution qui vous intéresse. Nous vous présenterons les fonctions les plus utiles pour votre organisation.</p>
         </div>
         <a href="/#contact" class="btn btn--dark">
-          <span data-i18n="web.contact.cta">Discuter de votre projet</span>
+          <span data-i18n="web.contact.cta">Demander une démonstration</span>
           <svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
         </a>
       </div>

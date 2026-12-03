@@ -1561,15 +1561,15 @@ html[lang="en"] .quote::before { content: "“"; }
 .web-offer:first-child { border-top-color: var(--rule-strong); }
 .web-offer:last-child { border-bottom: 1px solid var(--rule); }
 .web-offer p { color: var(--fg-2); }
-.web-offer a, .web-case__link, .web-shot figcaption a {
+.web-offer a, .web-projects__intro a, .web-case__link, .web-shot figcaption a {
   color: var(--blue);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.web-offer a:hover, .web-case__link:hover, .web-shot figcaption a:hover { color: var(--accent); }
+.web-offer a:hover, .web-projects__intro a:hover, .web-case__link:hover, .web-shot figcaption a:hover { color: var(--accent); }
 .web-offer a { justify-self: start; padding-block: 0.25rem; }
-
+.web-projects__intro a { display: inline-block; margin-block-start: 0.5rem; padding-block: 0.25rem; }
 
 .web-case {
   scroll-margin-top: var(--nav-h);
@@ -1581,6 +1581,13 @@ html[lang="en"] .quote::before { content: "“"; }
 }
 .web-case + .web-case { border-top: 1px solid var(--rule); }
 .web-case:last-child { padding-block-end: 0; }
+.web-case--application {
+  grid-template-areas: "copy primary" "secondary primary";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  row-gap: var(--gap);
+}
+.web-case--application .web-case__copy { grid-area: copy; }
 .web-case h3 {
   font-size: var(--t-h2);
   font-weight: 650;
@@ -1623,6 +1630,23 @@ html[lang="en"] .quote::before { content: "“"; }
   font-size: var(--t-label);
 }
 .web-shot figcaption a { display: inline-block; padding-block: 0.25rem; }
+.web-shot--primary { grid-area: primary; }
+.web-shot--secondary {
+  grid-area: secondary;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  box-shadow: none;
+}
+.web-shot--secondary figcaption {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  align-self: stretch;
+  border-top: 0;
+  border-inline-start: 1px solid var(--rule);
+}
+.web-shot--secondary figcaption span { color: var(--fg); font-weight: 600; }
 .web-shot__devices {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
@@ -1644,6 +1668,10 @@ html[lang="en"] .quote::before { content: "“"; }
 
 @media (max-width: 899px) {
   .web-offers__layout, .web-case { grid-template-columns: minmax(0, 1fr); }
+  .web-case--application {
+    grid-template-areas: "copy" "primary" "secondary";
+    grid-template-rows: auto;
+  }
 }
 @media (max-width: 599px) {
   .web-offer {
