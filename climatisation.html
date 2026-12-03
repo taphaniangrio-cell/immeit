@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=71">
+  <link rel="stylesheet" href="/style.css?v=73">
     <link rel="canonical" href="https://www.immeit.com/climatisation.html">
 
     <!-- Open Graph -->
@@ -106,7 +106,7 @@
           <div>
             <h1 class="page-intro__title" id="clim-title" data-i18n="clim.hero.title">Climatisation <span>résidentielle et tertiaire</span></h1>
             <p class="page-intro__lead" data-i18n="clim.hero.p">Vente, installation, entretien et dépannage pour vos logements, bureaux et commerces.</p>
-            <div class="page-intro__actions">
+            <div class="page-intro__actions page-intro__actions--inline">
               <a href="#prestations" class="btn btn--primary"><span data-i18n="service.offer">Voir nos prestations</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
               <a href="/#contact" class="btn btn--ghost"><span data-i18n="clim.quote.cta">Demander un devis gratuit</span></a>
             </div>
@@ -136,7 +136,7 @@
         </div>
         <div class="clim-services__grid">
           <article class="clim-service">
-            <img src="/img/climatisation/climatiseur-mural.webp" width="600" height="600" loading="lazy" decoding="async"
+            <img class="clim-service__product" src="/img/climatisation/climatiseur-mural.webp" width="600" height="600" loading="lazy" decoding="async"
                  alt="Climatiseur installé en bas du mur dans une pièce de vie" data-i18n="clim.card1.alt" data-i18n-attr="alt">
             <h3 data-i18n="clim.card1.title">Vente et conseil</h3>
             <p data-i18n="clim.card1.p">Nous vous aidons à choisir un climatiseur adapté à vos locaux et à vos usages.</p>
@@ -156,7 +156,9 @@
             <p data-i18n="clim.card3.p">Nettoyage des unités, contrôle du fluide frigorigène et vérification du fonctionnement pour prolonger la durée de vie de l’équipement.</p>
           </article>
           <article class="clim-service">
-            <img src="/img/climatisation/depannage.webp" width="800" height="535" loading="lazy" decoding="async"
+            <img src="/img/climatisation/depannage.webp"
+                 srcset="/img/climatisation/depannage.webp 800w, /img/climatisation/depannage-1024.webp 1024w"
+                 sizes="(max-width: 599px) 94vw, (max-width: 1099px) 46vw, 23vw" width="800" height="535" loading="lazy" decoding="async"
                  alt="Technicien raccordant un manomètre à l’unité extérieure d’un climatiseur" data-i18n="clim.card4.alt" data-i18n-attr="alt">
             <h3 data-i18n="clim.card4.title">Dépannage et réparation</h3>
             <p data-i18n="clim.card4.p">Diagnostic de panne, réparation et service après-vente inclus. Intervention sous 24&nbsp;h.</p>

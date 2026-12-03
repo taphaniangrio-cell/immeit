@@ -1377,6 +1377,14 @@ html[lang="en"] .quote::before { content: "“"; }
   margin-block-start: var(--gap);
 }
 .detail-page .btn { min-height: max(44px, var(--btn-h)); padding-inline: 1.25rem; }
+.page-intro__actions--inline { flex-wrap: nowrap; }
+.page-intro__actions--inline .btn {
+  min-width: 0;
+  padding: 0.5rem clamp(0.625rem, 1.25vw, 1.25rem);
+  text-align: center;
+  text-wrap: balance;
+}
+.page-intro__actions--inline .btn span { min-width: 0; overflow-wrap: anywhere; }
 .page-intro__frame {
   padding: clamp(0.5rem, 1.25vw, 1.2rem);
   border: 1px solid var(--rule);
@@ -1516,8 +1524,15 @@ html[lang="en"] .quote::before { content: "“"; }
   gap: var(--gap);
 }
 .clim-service { padding-block-end: var(--gap); border-bottom: 1px solid var(--rule); }
-.clim-service img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--rule); }
-.clim-service__installation { object-position: center 30%; }
+.clim-service img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+}
+.clim-service__product { object-position: center 90%; }
+.clim-service__installation { object-position: center 10%; }
 .clim-service h3 { margin-block-start: 0.875rem; font-size: var(--t-h3); }
 .clim-service p { margin-block-start: 0.375rem; color: var(--fg-2); }
 @media (max-width: 1099px) {
