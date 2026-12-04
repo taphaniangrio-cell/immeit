@@ -1,4 +1,7 @@
 {
+  "reader.label": "Pages in this section",
+  "reader.previous": "Previous",
+  "reader.next": "Next",
   "meta.title": "IMMEIT — Industrial maintenance, air conditioning and web development | Dakar · Paris",
   "meta.description": "IMMEIT offers industrial maintenance, air conditioning, application development and website design from Dakar and Paris.",
   "meta.ogTitle": "Installation, Methods and Maintenance of Industrial and Tertiary Equipment",
@@ -123,6 +126,7 @@
   "why.approach.step2": "Recommendations",
   "why.approach.step3": "Support",
   "why.approach.step4": "Progress tracking",
+  "why.expertise.title": "What we do for you",
   "why.contact.message": "From assessment to implementation, we provide support tailored to your needs.",
   "why.contact.button": "Let’s talk about your project",
   "why.cta.title": "Ready to collaborate with IMMEIT?",

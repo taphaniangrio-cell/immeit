@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=83">
+  <link rel="stylesheet" href="/style.css?v=85">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,13 +65,14 @@
         <li><a href="/#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
+        <button class="lang-switcher" type="button" aria-label="English" title="English"><b>FR</b> / EN</button>
         <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       </div>
     </div>
   </nav>
 
   <main class="detail-page" id="main-content">
-    <header class="page-intro page-intro--compact on-ink">
+    <header class="page-intro page-intro--compact on-ink" data-page-part>
       <div class="container">
         <nav class="crumb" aria-label="Fil d’Ariane" data-i18n="crumb.label" data-i18n-attr="aria-label">
           <a href="/" data-i18n="crumb.home">Accueil</a>
@@ -81,9 +82,9 @@
         <h1 class="page-intro__title" data-i18n="footer.privacy">Politique de confidentialité</h1>
       </div>
     </header>
-    <div class="detail-section">
+    <div class="detail-section" data-page-group>
       <div class="container document-layout">
-        <aside class="document-aside">
+        <aside class="document-aside" data-page-part>
           <nav class="document-index" aria-labelledby="document-index-title">
             <p id="document-index-title" data-i18n="document.navigation">Sur cette page</p>
             <ul role="list" lang="fr">
@@ -99,49 +100,49 @@
           <a class="text-link document-related" href="/mentions-legales.html" data-i18n="footer.legal">Mentions légales</a>
         </aside>
         <div class="document-copy" lang="fr">
-          <section id="collecte" aria-labelledby="collecte-titre">
+          <section id="collecte" aria-labelledby="collecte-titre" data-page-group>
             <h2 id="collecte-titre">1. Collecte des données</h2>
-        <p>Les informations personnelles collectées via le formulaire de contact (nom, prénom, email, téléphone) sont utilisées uniquement dans le cadre de la réponse à vos demandes. Aucune donnée n'est collectée automatiquement sans votre consentement.</p>
+        <p data-page-part>Les informations personnelles collectées via le formulaire de contact (nom, prénom, email, téléphone) sont utilisées uniquement dans le cadre de la réponse à vos demandes. Aucune donnée n'est collectée automatiquement sans votre consentement.</p>
           </section>
-          <section id="utilisation" aria-labelledby="utilisation-titre">
+          <section id="utilisation" aria-labelledby="utilisation-titre" data-page-group>
             <h2 id="utilisation-titre">2. Utilisation des données</h2>
-        <p>Vos données sont utilisées exclusivement pour :</p>
-        <ul>
+        <p data-page-part>Vos données sont utilisées exclusivement pour :</p>
+        <ul data-page-part>
           <li>Répondre à vos demandes de contact et de devis</li>
           <li>Assurer le suivi de nos relations commerciales</li>
           <li>Améliorer notre service client</li>
         </ul>
           </section>
-          <section id="partage" aria-labelledby="partage-titre">
+          <section id="partage" aria-labelledby="partage-titre" data-page-group>
             <h2 id="partage-titre">3. Partage des données</h2>
-        <p>IMMEIT ne partage jamais vos données personnelles avec des tiers sans votre consentement explicite. Les données peuvent transiter via les services sécurisés Cloudflare Workers (États-Unis) et la messagerie AMEN (France) ou, en secours, Web3Forms (Web3Creative, Inde), et leurs sous-traitants techniques pour l'acheminement des messages.</p>
+        <p data-page-part>IMMEIT ne partage jamais vos données personnelles avec des tiers sans votre consentement explicite. Les données peuvent transiter via les services sécurisés Cloudflare Workers (États-Unis) et la messagerie AMEN (France) ou, en secours, Web3Forms (Web3Creative, Inde), et leurs sous-traitants techniques pour l'acheminement des messages.</p>
           </section>
-          <section id="conservation" aria-labelledby="conservation-titre">
+          <section id="conservation" aria-labelledby="conservation-titre" data-page-group>
             <h2 id="conservation-titre">4. Durée de conservation</h2>
-        <p>Vos données sont conservées pendant la durée nécessaire au traitement de votre demande et au maximum 3 ans après le dernier contact.</p>
+        <p data-page-part>Vos données sont conservées pendant la durée nécessaire au traitement de votre demande et au maximum 3 ans après le dernier contact.</p>
           </section>
-          <section id="droits" aria-labelledby="droits-titre">
+          <section id="droits" aria-labelledby="droits-titre" data-page-group>
             <h2 id="droits-titre">5. Vos droits</h2>
-        <p>Conformément au RGPD, vous disposez des droits suivants :</p>
-        <ul>
+        <p data-page-part>Conformément au RGPD, vous disposez des droits suivants :</p>
+        <ul data-page-part>
           <li>Droit d'accès à vos données</li>
           <li>Droit de rectification</li>
           <li>Droit à l'effacement</li>
           <li>Droit à la limitation du traitement</li>
           <li>Droit à la portabilité</li>
         </ul>
-        <p>Pour exercer vos droits, contactez-nous à : <a href="mailto:contact@immeit.com">contact@immeit.com</a></p>
+        <p data-page-part>Pour exercer vos droits, contactez-nous à : <a href="mailto:contact@immeit.com">contact@immeit.com</a></p>
           </section>
-          <section id="cookies" aria-labelledby="cookies-titre">
+          <section id="cookies" aria-labelledby="cookies-titre" data-page-group>
             <h2 id="cookies-titre">6. Cookies</h2>
-        <p>Ce site utilise des cookies techniques nécessaires à son fonctionnement. Un cookie Google Analytics peut être déposé pour mesurer l'audience de manière anonymisée, uniquement si vous l'acceptez. Aucun cookie de traçage publicitaire ou de réseaux sociaux n'est déposé sans votre consentement. Vous pouvez modifier votre choix à tout moment via le lien <a href="/?cookies=1">Gérer mes cookies</a>.</p>
+        <p data-page-part>Ce site utilise des cookies techniques nécessaires à son fonctionnement. Un cookie Google Analytics peut être déposé pour mesurer l'audience de manière anonymisée, uniquement si vous l'acceptez. Aucun cookie de traçage publicitaire ou de réseaux sociaux n'est déposé sans votre consentement. Vous pouvez modifier votre choix à tout moment via le lien <a href="/?cookies=1">Gérer mes cookies</a>.</p>
           </section>
-          <section id="contact-confidentialite" aria-labelledby="contact-confidentialite-titre">
+          <section id="contact-confidentialite" aria-labelledby="contact-confidentialite-titre" data-page-group>
             <h2 id="contact-confidentialite-titre">7. Contact</h2>
-        <p>Pour toute question relative à cette politique de confidentialité, vous pouvez nous contacter :</p>
-        <p>Email : <a href="mailto:contact@immeit.com">contact@immeit.com</a></p>
-        <p>Téléphone Sénégal : <a href="tel:+221710338809">+221 71 033 88 09</a></p>
-        <p>Téléphone France : <a href="tel:+33754011945">+33 7 54 01 19 45</a></p>
+        <p data-page-part>Pour toute question relative à cette politique de confidentialité, vous pouvez nous contacter :</p>
+        <p data-page-part>Email : <a href="mailto:contact@immeit.com">contact@immeit.com</a></p>
+        <p data-page-part>Téléphone Sénégal : <a href="tel:+221710338809">+221 71 033 88 09</a></p>
+        <p data-page-part>Téléphone France : <a href="tel:+33754011945">+33 7 54 01 19 45</a></p>
           </section>
         </div>
       </div>
@@ -205,7 +206,7 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script src="/i18n.js?v=10"></script>
-  <script src="/script.js?v=64"></script>
+  <script src="/i18n.js?v=11"></script>
+  <script src="/script.js?v=65"></script>
 </body>
 </html>

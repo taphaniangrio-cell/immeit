@@ -1,4 +1,7 @@
 {
+  "reader.label": "Navigation dans cette rubrique",
+  "reader.previous": "Précédent",
+  "reader.next": "Suivant",
   "meta.title": "IMMEIT — Maintenance industrielle, climatisation et web | Dakar · Paris",
   "meta.description": "IMMEIT accompagne vos projets de maintenance industrielle, de climatisation, de développement d’applications et de création de sites web à Dakar et Paris.",
   "meta.ogTitle": "Installation, Méthodes et Maintenance des Equipements Industriels et Tertiaires",
@@ -123,6 +126,7 @@
   "why.approach.step2": "Recommandations",
   "why.approach.step3": "Accompagnement",
   "why.approach.step4": "Suivi des résultats",
+  "why.expertise.title": "Ce que nous faisons pour vous",
   "why.contact.message": "Du diagnostic aux outils, un accompagnement adapté à vos enjeux.",
   "why.contact.button": "Parlons de votre projet",
   "why.cta.title": "Prêt à collaborer avec IMMEIT ?",

@@ -108,19 +108,9 @@
     btn.title = label;
   }
 
-  function createSwitcher() {
-    const actions = document.querySelector('.nav__actions');
-    if (!actions) return;
-
-    const btn = document.createElement('button');
-    btn.className = 'lang-switcher';
-    btn.setAttribute('aria-label', 'Switch language');
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      const next = currentLang === 'fr' ? 'en' : 'fr';
-      loadLang(next);
-    });
-    actions.insertBefore(btn, actions.firstChild);
+  function bindSwitcher() {
+    const btn = document.querySelector('.lang-switcher');
+    btn?.addEventListener('click', () => loadLang(currentLang === 'fr' ? 'en' : 'fr'));
     updateSwitcher();
   }
 
@@ -137,7 +127,7 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     currentLang = getInitialLang();
-    createSwitcher();
+    bindSwitcher();
     await loadLang(currentLang);
   });
 })();

@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=83">
+  <link rel="stylesheet" href="/style.css?v=85">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0A1626">
   <meta name="language" content="fr">
@@ -47,13 +47,14 @@
         <li><a href="/#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
+        <button class="lang-switcher" type="button" aria-label="English" title="English"><b>FR</b> / EN</button>
         <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       </div>
     </div>
   </nav>
 
   <main class="detail-page" id="main-content">
-    <section class="page-intro error-page on-ink" aria-labelledby="error-title">
+    <section class="page-intro error-page on-ink" data-page-group aria-labelledby="error-title">
       <div class="container">
         <nav class="crumb" aria-label="Fil d’Ariane" data-i18n="crumb.label" data-i18n-attr="aria-label">
           <a href="/" data-i18n="crumb.home">Accueil</a>
@@ -61,7 +62,7 @@
           <span aria-current="page" data-i18n="404.title">Page introuvable</span>
         </nav>
         <div class="page-intro__layout">
-          <div>
+          <div data-page-part>
             <p class="error-page__code" data-i18n="404.code">Erreur 404</p>
             <h1 class="page-intro__title" id="error-title" data-i18n="404.title">Page introuvable</h1>
             <p class="page-intro__lead" data-i18n="404.desc">Cette page n'existe pas ou a été déplacée. Retournez à l'accueil pour retrouver nos services.</p>
@@ -70,7 +71,7 @@
               <a href="/#contact" class="btn btn--ghost"><span data-i18n="cta.btn">Nous contacter</span></a>
             </div>
           </div>
-          <nav class="error-page__services" aria-labelledby="error-services-title">
+          <nav class="error-page__services" data-page-part aria-labelledby="error-services-title">
             <h2 id="error-services-title" data-i18n="service.navigation">Domaines d’activité</h2>
             <ul role="list">
               <li><a href="/methodes-maintenance.html" data-i18n="service.maintenance">Maintenance industrielle</a></li>
@@ -140,7 +141,7 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script src="/i18n.js?v=10"></script>
-  <script src="/script.js?v=64"></script>
+  <script src="/i18n.js?v=11"></script>
+  <script src="/script.js?v=65"></script>
 </body>
 </html>
