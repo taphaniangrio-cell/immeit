@@ -54,17 +54,17 @@ Les deux points de configuration sont dans `index.html` (bloc `<script>` en têt
 
 ## Design system
 
-Direction « Precision Engineering » : tout le style vit dans `style.css` et tout le comportement dans `script.js`.
+La mise en page est définie dans `style.css` et les interactions dans `script.js`.
 
 | Élément | Choix |
 |---|---|
-| Polices | Archivo (titres et texte), IBM Plex Mono (annotations et chiffres), servies depuis `fonts/` |
-| Couleurs | Variables en tête de `style.css` : Nuit `#060E1A`, Encre `#0A1626`, Signal `#E5A93C`, Papier `#F7F8FA`, surfaces `#FFFFFF` et `#EEF2F7` |
-| Thème | Rubriques alternées entre fonds clairs et sombres avec `.surface-light`, `.surface-muted` et `.surface-dark` (ou `.on-ink`). La navigation fixe, le hero et le pied de page restent sur fond nuit. |
+| Polices | Archivo et IBM Plex Mono, servies depuis `fonts/` |
+| Couleurs | Encre `#102B35`, ivoire `#F7F6F1` et ambre `#E9AD4C` |
+| Thème | Menu clair et collant, photographies de terrain, fonds de lecture ivoire et pied de page sombre |
 | Pages intérieures | Le gabarit `.page-intro` réunit le fil d’Ariane, le titre, les actions et le visuel. Les pages de service partagent `.detail-page`, `.service-nav`, `.detail-section` et le bandeau `.service-contact` |
-| Tailles | Échelle unique `--t-*` en tête de `style.css` : ne pas ajouter d'autre taille de police. La racine reste à 16 px et les dimensions sont en `rem` |
-| Sections | Navigation par ancres avec `scroll-padding-top` ; la rubrique active est suivie par `IntersectionObserver` sur l'accueil. Plus de découpage en écrans de lecture. |
-| Animations | Les blocs `.reveal` apparaissent à l'entrée dans la fenêtre ; les compteurs `.kpi__num` s'animent. `prefers-reduced-motion` désactive les deux. |
+| Tailles | Typographie fluide en rem, mise en colonnes selon la largeur disponible |
+| Sections | Accès direct aux rubriques par fragment, lecture continue des prestations, sommaires natifs |
+| Animations | Les contenus sont immédiatement visibles. Les compteurs respectent la préférence de mouvement réduit. |
 | Textes | `locales/fr.json` et `locales/en.json` : `i18n.js` remplace le contenu des éléments `data-i18n` au chargement. Modifier un texte dans le HTML seul ne suffit pas |
 | Photos | `img/` : visuels générés par IA, à remplacer par des photos de terrain réelles dès que possible |
 

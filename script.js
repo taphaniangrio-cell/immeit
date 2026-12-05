@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  backToTop?.addEventListener('click', () => window.scrollTo(0, 0));
 
   // ===== Menu mobile =====
   const hamburger = document.getElementById('hamburger');
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 899) toggleMenu(false);
+      if (window.matchMedia('(min-width: 64rem)').matches) toggleMenu(false);
     });
   }
 
@@ -79,12 +79,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function selectedSection() {
+    return main?.querySelector(':scope > section:target, :scope > section:has(:target)');
+  }
+  function selectDestination() {
+    const section = selectedSection();
+    if (!section) return;
+    markSection(section.id);
+    if (section.matches(':target')) window.scrollTo(0, 0);
+  }
+  if (home) {
+    window.addEventListener('hashchange', selectDestination);
+    selectDestination();
+  }
+
   if (home && main && 'IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver(entries => {
       const visible = entries
         .filter(entry => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) markSection(visible.target.id);
+      if (visible && !selectedSection()) markSection(visible.target.id);
     }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.2, 0.5] });
 
     main.querySelectorAll(':scope > section[id]').forEach(section => navObserver.observe(section));
@@ -93,11 +107,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===== Skip link focus =====
   document.querySelector('.skip-link')?.addEventListener('click', event => {
     event.preventDefault();
-    const heading = main?.querySelector('h1, h2, h3') || main;
+    const scope = selectedSection() || main;
+    const heading = scope?.querySelector('h1, h2, h3') || scope;
     if (!heading) return;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
-    main.scrollIntoView({ behavior: 'smooth' });
+    heading.scrollIntoView({ block: 'start' });
   });
 
   // ===== Captures des applications (Modale Accueil) =====
@@ -143,8 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <h2 id="lightbox-title"></h2>
         <form method="dialog"><button type="submit" class="btn btn--ghost" autofocus></button></form>
       </div>
-      <div class="app-preview__frame" style="text-align:center;">
-        <img src="" alt="" style="min-width:0; max-width:100%; max-height:68svh; width:auto; margin-inline:auto;">
+      <div class="app-preview__frame lightbox-frame">
+        <img alt="">
       </div>
     `;
     document.body.appendChild(lightbox);
