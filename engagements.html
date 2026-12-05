@@ -11,8 +11,9 @@
   <link rel="canonical" href="https://www.immeit.com/engagements.html">
   <link rel="icon" type="image/jpeg" href="/logo-immeit.jpeg">
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=85">
+  <link rel="stylesheet" href="/style.css?v=86">
   <meta property="og:title" content="Nos engagements | IMMEIT">
   <meta property="og:description" content="Découvrez les engagements d’IMMEIT en matière de tarifs, de transparence, de réactivité et de suivi.">
   <meta property="og:image" content="https://www.immeit.com/og-image.png">
@@ -48,37 +49,45 @@
     </div>
   </nav>
 
-  <main class="engagement-page" id="main-content">
-    <div class="container engagement-page__layout">
-      <header class="engagement-page__intro">
-        <p class="section__tag" data-i18n="engagement.tag">Engagements</p>
-        <h1 class="section__title" data-i18n="engagement.title">Une collaboration fondée sur la confiance</h1>
-      </header>
-      <div class="commitments">
-        <article class="commitment" data-page-part>
-          <h2 data-i18n="engagement.card1.title">Tarifs compétitifs</h2>
-          <p data-i18n="engagement.card1.desc">Des prestations de qualité à prix justes, avec un excellent rapport qualité-prix et des devis clairs sans surprises.</p>
-        </article>
-        <article class="commitment" data-page-part>
-          <h2 data-i18n="engagement.card2.title">Transparence totale</h2>
-          <p data-i18n="engagement.card2.desc">Contrats et devis sans coûts cachés. Vous savez exactement ce que vous payez, en toute confiance.</p>
-        </article>
-        <article class="commitment" data-page-part>
-          <h2 data-i18n="engagement.card3.title">Réactivité</h2>
-          <p data-i18n="engagement.card3.desc">Actions rapides sur vos contrats et devis pour garantir une expérience client optimale et des délais tenus.</p>
-        </article>
-        <article class="commitment" data-page-part>
-          <h2 data-i18n="engagement.card4.title">Suivi rigoureux</h2>
-          <p data-i18n="engagement.card4.desc">Suivi quotidien des prestations, audits mensuels, formation continue de nos équipes pour une qualité constante.</p>
-        </article>
+  <main class="detail-page engagement-page" id="main-content">
+    <header class="page-intro page-intro--compact on-ink">
+      <div class="container">
+        <nav class="crumb" aria-label="Fil d’Ariane" data-i18n="crumb.label" data-i18n-attr="aria-label">
+          <a href="/" data-i18n="crumb.home">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="engagement.tag">Engagements</span>
+        </nav>
+        <h1 class="page-intro__title" data-i18n="engagement.title">Une collaboration fondée sur la confiance</h1>
       </div>
-      <figure class="engagement-page__visual" data-page-part>
-        <img src="/img/reunion-equipe.webp"
-             srcset="/img/reunion-equipe-768.webp 768w, /img/reunion-equipe.webp 1536w"
-             sizes="(max-width: 899px) 94vw, 48vw" width="1536" height="1024" fetchpriority="high" decoding="async"
-             alt="Une équipe en réunion autour d’une table de travail" data-i18n="engagement.photo.alt" data-i18n-attr="alt">
-      </figure>
-    </div>
+    </header>
+    <section class="detail-section surface-light">
+      <div class="container engagement-page__layout">
+        <div class="commitments">
+          <article class="commitment reveal">
+            <h2 data-i18n="engagement.card1.title">Tarifs compétitifs</h2>
+            <p data-i18n="engagement.card1.desc">Des prestations de qualité à prix justes, avec un excellent rapport qualité-prix et des devis clairs sans surprises.</p>
+          </article>
+          <article class="commitment reveal">
+            <h2 data-i18n="engagement.card2.title">Transparence totale</h2>
+            <p data-i18n="engagement.card2.desc">Contrats et devis sans coûts cachés. Vous savez exactement ce que vous payez, en toute confiance.</p>
+          </article>
+          <article class="commitment reveal">
+            <h2 data-i18n="engagement.card3.title">Réactivité</h2>
+            <p data-i18n="engagement.card3.desc">Actions rapides sur vos contrats et devis pour garantir une expérience client optimale et des délais tenus.</p>
+          </article>
+          <article class="commitment reveal">
+            <h2 data-i18n="engagement.card4.title">Suivi rigoureux</h2>
+            <p data-i18n="engagement.card4.desc">Suivi quotidien des prestations, audits mensuels, formation continue de nos équipes pour une qualité constante.</p>
+          </article>
+        </div>
+        <figure class="engagement-page__visual reveal">
+          <img src="/img/reunion-equipe.webp"
+               srcset="/img/reunion-equipe-768.webp 768w, /img/reunion-equipe.webp 1536w"
+               sizes="(max-width: 899px) 94vw, 48vw" width="1536" height="1024" fetchpriority="high" decoding="async"
+               alt="Une équipe en réunion autour d’une table de travail" data-i18n="engagement.photo.alt" data-i18n-attr="alt">
+        </figure>
+      </div>
+    </section>
   </main>
 
   <footer class="footer on-ink">
@@ -138,7 +147,7 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script src="/i18n.js?v=11"></script>
-  <script src="/script.js?v=65"></script>
+  <script src="/i18n.js?v=12"></script>
+  <script src="/script.js?v=66"></script>
 </body>
 </html>

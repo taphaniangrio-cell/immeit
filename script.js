@@ -10,20 +10,20 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('hashchange', redirectEngagement);
   }
 
-  // ===== Navigation =====
+  // ===== Navigation, Scroll & Retour en haut =====
+  const navbar = document.getElementById('navbar');
   const backToTop = document.getElementById('backToTop');
-
   const contactPanel = document.getElementById('contact');
   const whyContact = document.querySelector('.why-section__closing');
 
   let scrollTicking = false;
   function onScroll() {
-    // Laisser dégagés le bouton de contact et celui du formulaire.
+    navbar?.classList.toggle('is-scrolled', window.scrollY > 24);
     const contactRect = contactPanel?.getBoundingClientRect();
     const onContact = contactRect && contactRect.top < window.innerHeight / 2 && contactRect.bottom > window.innerHeight / 2;
     const whyContactRect = whyContact?.getBoundingClientRect();
     const onWhyContact = whyContactRect && whyContactRect.top < window.innerHeight && whyContactRect.bottom > 0;
-    backToTop?.classList.toggle('visible', window.scrollY > 600 && !onContact && !onWhyContact);
+    backToTop?.classList.toggle('visible', window.scrollY > 500 && !onContact && !onWhyContact);
     scrollTicking = false;
   }
   window.addEventListener('scroll', () => {
@@ -35,39 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  backToTop?.addEventListener('click', () => window.scrollTo(0, 0));
-
-  // ===== Captures des applications =====
-  const applicationPreview = document.getElementById('application-preview');
-  const previewLink = document.getElementById('application-preview-link');
-  if (previewLink && typeof applicationPreview?.showModal === 'function') {
-    const choices = applicationPreview.querySelectorAll('[aria-controls]');
-
-    function selectCapture(selected) {
-      choices.forEach(choice => {
-        const active = choice === selected;
-        const panel = document.getElementById(choice.getAttribute('aria-controls'));
-        choice.setAttribute('aria-pressed', String(active));
-        panel.hidden = !active;
-        if (active) {
-          const frame = panel.querySelector('.app-preview__frame');
-          // Sur un écran étroit, commencer au niveau du contenu de l'application.
-          if (!frame.scrollLeft) frame.scrollLeft = frame.scrollWidth * 0.18;
-        }
-      });
-    }
-
-    previewLink.setAttribute('aria-haspopup', 'dialog');
-    previewLink.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      applicationPreview.showModal();
-      selectCapture(applicationPreview.querySelector('[aria-pressed="true"]'));
-    });
-    choices.forEach(choice => {
-      choice.addEventListener('click', () => selectCapture(choice));
-    });
-  }
+  backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   // ===== Menu mobile =====
   const hamburger = document.getElementById('hamburger');
@@ -97,114 +65,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Les rubriques courtes restent entières. Pour les contenus longs, composer
-  // chaque écran à partir de blocs de lecture mesurés dans leur vraie mise en page.
-  const main = document.querySelector('main');
+  // ===== Scroll-Spy (page d'accueil) =====
   const home = document.documentElement.classList.contains('site-home');
-  const mobileQuery = window.matchMedia('(max-width: 899px)');
-  const controls = document.createElement('nav');
-  controls.className = 'container page-controls';
-  controls.hidden = true;
-  const arrow = '<svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>';
-  controls.innerHTML = '<button type="button">' + arrow + '<span></span></button>' +
-    '<output aria-live="polite" aria-atomic="true"></output><button type="button"><span></span>' + arrow + '</button>';
-  main.after(controls);
-  const [previous, next] = controls.querySelectorAll('button');
-  const count = controls.querySelector('output');
-  previous.setAttribute('aria-controls', main.id);
-  next.setAttribute('aria-controls', main.id);
-
-  let screen = null;
-  let parts = [];
-  let pages = [];
-  let page = 0;
-  let readingAnchor = null;
-
-  function showRange(first, end) {
-    parts.forEach((part, index) => part.toggleAttribute('data-outside-page', index < first || index >= end));
-  }
-
-  function showPage(index) {
-    const range = pages[index];
-    if (!range) return;
-    page = index;
-    showRange(range.first, range.end);
-    previous.disabled = index === 0;
-    next.disabled = index === pages.length - 1;
-    count.textContent = 'Page ' + (index + 1) + ' / ' + pages.length;
-  }
-
-  function chapter(part) {
-    // L'index juridique accompagne le texte. Chaque prestation et chaque
-    // réalisation garde son propre contexte de lecture dans le catalogue.
-    if (!screen.matches('.detail-page') || part.closest('.document-layout')) return null;
-    return part.closest('.detail-item, .web-case, .detail-section, .service-contact');
-  }
-
-  function destination() {
-    // Le fragment existe dès l’ouverture, avant que le navigateur applique :target.
-    try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); }
-    catch { return null; }
-  }
-
-  function layout(preferred) {
-    const target = destination();
-    const active = home ? target?.closest('main > section') : main;
-    const anchor = preferred || target;
-    showRange(0, parts.length);
-    screen?.removeAttribute('data-paged');
-    screen = active;
-    parts = [];
-    pages = [];
-    page = 0;
-    controls.hidden = true;
-    if (!screen) return;
-
-    // Le navigateur gère le défilement ordinaire, l'impression et le pied de page.
-    parts = Array.from(screen.querySelectorAll('[data-page-part]'));
-    const height = document.documentElement.clientHeight;
-    if (parts.length < 2 || screen.offsetHeight <= height + 1) return;
-
-    screen.setAttribute('data-paged', '');
-    controls.hidden = false;
-    const available = height - controls.offsetHeight;
-    let first = 0;
-    function finishPage(end) {
-      pages.push({ first, end });
-      for (let i = first; i < end; i++) parts[i].setAttribute('data-outside-page', '');
-      first = end;
-    }
-    showRange(0, 0);
-    for (let i = 0; i < parts.length; i++) {
-      if (i > first && chapter(parts[i]) !== chapter(parts[first])) finishPage(i);
-      parts[i].removeAttribute('data-outside-page');
-      if (i > first && screen.offsetHeight > available + 1) finishPage(i);
-    }
-    pages.push({ first, end: parts.length });
-    let position = parts.findIndex(part => part.contains(anchor) || anchor?.contains(part));
-    if (position < 0 && anchor) {
-      position = parts.indexOf(anchor.closest('[data-page-group]')?.querySelector('[data-page-part]'));
-    }
-    const index = pages.findIndex(range => position >= range.first && position < range.end);
-    showPage(Math.max(index, 0));
-    if (pages.length === 1) {
-      controls.hidden = true;
-      screen.setAttribute('data-paged', 'single');
-    }
-  }
-
-  function goToPage(index) {
-    showPage(index);
-    readingAnchor = parts[pages[index].first];
-    window.scrollTo(0, 0);
-    // Laisser le clavier à portée de la commande disponible aux deux extrémités.
-    if (previous.disabled) next.focus({ preventScroll: true });
-    if (next.disabled) previous.focus({ preventScroll: true });
-  }
-  previous.addEventListener('click', () => goToPage(page - 1));
-  next.addEventListener('click', () => goToPage(page + 1));
-
+  const main = document.querySelector('main');
   const menuLinks = Array.from(document.querySelectorAll('.nav__link[href^="#"]'));
+
   function markSection(id) {
     menuLinks.forEach(link => {
       const current = link.hash.slice(1) === id;
@@ -213,70 +78,110 @@ document.addEventListener('DOMContentLoaded', () => {
       else link.removeAttribute('aria-current');
     });
   }
-  function openDestination() {
-    const target = destination();
-    readingAnchor = target;
-    layout(target);
-    if (home) markSection(screen?.id);
-    if (target && (screen?.hasAttribute('data-paged') || target === screen)) window.scrollTo(0, 0);
-  }
-  window.addEventListener('hashchange', openDestination);
-  window.addEventListener('pageshow', event => {
-    if (event.persisted) openDestination();
-  });
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href]');
-    if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (link.hash && link.href === location.href && screen) {
-      event.preventDefault();
-      openDestination();
-    }
-  });
 
-  let layoutFrame;
-  function refreshLayout() {
-    cancelAnimationFrame(layoutFrame);
-    layoutFrame = requestAnimationFrame(() => {
-      const focused = document.activeElement?.closest('[data-page-part]');
-      layout(focused || readingAnchor);
-    });
-  }
-  window.addEventListener('resize', refreshLayout);
-  document.fonts?.ready.then(refreshLayout);
-  function updateControlsLanguage() {
-    controls.setAttribute('aria-label', window.I18N?.__('reader.label') || 'Navigation dans cette rubrique');
-    previous.querySelector('span').textContent = window.I18N?.__('reader.previous') || 'Précédent';
-    next.querySelector('span').textContent = window.I18N?.__('reader.next') || 'Suivant';
-    refreshLayout();
-  }
-  updateControlsLanguage();
-  window.I18N?.onLanguageChange(updateControlsLanguage);
-  main.addEventListener('toggle', event => {
-    if (event.target.matches('.faq__item[open]') && screen?.contains(event.target)) {
-      readingAnchor = event.target;
-      refreshLayout();
-    }
-  }, true);
-  openDestination();
+  if (home && main && 'IntersectionObserver' in window) {
+    const navObserver = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) markSection(visible.target.id);
+    }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.2, 0.5] });
 
+    main.querySelectorAll(':scope > section[id]').forEach(section => navObserver.observe(section));
+  }
+
+  // ===== Skip link focus =====
   document.querySelector('.skip-link')?.addEventListener('click', event => {
     event.preventDefault();
-    const scope = screen || main;
-    const heading = Array.from(scope.querySelectorAll('h1, h2, h3')).find(el => el.getClientRects().length) || scope;
+    const heading = main?.querySelector('h1, h2, h3') || main;
+    if (!heading) return;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
+    main.scrollIntoView({ behavior: 'smooth' });
   });
 
-  if (home) {
-    const observer = new IntersectionObserver(entries => {
-      if (screen) return;
-      const current = entries.find(entry => entry.isIntersecting);
-      if (current) markSection(current.target.id);
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    main.querySelectorAll(':scope > section').forEach(section => observer.observe(section));
+  // ===== Captures des applications (Modale Accueil) =====
+  const applicationPreview = document.getElementById('application-preview');
+  const previewLink = document.getElementById('application-preview-link');
+  if (previewLink && typeof applicationPreview?.showModal === 'function') {
+    const choices = applicationPreview.querySelectorAll('[aria-controls]');
+
+    function selectCapture(selected) {
+      choices.forEach(choice => {
+        const active = choice === selected;
+        const panel = document.getElementById(choice.getAttribute('aria-controls'));
+        choice.setAttribute('aria-pressed', String(active));
+        if (panel) panel.hidden = !active;
+        if (active && panel) {
+          const frame = panel.querySelector('.app-preview__frame');
+          if (frame && !frame.scrollLeft) frame.scrollLeft = frame.scrollWidth * 0.12;
+        }
+      });
+    }
+
+    previewLink.setAttribute('aria-haspopup', 'dialog');
+    previewLink.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      applicationPreview.showModal();
+      selectCapture(applicationPreview.querySelector('[aria-pressed="true"]'));
+    });
+    choices.forEach(choice => choice.addEventListener('click', () => selectCapture(choice)));
+    applicationPreview.addEventListener('click', event => {
+      if (event.target === applicationPreview) applicationPreview.close();
+    });
   }
 
-  // ===== Indicateurs =====
+  // ===== Lightbox des captures (Page Développement Web) =====
+  const zoomLinks = Array.from(document.querySelectorAll('.web-shot figcaption a, .web-hero__proof figcaption > a, .web-shot__phone'));
+  if (zoomLinks.length && typeof HTMLDialogElement === 'function') {
+    const lightbox = document.createElement('dialog');
+    lightbox.className = 'app-preview on-ink';
+    lightbox.setAttribute('aria-labelledby', 'lightbox-title');
+    lightbox.innerHTML = `
+      <div class="app-preview__header">
+        <h2 id="lightbox-title"></h2>
+        <form method="dialog"><button type="submit" class="btn btn--ghost" autofocus></button></form>
+      </div>
+      <div class="app-preview__frame" style="text-align:center;">
+        <img src="" alt="" style="min-width:0; max-width:100%; max-height:68svh; width:auto; margin-inline:auto;">
+      </div>
+    `;
+    document.body.appendChild(lightbox);
+    const lbTitle = lightbox.querySelector('#lightbox-title');
+    const lbClose = lightbox.querySelector('button');
+    const lbImg = lightbox.querySelector('img');
+
+    function syncLightboxLabels() {
+      lbClose.textContent = window.I18N?.__('services.preview.close') || 'Fermer';
+    }
+    syncLightboxLabels();
+    window.I18N?.onLanguageChange(syncLightboxLabels);
+
+    zoomLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const figure = link.closest('figure');
+        const sourceImg = link.querySelector('img') || figure?.querySelector('img');
+        const caption = figure?.querySelector('figcaption span')?.textContent?.trim()
+          || figure?.querySelector('.web-hero__caption')?.textContent?.trim()
+          || sourceImg?.alt
+          || '';
+        lbImg.src = link.href;
+        lbImg.alt = sourceImg?.alt || caption;
+        lbTitle.textContent = caption;
+        lightbox.showModal();
+      });
+    });
+
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
+
+  // ===== Animations d'apparition & Indicateurs KPI =====
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const kpiNumbers = document.querySelectorAll('.kpi__num');
 
   function formatKpi(value, decimals) {
@@ -284,11 +189,52 @@ document.addEventListener('DOMContentLoaded', () => {
     return value.toLocaleString(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
+  function animateKpi(el) {
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimal, 10) || 0;
+    if (isNaN(target)) return;
+    if (reducedMotion) {
+      el.textContent = formatKpi(target, decimals);
+      el.dataset.animated = '1';
+      return;
+    }
+    if (el.dataset.animated) return;
+    el.dataset.animated = '1';
+    const duration = 900;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = formatKpi(target * eased, decimals);
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = formatKpi(target, decimals);
+    }
+    requestAnimationFrame(tick);
+  }
+
   window.I18N?.onLanguageChange(() => {
     kpiNumbers.forEach(el => {
       el.textContent = formatKpi(parseFloat(el.dataset.target), parseInt(el.dataset.decimal, 10) || 0);
     });
   });
+
+  const revealTargets = document.querySelectorAll('.reveal, .kpi');
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        const kpiNum = entry.target.querySelector('.kpi__num');
+        if (kpiNum) animateKpi(kpiNum);
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    revealTargets.forEach(el => revealObserver.observe(el));
+  } else {
+    revealTargets.forEach(el => el.classList.add('is-visible'));
+    kpiNumbers.forEach(animateKpi);
+  }
 
   // ===== Toast =====
   function showToast(message, type) {
@@ -324,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contactForm');
   if (!form) return;
 
+  const mobileQuery = window.matchMedia('(max-width: 899px)');
   const prenomInput = document.getElementById('prenom');
   const nomInput = document.getElementById('nom');
   const emailInput = document.getElementById('email');
@@ -537,7 +484,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return { prenom, nom, email, telephone, sujet, message, botcheck: !!form.querySelector('[name="botcheck"]')?.checked };
     }
 
-    // Lit une réponse JSON sans propager une erreur de parsing (405/404/HTML)
     async function readJson(r) {
       const type = (r.headers.get('content-type') || '').toLowerCase();
       if (!type.includes('application/json')) return null;
@@ -546,7 +492,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let ok = false;
 
-    // 1) Cloudflare Worker — API JSON (prioritaire si configurée)
     if (!ok && WORKER_API) {
       try {
         const r = await fetch(WORKER_API, {
@@ -558,10 +503,8 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) { console.warn('Worker API failed:', e); }
     }
 
-    // 2) Web3Forms — hébergement 100 % statique, aucun serveur requis
     if (!ok && WEB3FORMS_KEY) {
       try {
-        // Corps encodé en URL : les noms de champs accentués passent mal en multipart
         const params = new URLSearchParams({
           access_key: WEB3FORMS_KEY,
           subject: '[IMMEIT - Demande] ' + sujet,
@@ -594,7 +537,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // 3) Repli mailto: — ouvre le logiciel de messagerie du visiteur
     const mailBody = `Prénom: ${prenom}\nNom: ${nom}\nEmail: ${email}\nTéléphone: ${telephone}\nSujet: ${sujet}\n\n${message}`;
     window.location.href = 'mailto:contact@immeit.com'
       + '?subject=' + encodeURIComponent('[IMMEIT - Demande] ' + sujet)
