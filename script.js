@@ -1,15 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  if (document.documentElement.classList.contains('site-home')) {
-    const redirectEngagement = () => {
-      if (window.location.hash !== '#engagement') return false;
-      window.location.replace('/engagements.html' + window.location.search);
-      return true;
-    };
-    if (redirectEngagement()) return;
-    window.addEventListener('hashchange', redirectEngagement);
-  }
-
   // ===== Navigation, Scroll & Retour en haut =====
   const navbar = document.getElementById('navbar');
   const backToTop = document.getElementById('backToTop');
@@ -51,7 +41,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     hamburger.addEventListener('click', () => toggleMenu());
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+    // Garder le menu en place jusqu'au changement de document.
+    navLinks.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (link && link.origin === location.origin && link.pathname === location.pathname &&
+          link.search === location.search) toggleMenu(false);
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) toggleMenu(false);
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navLinks.classList.contains('open')) {
@@ -80,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function selectedSection() {
-    return main?.querySelector(':scope > section:target, :scope > section:has(:target)');
+    return main?.querySelector(':scope > section:is(:target, [data-entry], :has(:target))');
   }
   function selectDestination() {
     const section = selectedSection();
@@ -561,4 +559,197 @@ document.addEventListener('DOMContentLoaded', () => {
     showConfirmation((window.I18N?.__('toast.fallback') || 'Votre logiciel de messagerie va s\'ouvrir avec le message pré-rempli. Sinon, écrivez-nous à ') + '<a href="mailto:contact@immeit.com">contact@immeit.com</a>');
   });
 
+});
+
+// Lay out the selected destination in complete, readable groups on short screens.
+// Wider layouts and the continuous service catalogue use their native document flow.
+document.addEventListener('DOMContentLoaded', () => {
+  const main = document.querySelector('main');
+  const header = document.getElementById('navbar');
+  if (!main || !header) return;
+
+  const controls = document.createElement('nav');
+  controls.className = 'reader-controls';
+  controls.innerHTML = '<button type="button"></button><output aria-live="polite" aria-atomic="true"></output><button type="button"></button>';
+  const [previous, counter, next] = controls.children;
+  let scope;
+  let pages = [];
+  let current = 0;
+  let frame = 0;
+  const branches = new Map();
+
+  function fragment() {
+    return document.getElementById(location.hash.slice(1));
+  }
+
+  function destination(target) {
+    if (main.querySelector('.document-layout')) return target?.closest('.document-copy section') || main;
+    if (main.matches('.engagement-page')) return main;
+    if (main.querySelector('#hero')) {
+      return main.querySelector(':scope > section:is(:target, [data-entry], :has(:target))') || main.querySelector('#hero');
+    }
+    return (target && main.contains(target) && target.closest('.web-case, .detail-item, main > .detail-section')) ||
+      main.querySelector('.page-intro');
+  }
+
+  function labelControls() {
+    const en = document.documentElement.lang === 'en';
+    controls.setAttribute('aria-label', en ? 'Reading navigation' : 'Navigation de lecture');
+    previous.textContent = en ? '← Previous' : '← Précédent';
+    next.textContent = en ? 'Next →' : 'Suivant →';
+    counter.textContent = en ? 'View ' + (current + 1) + ' of ' + pages.length : 'Vue ' + (current + 1) + ' sur ' + pages.length;
+    previous.disabled = current === 0;
+    next.disabled = current >= pages.length - 1;
+  }
+
+  function clearView() {
+    scope?.querySelectorAll('[data-read-omit]').forEach(el => el.removeAttribute('data-read-omit'));
+    scope?.removeAttribute('data-read-view');
+    scope?.style.removeProperty('min-height');
+    controls.remove();
+    branches.clear();
+    pages = [];
+    current = 0;
+  }
+
+  // Split at a structural boundary only if the entire article, card or group
+  // cannot fit by itself. Inline text, controls and their labels stay together.
+  function childrenOf(el) {
+    if (!el.matches('main, section, div, article, aside, header, nav, ul, ol, dl, form, li') ||
+        el.matches('.field, .form__foot, .svc__media, [data-i18n]') ||
+        Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim())) return [];
+    const children = Array.from(el.children).filter(child =>
+      !child.matches('script, style, template, dialog, [hidden], .form__trap') && getComputedStyle(child).display !== 'none');
+    if (el.id === 'hero') children.sort((a, b) => Number(b.matches('.hero__inner')) - Number(a.matches('.hero__inner')));
+    return children;
+  }
+
+  function show(parts) {
+    const ancestors = new Set();
+    for (const part of parts) {
+      for (let node = part; node && node !== scope; node = node.parentElement) ancestors.add(node);
+    }
+    for (const [parent, children] of branches) {
+      // A selected parent includes its entire subtree, even if it was split earlier.
+      const whole = parts.some(part => part.contains(parent));
+      for (const child of children) child.toggleAttribute('data-read-omit', !whole && !ancestors.has(child));
+    }
+  }
+
+  function pageFor(element) {
+    if (!element || element === scope) return 0;
+    return Math.max(0, pages.findIndex(parts => parts.some(part => part.contains(element) || element.contains(part))));
+  }
+
+  function turnTo(index, moveFocus) {
+    if (!pages[index]) return;
+    current = index;
+    show(pages[index]);
+    labelControls();
+    if (moveFocus) {
+      followFragment = false;
+      const part = pages[index][0];
+      const heading = Array.from(part.querySelectorAll('h1,h2,h3,h4')).find(h => h.getClientRects().length);
+      const start = heading || part;
+      if (start.tabIndex < 0) start.setAttribute('tabindex', '-1');
+      start.focus({preventScroll:true});
+      align();
+    }
+  }
+
+  function align() {
+    const top = window.scrollY + scope.getBoundingClientRect().top - header.getBoundingClientRect().height;
+    window.scrollTo({top: Math.max(0, top), behavior:'instant'});
+  }
+
+  function layout(navigating = false) {
+    const target = fragment();
+    const focused = scope?.contains(document.activeElement) && document.activeElement !== scope;
+    const before = focused ? document.activeElement : pages[current]?.[0];
+    clearView();
+    scope = destination(target);
+    if (!scope) return;
+    const room = document.documentElement.clientHeight - header.getBoundingClientRect().height;
+    const shouldAlign = target && (navigating || followFragment);
+    if (scope.getBoundingClientRect().height <= room + 1) {
+      if (shouldAlign) align();
+      return;
+    }
+
+    labelControls();
+    scope.after(controls);
+    const available = room - controls.getBoundingClientRect().height;
+    scope.style.setProperty('min-height', '0px', 'important');
+    scope.setAttribute('data-read-view', '');
+    let group = [];
+    function fits(parts) {
+      show(parts);
+      return scope.getBoundingClientRect().height <= available + 1;
+    }
+    function pack(part) {
+      if (fits([...group, part])) { group.push(part); return; }
+      if (!fits([part])) {
+        const children = childrenOf(part);
+        if (children.length) {
+          branches.set(part, children);
+          children.forEach(pack);
+          return;
+        }
+      }
+      if (group.length) pages.push(group);
+      group = [part];
+    }
+    const first = childrenOf(scope);
+    branches.set(scope, first);
+    first.forEach(pack);
+    if (group.length) pages.push(group);
+    if (pages.length < 2) {
+      clearView();
+      if (shouldAlign) align();
+      return;
+    }
+    scope.style.setProperty('min-height', Math.max(0, available) + 'px', 'important');
+    turnTo(pageFor(shouldAlign ? target : before || target), false);
+    if (shouldAlign) align();
+  }
+
+  let pendingNavigation = false, followFragment = Boolean(location.hash);
+  function schedule(navigating = false) {
+    pendingNavigation ||= navigating;
+    if (navigating) followFragment = true;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const alignToLink = pendingNavigation;
+      pendingNavigation = false;
+      layout(alignToLink);
+    });
+  }
+  previous.addEventListener('click', () => turnTo(current - 1, true));
+  next.addEventListener('click', () => turnTo(current + 1, true));
+  window.addEventListener('hashchange', () => schedule(true));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link && link.origin === location.origin && link.pathname === location.pathname &&
+        link.hash && link.hash === location.hash && !event.defaultPrevented) schedule(true);
+  });
+  window.addEventListener('resize', () => schedule());
+  window.addEventListener('load', () => schedule());
+  window.addEventListener('wheel', () => { followFragment = false; }, {passive:true});
+  window.addEventListener('touchmove', () => { followFragment = false; }, {passive:true});
+  window.addEventListener('keydown', () => { followFragment = false; });
+  window.addEventListener('beforeprint', clearView);
+  window.addEventListener('afterprint', () => schedule());
+  document.fonts.ready.then(() => schedule());
+  window.I18N?.onLanguageChange(() => schedule());
+  main.addEventListener('toggle', e => { if (e.target.matches('details') && scope?.contains(e.target)) schedule(); }, true);
+  // The form's validation runs first. Reveal its first incomplete field even
+  // when the phone layout puts that field on an earlier view.
+  main.addEventListener('submit', e => {
+    const input = e.target.querySelector('[aria-invalid="true"], :required:invalid');
+    if (input && pages.length && scope.contains(input)) {
+      turnTo(pageFor(input), false);
+      input.focus();
+    }
+  });
+  layout(Boolean(location.hash));
 });
