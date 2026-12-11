@@ -240,6 +240,41 @@ button { cursor: pointer; }
   .sheet__grid, .sheet__stats, .kpis { grid-template-columns: minmax(0, 1fr); }
   .footer__grid { grid-template-columns: minmax(0, 1fr); }
 }
+/* Controls sit inside the photograph so a change of slide never moves the page. */
+.hero__media { margin: 0; isolation: isolate; overflow: hidden; }
+.hero__slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.hero__slide.is-current { opacity: 1; }
+.hero__media .hero__slide:not(:first-child) img { object-position: center; }
+.hero-gallery {
+  position: absolute; z-index: 1; inset: auto 0 0;
+  display: flex; align-items: end; justify-content: space-between; gap: .5rem;
+  padding: clamp(.6rem, 2vw, 2rem);
+  background: linear-gradient(transparent, rgb(5 23 31 / 88%));
+  padding-top: clamp(1.4rem, 4vw, 3rem);
+}
+.hero-gallery__choices { display: flex; gap: clamp(.25rem, .8vw, .8rem); flex-wrap: wrap; }
+.hero-gallery button {
+  display: grid; place-items: center; min-height: 44px;
+  background: #102b35; color: #fff; border: 1px solid #9bafaf;
+  border-radius: .2rem; font: 600 clamp(.78rem, 1.05vw, 1rem)/1.2 var(--font);
+  padding: .55rem clamp(.4rem, .85vw, .9rem); cursor: pointer;
+}
+.hero-gallery__choices [aria-pressed="true"] { color: #102b35; background: var(--signal); border-color: var(--signal); }
+.hero-gallery button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.hero-gallery__play { width: 44px; flex: none; }
+.hero-gallery__play svg { width: 19px; height: 19px; }
+.hero-gallery__play .pause { stroke: currentColor; stroke-width: 3; }
+.hero-gallery__play .play { fill: currentColor; }
+.hero-gallery__play[aria-pressed="true"] .play, .hero-gallery__play[aria-pressed="false"] .pause { display: none; }
+
+.section__num {
+  display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap;
+}
+.section__num::after {
+  content: ''; width: clamp(1.5rem, 3vw, 3.25rem); height: 2px; background: currentColor;
+}
+@media print { .hero-gallery { display: none; } }
+
 /* The text stays readable throughout each entrance. Only the photograph moves inside its frame. */
 @media screen and (prefers-reduced-motion: no-preference) {
   :root { --motion-ease: cubic-bezier(.2,.72,.22,1); }
@@ -248,12 +283,17 @@ button { cursor: pointer; }
     from { opacity: .76; translate: 0 6px; }
     to { opacity: 1; translate: 0 0; }
   }
-  @keyframes settle-photo { from { scale: 1.035; } to { scale: 1; } }
+  @keyframes settle-photo { from { scale: 1.065; } to { scale: 1; } }
   @keyframes draw-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes open-backdrop { from { opacity: .55; } to { opacity: 1; } }
 
   .hero__media { overflow: clip; }
-  .hero__media img { animation: settle-photo 900ms var(--motion-ease); }
+  .hero__slide { transition: opacity 720ms ease-in-out; }
+  .hero__slide.is-current img { animation: settle-photo 1400ms var(--motion-ease); }
+  .hero-gallery button { transition: background-color 230ms, border-color 230ms, color 230ms; }
+  .section__num::after { transform-origin: left; animation: draw-rule 750ms var(--motion-ease); }
+  .services__grid > .svc.reveal.is-visible { animation: card-arrive 660ms var(--motion-ease) var(--entry-delay, 0ms) backwards; }
+  @keyframes card-arrive { from { opacity: .65; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
   .hero__title, .page-intro__title { animation: arrive 410ms var(--motion-ease); }
   .hero__lead, .page-intro__lead { animation: arrive 420ms var(--motion-ease) 45ms backwards; }
   .hero__actions, .page-intro__actions { animation: arrive 420ms var(--motion-ease) 90ms backwards; }
@@ -263,8 +303,8 @@ button { cursor: pointer; }
   .faq__item[open] .faq__answer, .app-preview[open], .nav__links.open {
     animation: arrive 320ms var(--motion-ease) var(--entry-delay, 0ms) backwards;
   }
-  :is(.services__grid, .steps, .commitments, .clim-services__grid, .kpis) > :nth-child(2) { --entry-delay: 45ms; }
-  :is(.services__grid, .steps, .commitments, .clim-services__grid, .kpis) > :nth-child(3) { --entry-delay: 80ms; }
+  :is(.services__grid, .steps, .commitments, .clim-services__grid, .kpis) > :nth-child(2) { --entry-delay: 85ms; }
+  :is(.services__grid, .steps, .commitments, .clim-services__grid, .kpis) > :nth-child(3) { --entry-delay: 155ms; }
   :is(.steps, .commitments, .clim-services__grid, .kpis) > :nth-child(n+4) { --entry-delay: 110ms; }
 
   .step.is-visible::before, .kpi.is-visible .kpi__gauge span {

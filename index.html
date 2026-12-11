@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=92">
+  <link rel="stylesheet" href="/style.css?v=93">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
   <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
@@ -353,11 +353,30 @@
 
   <main id="main-content">
 <section class="hero on-ink" id="hero">
-  <picture class="hero__media">
-    <source media="(max-width: 760px)" srcset="/img/hero-usine-860.webp" type="image/webp">
-    <source srcset="/img/hero-usine.webp" type="image/webp">
-    <img src="/img/hero-usine.jpg" alt="" width="1536" height="864" fetchpriority="high">
-  </picture>
+  <figure class="hero__media">
+    <picture class="hero__slide is-current">
+      <source media="(max-width: 760px)" srcset="/img/hero-usine-860.webp" type="image/webp">
+      <source srcset="/img/hero-usine.webp" type="image/webp">
+      <img src="/img/hero-usine.jpg" alt="" width="1536" height="864" fetchpriority="high">
+    </picture>
+    <picture class="hero__slide">
+      <img src="/img/atelier-tableau-de-bord.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+    </picture>
+    <picture class="hero__slide">
+      <source media="(max-width: 760px)" srcset="/img/climatisation/salon-640.webp">
+      <img src="/img/climatisation/salon.webp" width="1130" height="722" alt="" loading="lazy" decoding="async">
+    </picture>
+    <figcaption class="hero-gallery" hidden>
+      <div class="hero-gallery__choices" role="group" aria-label="Choisir un domaine d’activité" data-i18n="gallery.choose" data-i18n-attr="aria-label">
+        <button type="button" aria-pressed="true" data-i18n="gallery.industry">Industrie</button>
+        <button type="button" aria-pressed="false" data-i18n="gallery.digital">Numérique</button>
+        <button type="button" aria-pressed="false" data-i18n="services.card2.title">Climatisation</button>
+      </div>
+      <button class="hero-gallery__play" type="button" aria-label="Défilement automatique" data-i18n="gallery.play" data-i18n-attr="aria-label" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M6 4v12m8-12v12"/><path class="play" d="m6 4 9 6-9 6z"/></svg>
+      </button>
+    </figcaption>
+  </figure>
   <div class="hero__inner container">
     <p class="hero__kicker" data-i18n="hero.kicker">Méthodes maintenance & performance industrielle</p>
     <h1 class="hero__title" data-i18n="hero.title">Méthodes fiables<br/> pour une<br/> <span class="hero__accent">production durable</span></h1>
@@ -920,6 +939,6 @@
   </button>
 
   <script defer src="/i18n.js?v=12"></script>
-  <script defer src="/script.js?v=71"></script>
+  <script defer src="/script.js?v=72"></script>
 </body>
 </html>

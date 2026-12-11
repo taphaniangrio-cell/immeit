@@ -63,6 +63,83 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const gallery = document.querySelector('.hero-gallery');
+  if (gallery) {
+    const media = gallery.closest('figure');
+    const slides = [...media.querySelectorAll('.hero__slide')];
+    const choices = [...gallery.querySelectorAll('.hero-gallery__choices button')];
+    const play = gallery.querySelector('.hero-gallery__play');
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let automatic = !preference.matches;
+    let inView = false;
+    let current = 0;
+    let request = 0;
+    let timer;
+
+    function schedule() {
+      clearTimeout(timer);
+      play.setAttribute('aria-pressed', String(automatic));
+      if (automatic && inView && !document.hidden) {
+        timer = setTimeout(() => show((current + 1) % slides.length), 5000);
+      }
+    }
+
+    async function show(index) {
+      const token = ++request;
+      clearTimeout(timer);
+      const img = slides[index].querySelector('img');
+      try {
+        img.loading = 'eager';
+        await img.decode();
+      } catch {
+        if (token === request) { automatic = false; schedule(); }
+        return;
+      }
+      if (token !== request) return;
+      current = index;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-current', i === index);
+        choices[i].setAttribute('aria-pressed', String(i === index));
+      });
+      schedule();
+    }
+
+    choices.forEach((button, index) => button.addEventListener('click', () => {
+      automatic = false;
+      show(index);
+    }));
+    play.addEventListener('click', () => {
+      ++request;
+      automatic = !automatic;
+      schedule();
+    });
+    gallery.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) {
+        ++request;
+        automatic = false;
+        schedule();
+      }
+    });
+    preference.addEventListener('change', () => {
+      ++request;
+      automatic = !preference.matches && !gallery.contains(document.activeElement);
+      schedule();
+    });
+    document.addEventListener('visibilitychange', () => { ++request; schedule(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (!inView) ++request;
+        schedule();
+      }, { threshold: .2 }).observe(media);
+    } else {
+      automatic = false;
+      inView = true;
+    }
+    gallery.hidden = false;
+    schedule();
+  }
+
   // ===== Scroll-Spy (page d'accueil) =====
   const home = document.documentElement.classList.contains('site-home');
   const main = document.querySelector('main');
