@@ -240,6 +240,61 @@ button { cursor: pointer; }
   .sheet__grid, .sheet__stats, .kpis { grid-template-columns: minmax(0, 1fr); }
   .footer__grid { grid-template-columns: minmax(0, 1fr); }
 }
+/* The text stays readable throughout each entrance. Only the photograph moves inside its frame. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root { --motion-ease: cubic-bezier(.2,.72,.22,1); }
+
+  @keyframes arrive {
+    from { opacity: .76; translate: 0 6px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes settle-photo { from { scale: 1.035; } to { scale: 1; } }
+  @keyframes draw-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes open-backdrop { from { opacity: .55; } to { opacity: 1; } }
+
+  .hero__media { overflow: clip; }
+  .hero__media img { animation: settle-photo 900ms var(--motion-ease); }
+  .hero__title, .page-intro__title { animation: arrive 410ms var(--motion-ease); }
+  .hero__lead, .page-intro__lead { animation: arrive 420ms var(--motion-ease) 45ms backwards; }
+  .hero__actions, .page-intro__actions { animation: arrive 420ms var(--motion-ease) 90ms backwards; }
+
+  .reveal.is-visible:not(.detail-item, .web-case),
+  [data-catalog-ready] [data-selected] > :is(h3, .web-case__copy, .web-shot--primary),
+  .faq__item[open] .faq__answer, .app-preview[open], .nav__links.open {
+    animation: arrive 320ms var(--motion-ease) var(--entry-delay, 0ms) backwards;
+  }
+  :is(.services__grid, .steps, .commitments, .clim-services__grid, .kpis) > :nth-child(2) { --entry-delay: 45ms; }
+  :is(.services__grid, .steps, .commitments, .clim-services__grid, .kpis) > :nth-child(3) { --entry-delay: 80ms; }
+  :is(.steps, .commitments, .clim-services__grid, .kpis) > :nth-child(n+4) { --entry-delay: 110ms; }
+
+  .step.is-visible::before, .kpi.is-visible .kpi__gauge span {
+    transform-origin: left;
+    animation: draw-rule 680ms var(--motion-ease) var(--entry-delay, 0ms) backwards;
+  }
+  .app-preview[open]::backdrop { animation: open-backdrop 220ms ease-out; }
+
+  .nav__link:not(.nav__link--cta)::after {
+    background: #b2792c;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 175ms var(--motion-ease);
+  }
+  .nav__link:not(.nav__link--cta):is(:hover, :focus-visible, [aria-current], .active)::after { transform: scaleX(1); }
+  .hamburger span { transition: transform 180ms var(--motion-ease); }
+  .btn .icon-arrow, .svc__cta svg { transition: transform 170ms var(--motion-ease); }
+  .detail-index a, .app-preview__choices button { transition: color 160ms, background-color 160ms; }
+  .faq__icon { transition: color 160ms, background-color 160ms; }
+  .faq__icon::after { transition: transform 175ms var(--motion-ease); }
+  .faq__item[open] .faq__icon::after { display: block; transform: translate(-50%, -50%) rotate(0deg); }
+  .svc { transition: box-shadow 180ms, border-color 180ms; }
+  .btn:focus-visible .icon-arrow, .svc:focus-within .svc__cta svg { transform: translateX(3px); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover .icon-arrow, .svc:hover .svc__cta svg { transform: translateX(3px); }
+    .svc:hover, .svc:focus-within { box-shadow: 0 6px 16px rgb(16 43 53 / 10%); border-color: #8d9e99; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; scroll-behavior: auto !important; }
 }

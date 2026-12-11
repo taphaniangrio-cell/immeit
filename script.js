@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===== Animations d'apparition & Indicateurs KPI =====
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const kpiNumbers = document.querySelectorAll('.kpi__num');
 
   function formatKpi(value, decimals) {
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = parseFloat(el.dataset.target);
     const decimals = parseInt(el.dataset.decimal, 10) || 0;
     if (isNaN(target)) return;
-    if (reducedMotion) {
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
       el.textContent = formatKpi(target, decimals);
       el.dataset.animated = '1';
       return;
@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const duration = 900;
     const start = performance.now();
     function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
+      const progress = reducedMotion.matches ? 1 : Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       el.textContent = formatKpi(target * eased, decimals);
       if (progress < 1) requestAnimationFrame(tick);
@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const revealTargets = document.querySelectorAll('.reveal, .kpi');
-  if ('IntersectionObserver' in window && !reducedMotion) {
+  if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
