@@ -102,6 +102,68 @@ document.addEventListener('DOMContentLoaded', () => {
     main.querySelectorAll(':scope > section[id]').forEach(section => navObserver.observe(section));
   }
 
+// Each catalogue opens on its first sheet. The fragment also identifies a
+  // sheet when arriving from an offer, a bookmark or the browser history.
+  document.querySelectorAll('[data-catalog]').forEach(catalog => {
+    const index = catalog.querySelector('.detail-index');
+    const links = Array.from(index.querySelectorAll('a[href^="#"]'));
+    const entries = links.map(link => document.getElementById(link.hash.slice(1)));
+    if (!links.length || entries.some(entry => !catalog.contains(entry))) return;
+
+    const picker = document.createElement('select');
+    picker.className = 'catalog-picker';
+    picker.setAttribute('data-i18n', index.dataset.i18n);
+    picker.setAttribute('data-i18n-attr', 'aria-label');
+    picker.setAttribute('aria-label', index.getAttribute('aria-label'));
+    links.forEach(link => {
+      const option = new Option(link.textContent, link.hash);
+      option.dataset.i18n = link.dataset.i18n;
+      picker.add(option);
+    });
+    index.after(picker);
+
+    function selectEntry() {
+      const target = document.getElementById(location.hash.slice(1));
+      const position = entries.findIndex(entry => entry.contains(target));
+      const selected = position < 0 ? 0 : position;
+      entries.forEach((entry, i) => {
+        entry.toggleAttribute('data-selected', i === selected);
+        if (i === selected) links[i].setAttribute('aria-current', 'location');
+        else links[i].removeAttribute('aria-current');
+      });
+      picker.selectedIndex = selected;
+      catalog.setAttribute('data-catalog-ready', '');
+      // Keep the choices in view when opening a sheet by name.
+      if (position >= 0) catalog.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+
+    function openEntry(hash) {
+      if (location.hash !== hash) history.pushState(null, '', hash);
+      selectEntry();
+    }
+
+    // Select before the browser tries to scroll to an inactive sheet.
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || !links.some(item => item.hash === link.hash)) return;
+      event.preventDefault();
+      openEntry(link.hash);
+      if (!index.contains(link)) {
+        const heading = catalog.querySelector('[data-selected] h3');
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    });
+    picker.addEventListener('change', () => openEntry(picker.value));
+    window.addEventListener('hashchange', selectEntry);
+    // On a deep link the initial native fragment scroll can run after DOMContentLoaded.
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) requestAnimationFrame(selectEntry);
+    }, { once: true });
+    selectEntry();
+  });
+
   // ===== Skip link focus =====
   document.querySelector('.skip-link')?.addEventListener('click', event => {
     event.preventDefault();
@@ -566,7 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   const main = document.querySelector('main');
   const header = document.getElementById('navbar');
-  if (!main || !header) return;
+  if (!main || !header || main.classList.contains('service-page')) return;
 
   const controls = document.createElement('nav');
   controls.className = 'reader-controls';
@@ -584,12 +646,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function destination(target) {
     if (main.querySelector('.document-layout')) return target?.closest('.document-copy section') || main;
-    if (main.matches('.engagement-page')) return main;
     if (main.querySelector('#hero')) {
       return main.querySelector(':scope > section:is(:target, [data-entry], :has(:target))') || main.querySelector('#hero');
     }
-    return (target && main.contains(target) && target.closest('.web-case, .detail-item, main > .detail-section')) ||
-      main.querySelector('.page-intro');
+    return main.querySelector('.page-intro');
   }
 
   function labelControls() {
