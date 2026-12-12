@@ -34,8 +34,48 @@
     }
   }
 
+  // Points de césure facultatifs pour les termes métier, y compris quand
+  // le navigateur n'a pas de dictionnaire de césure pour la langue active.
+  const hyphenation = {
+    fr: [
+      'équi-pe-ments', 'main-te-nance', 'pro-fes-sion-na-lisme', 'effi-ca-ce-ment',
+      'dis-po-ni-bi-lité', 'per-for-mance', 'per-for-mances', 'dé-pla-ce-ments',
+      'per-for-mants', 'mé-thodes', 'pré-dic-tive', 'pré-ven-tive', 'con-ti-nue',
+      'in-dus-trielle', 'in-dus-trielles', 'ex-ploi-tables', 'con-tri-bué',
+      'in-ter-ven-tion', 'fonc-tion-nelles', 'men-suels', 'fonc-tion-ne-ment',
+      'com-pé-tences', 'ré-cur-rences', 'op-ti-mi-sa-tion', 'dé-ve-lop-pe-ment',
+      'dé-ploie-ment', 'ac-com-pa-gne-ment', 'par-te-na-riat', 'ex-ploi-ta-tion',
+      'ca-ta-logues', 'modi-fi-ca-tions', 'assis-tants', 'res-sources',
+      'cli-ma-ti-seur', 'numé-riques', 'tech-niques', 'pla-ni-fi-ca-tion',
+    ],
+    en: [
+      'main-te-nance', 'sup-ported', 'man-age-ment', 'fur-ther-more', 'meth-ods',
+      'avail-abil-ity', 'sus-tain-able', 'com-plete', 'con-trib-ute', 'per-for-mance',
+      'equip-ment', 're-li-abil-ity', 'be-tween', 'di-ag-no-sis', 'ef-fi-cient',
+      'com-pet-i-tive-ness', 'part-ner-ship', 'ad-min-is-tra-tor', 'op-er-a-tions',
+      'in-ter-ven-tions', 'strength-en-ing', 're-sched-ul-ing', 're-duc-tion',
+    ],
+  };
+
+  function addSoftHyphens(el, terms) {
+    if (!el.matches('main p, main blockquote, .faq__answer, .document-copy li, .detail-item li, .web-case__features li, .footer__brand p')) return;
+    if (el.matches('.section__tag, .hero__kicker, .band__eyebrow, .founder__name, .kpi__value')) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.parentElement.closest('a, abbr, code, strong')) continue;
+      const value = node.data.replace(/\p{L}{7,}/gu, word => {
+        const part = terms.get(word[0].toLowerCase() + word.slice(1));
+        return part ? word[0] + part.slice(1) : word;
+      });
+      if (value !== node.data) node.data = value;
+    }
+  }
+
   function applyTranslations() {
     document.documentElement.lang = currentLang;
+    const terms = new Map(hyphenation[currentLang].map(term => [
+      term.replaceAll('-', ''), term.replaceAll('-', '\u00ad'),
+    ]));
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
@@ -46,6 +86,7 @@
         el.setAttribute(attr, value);
       } else {
         el.innerHTML = value;
+        addSoftHyphens(el, terms);
       }
     });
 
