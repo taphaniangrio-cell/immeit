@@ -168,6 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
     selectDestination();
   }
 
+  let replayMotion;
   // Start each sequence when its target actually enters the viewport. A repeat
   // visit, or an explicit replay, has the same timing as a direct link.
   const services = document.getElementById('services');
@@ -198,6 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function replaySection(section, manual) {
       playEntrance(section.querySelector('.section__rule'), manual);
       if (section === services) playEntrance(grid, manual);
+      replayMotion?.(section);
     }
 
     // Start direct links before paint. The observer handles scrolling on the home page.
@@ -228,6 +230,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (reducedMotion.matches) document.getAnimations().filter(animation => animation.id === effectId).forEach(animation => animation.cancel());
     });
     replay.addEventListener('click', () => replaySection(services, true));
+    services.addEventListener('focusin', event => {
+      event.target.closest('.svc')?.getAnimations().forEach(animation => {
+        if (animation.id === effectId) animation.cancel();
+      });
+    });
     menuLinks.forEach(link => link.addEventListener('click', event => {
       if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.hash !== location.hash) return;
       const section = document.getElementById(link.hash.slice(1));
@@ -246,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
     main.querySelectorAll(':scope > section[id]').forEach(section => navObserver.observe(section));
   }
 
-// Each catalogue opens on its first sheet. The fragment also identifies a
+  // Each catalogue opens on its first sheet. The fragment also identifies a
   // sheet when arriving from an offer, a bookmark or the browser history.
   document.querySelectorAll('[data-catalog]').forEach(catalog => {
     const index = catalog.querySelector('.detail-index');
@@ -284,6 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function openEntry(hash) {
       if (location.hash !== hash) history.pushState(null, '', hash);
       selectEntry();
+      replayMotion?.(catalog.querySelector('[data-selected]'));
     }
 
     // Select before the browser tries to scroll to an inactive sheet.
@@ -436,21 +444,195 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const revealTargets = document.querySelectorAll('.reveal, .kpi');
+  // Entrées éditoriales. Les éléments restent dans le flux et visibles sans JS.
+  // Les cartes Services et leur commande de relecture ont leur propre séquence.
+  function setupMotion(gsap) {
+    if (!gsap || !('IntersectionObserver' in window)) return;
+
+    const profiles = {
+      title: '.hero__title, .page-intro__title, .section__title, .band__title, .detail-item h3, .web-case__copy h3',
+      label: '.hero__kicker, .band__eyebrow, .section__tag, .why-section__subheading, .error-page__code',
+      text: [
+        '.hero__lead', '.page-intro__lead', '.section__text', '.about__copy > p', '.founder__name',
+        '.founder__paragraph', '.band__text', '.detail-feature__lead', '.detail-feature__text',
+        '.web-case__copy > p', '.tools__note'
+      ].join(','),
+      media: [
+        '.page-intro__frame', '.founder__portrait', '.photo-section__image', '.engagement-page__visual',
+        '.band__media', '.detail-feature__media', '.web-shot'
+      ].join(','),
+      panel: '.sheet, .why-approach',
+      form: '.contact__form > :is(.form__row, .field, .form__foot)',
+      card: '.pillar, .commitment, .why-benefit, .web-offer, .clim-service, .tool, .quote, .kpi',
+      step: '.step, .web-support__steps > li',
+      point: '.detail-item li, .web-case__features li',
+      row: [
+        '.hero__rail > *', '.footer__grid > *', '.contact__links > a', '.faq__item',
+        '.document-copy h2', '.document-index', '.error-page__services li', '.service-nav__list li'
+      ].join(','),
+      action: [
+        '.hero__actions', '.page-intro__actions', '.band__actions', '.service-contact .btn', '.section__action',
+        '.objective', '.why-section__closing', '.founder__quote', '.groups', '.web-projects__intro > a'
+      ].join(',')
+    };
+    const targets = new Map();
+    for (const [kind, selector] of Object.entries(profiles)) {
+      document.querySelectorAll(selector).forEach(el => targets.set(el, kind));
+    }
+    const visible = new Set();
+    const running = new Map();
+    const compact = window.matchMedia('(max-width: 48rem)');
+
+    // Restaurer aussi les styles d'origine si une autre rubrique est ouverte
+    // avant la fin du mouvement, ou si le clavier atteint un lien en cours d'entrée.
+    function finish(el) {
+      const sequence = running.get(el);
+      if (!sequence) return;
+      running.delete(el);
+      sequence.revert();
+    }
+
+    function enter(el, kind, index) {
+      finish(el);
+      if (el.matches(':focus-within')) return;
+      const sequence = gsap.timeline({
+        defaults: { ease: 'power3.out', duration: .72 },
+        onComplete: () => finish(el)
+      });
+      running.set(el, sequence);
+      const wave = Math.min(.5, index * (el.matches('.pillar, .why-benefit') ? .065 : .11));
+
+      if (kind === 'title') {
+        sequence.fromTo(el,
+          { opacity: .2, y: 24, clipPath: 'inset(-12% -3% 95% -3%)' },
+          { opacity: 1, y: 0, clipPath: 'inset(-12% -3% -12% -3%)', duration: .85 }, 0);
+      } else if (kind === 'panel') {
+        sequence.from(el, { opacity: .2, y: 18 }, .08);
+        sequence.from(el.querySelectorAll('.sheet__stats > div, .why-approach__steps li'),
+          { y: 12, opacity: .12, stagger: .09, duration: .6 }, .28);
+      } else if (kind === 'form') {
+        sequence.from(el, { opacity: .4, duration: .45 }, .08 + Math.min(.24, index * .06));
+      } else if (kind === 'media') {
+        sequence.fromTo(el,
+          { opacity: .25, scale: .95, clipPath: 'inset(0% 28% 0% 0% round 16px)' },
+          { opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, ease: 'power2.out' }, .08);
+      } else if (kind === 'card' || kind === 'step') {
+        const start = .1 + wave;
+        const number = el.querySelector('.item__num');
+        const copy = el.querySelector(':scope > p:not(.kpi__value), blockquote');
+        sequence.from(el, { opacity: .08, y: kind === 'step' ? 14 : 24 }, start);
+        if (number) sequence.from(number, { scale: .55, duration: .55, ease: 'back.out(1.55)' }, start);
+        if (copy) sequence.from(copy, { opacity: .35, y: 8, duration: .55 }, start + .09);
+        if (el.matches('.pillar, .why-benefit, .commitment, .web-offer')) {
+          sequence.fromTo(el, { '--stroke': 0 }, { '--stroke': 2.4, duration: .42 }, start)
+            .to(el, { '--stroke': 1, duration: .48, ease: 'power2.inOut' }, start + .42);
+        }
+      } else if (kind === 'point') {
+        sequence.from(el, { x: -14, opacity: .1, duration: .56 }, .1 + Math.min(.42, index * .075));
+      } else if (kind === 'row') {
+        sequence.from(el, { opacity: .35, y: 10, duration: .52 }, Math.min(.3, index * .07));
+      } else if (kind === 'label') {
+        sequence.from(el, { opacity: .3, x: -10, duration: .6 }, 0);
+      } else {
+        sequence.from(el, { opacity: .15, y: 16 }, kind === 'action' ? .32 : .12 + wave);
+      }
+      if (compact.matches) sequence.timeScale(1.25);
+    }
+
+    // Mesurer la cascade sur les éléments qui entrent ensemble. Sur téléphone,
+    // la dernière carte qui apparaît au défilement démarre ainsi sans longue attente.
+    let pending = document.hidden;
+    function play(items) {
+      if (reducedMotion.matches || !items.length) return;
+      if (document.hidden) { pending = true; return; }
+      const order = new Map();
+      for (const el of items) {
+        const parent = el.parentElement;
+        const kind = targets.get(el);
+        const group = order.get(parent);
+        const index = group?.kind === kind ? group.count : 0;
+        enter(el, kind, index);
+        order.set(parent, { kind, count: index + 1 });
+      }
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      const arrivals = [];
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting && !visible.has(target)) {
+          visible.add(target);
+          arrivals.push(target);
+        }
+      }
+      play(arrivals);
+    }, { rootMargin: '0px 0px 12px' });
+    // La zone de sortie dépasse la course des animations. Un élément au bord
+    // de l'écran ne peut donc pas relancer sa propre entrée en se déplaçant.
+    const exit = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) continue;
+        visible.delete(target);
+        finish(target);
+      }
+    }, { rootMargin: '72px 0px' });
+    targets.forEach((_, el) => {
+      observer.observe(el);
+      exit.observe(el);
+    });
+
+    // Les liens directs et les clics répétés peuvent conserver la même intersection.
+    function open(scope) {
+      if (!scope || reducedMotion.matches || document.hidden) return;
+      const items = [...targets.keys()].filter(el => {
+        if (!scope.contains(el)) return false;
+        const box = el.getBoundingClientRect();
+        return box.width && box.bottom > 0 && box.top < innerHeight;
+      });
+      items.forEach(el => visible.add(el));
+      play(items);
+    }
+    if (!home) {
+      const destination = () => document.getElementById(location.hash.slice(1));
+      window.addEventListener('hashchange', () => open(destination()));
+      document.querySelectorAll('.page-intro__actions a, .service-nav__list a, .document-index a').forEach(link => {
+        link.addEventListener('click', event => {
+          if (!event.button && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
+              link.hash === location.hash) open(destination());
+        });
+      });
+    }
+    document.addEventListener('focusin', event => {
+      for (const el of running.keys()) if (el.contains(event.target)) finish(el);
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) running.forEach((_, el) => finish(el));
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && pending) {
+        pending = false;
+        open(document);
+      }
+    });
+    open(document);
+    return open;
+  }
+  replayMotion = setupMotion(window.gsap);
+
+  const kpiCards = document.querySelectorAll('.kpi');
   if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(entries => {
+    const kpiObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
         const kpiNum = entry.target.querySelector('.kpi__num');
         if (kpiNum) animateKpi(kpiNum);
-        revealObserver.unobserve(entry.target);
+        kpiObserver.unobserve(entry.target);
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-    revealTargets.forEach(el => revealObserver.observe(el));
+    kpiCards.forEach(el => kpiObserver.observe(el));
   } else {
-    revealTargets.forEach(el => el.classList.add('is-visible'));
+    kpiCards.forEach(el => el.classList.add('is-visible'));
     kpiNumbers.forEach(animateKpi);
   }
 
@@ -583,7 +765,11 @@ document.addEventListener('DOMContentLoaded', () => {
     [subjectInput, validateSubject],
     [messageInput, validateMessage],
   ].forEach(([input, validate]) => {
-    input.addEventListener('blur', validate);
+    input.addEventListener('blur', event => {
+      // La soumission valide déjà les champs. Une erreur affichée entre
+      // l’appui et le relâchement déplacerait le bouton sous le pointeur.
+      if (event.relatedTarget !== submitBtn && !submitBtn.matches(':active')) validate();
+    });
     input.addEventListener('input', function () {
       if (this.classList.contains('error') || this.classList.contains('success')) validate();
     });

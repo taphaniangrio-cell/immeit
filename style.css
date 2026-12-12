@@ -360,7 +360,7 @@ button { cursor: pointer; }
 }
 @media print { .hero-gallery, .services-replay { display: none; } }
 
-/* The text stays readable throughout each entrance. Only the photograph moves inside its frame. */
+/* Galeries et retours visuels. Les entrées de contenu sont pilotées dans script.js. */
 @media screen and (prefers-reduced-motion: no-preference) {
   :root { --motion-ease: cubic-bezier(.2,.72,.22,1); }
 
@@ -376,22 +376,12 @@ button { cursor: pointer; }
   .hero__slide { transition: opacity 720ms ease-in-out; }
   .hero__slide.is-current img { animation: settle-photo 1400ms var(--motion-ease); }
   .hero-gallery button { transition: background-color 230ms, border-color 230ms, color 230ms; }
-  .hero__title, .page-intro__title { animation: arrive 410ms var(--motion-ease); }
-  .hero__lead, .page-intro__lead { animation: arrive 420ms var(--motion-ease) 45ms backwards; }
-  .hero__actions, .page-intro__actions { animation: arrive 420ms var(--motion-ease) 90ms backwards; }
-
-  .reveal.is-visible:not(.detail-item, .web-case),
-  [data-catalog-ready] [data-selected] > :is(h3, .web-case__copy, .web-shot--primary),
   .faq__item[open] .faq__answer, .app-preview[open], .nav__links.open {
-    animation: arrive 320ms var(--motion-ease) var(--entry-delay, 0ms) backwards;
+    animation: arrive 320ms var(--motion-ease) backwards;
   }
-  :is(.steps, .commitments, .clim-services__grid, .kpis) > :nth-child(2) { --entry-delay: 85ms; }
-  :is(.steps, .commitments, .clim-services__grid, .kpis) > :nth-child(3) { --entry-delay: 155ms; }
-  :is(.steps, .commitments, .clim-services__grid, .kpis) > :nth-child(n+4) { --entry-delay: 110ms; }
-
   .kpi.is-visible .kpi__gauge span {
     transform-origin: left;
-    animation: draw-rule 680ms var(--motion-ease) var(--entry-delay, 0ms) backwards;
+    animation: draw-rule 850ms var(--motion-ease) backwards;
   }
   .app-preview[open]::backdrop { animation: open-backdrop 220ms ease-out; }
 
@@ -408,12 +398,50 @@ button { cursor: pointer; }
   .faq__icon { transition: color 160ms, background-color 160ms; }
   .faq__icon::after { transition: transform 175ms var(--motion-ease); }
   .faq__item[open] .faq__icon::after { display: block; transform: translate(-50%, -50%) rotate(0deg); }
-  .svc { transition: box-shadow 180ms, border-color 180ms; }
+  .engagement-page__visual { overflow: clip; border-radius: 1.05rem; }
+  /* Le trait ambré accompagne la lecture puis reprend sa longueur initiale. */
+  :is(.pillar, .commitment, .why-benefit, .web-offer)::before {
+    transform-origin: left;
+    transform: scaleX(var(--stroke, 1));
+    transition: scale 360ms var(--motion-ease), background-color 240ms;
+  }
+  .step .item__num { transition: color 200ms, background-color 200ms, box-shadow 360ms var(--motion-ease); }
+  .detail-index a { position: relative; }
+  .detail-index a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 12% 0;
+    height: 3px;
+    background: var(--signal);
+    transform-origin: left;
+    animation: draw-rule 520ms var(--motion-ease);
+  }
+  .services-replay svg { transition: rotate 550ms var(--motion-ease); }
+  .services-replay:is(:hover, :focus-visible) svg { rotate: -270deg; }
+  .web-offer a, .web-shot a, .web-case__copy a, .web-hero__caption a, .web-projects__intro a {
+    transition: text-underline-offset 220ms, text-decoration-color 220ms;
+  }
+  .svc, .clim-service {
+    transition: box-shadow 320ms var(--motion-ease), border-color 240ms, translate 320ms var(--motion-ease);
+  }
+  .svc > :is(img, .svc__media), .clim-service img, .engagement-page__visual img {
+    transition: scale 680ms var(--motion-ease);
+  }
+  .web-offer:focus-within::before { scale: 2 1; }
+  .svc:focus-within { box-shadow: 0 8px 22px rgb(16 43 53 / 12%); }
   .btn:focus-visible .icon-arrow, .svc:focus-within .svc__cta svg { transform: translateX(3px); }
 
   @media (hover: hover) and (pointer: fine) {
     .btn:hover .icon-arrow, .svc:hover .svc__cta svg { transform: translateX(3px); }
-    .svc:hover, .svc:focus-within { box-shadow: 0 6px 16px rgb(16 43 53 / 10%); border-color: #8d9e99; }
+    .svc:hover, .clim-service:hover { translate: 0 -4px; box-shadow: 0 12px 28px rgb(16 43 53 / 12%); }
+    .svc:hover > :is(img, .svc__media), .clim-service:hover img { scale: 1.018; }
+    .engagement-page__visual:hover img { scale: 1.035; }
+    :is(.pillar, .commitment, .why-benefit, .web-offer):hover::before { scale: 2 1; background-color: var(--signal); }
+    .step:hover .item__num { color: var(--ink); background-color: var(--signal); box-shadow: 0 0 0 4px #e9ad4c33; }
+    :is(.web-offer, .web-shot, .web-case__copy, .web-hero__caption, .web-projects__intro) a:hover {
+      text-decoration-color: var(--bronze);
+      text-underline-offset: .34em;
+    }
   }
 }
 
