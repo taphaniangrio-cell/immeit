@@ -2016,6 +2016,24 @@ button { cursor: pointer; }
   #about .sheet__brand { margin-block: .3rem; }
   #about .founder__message .founder__title { font-size: 1.45rem; }
 }
+/* Les colonnes étroites allongent les textes : garder le réglage compact plus longtemps en hauteur. */
+@media screen and (min-width: 56.25rem) and (max-width: 72rem) and (max-height: 53rem),
+  screen and (min-width: 56.25rem) and (max-width: 67.5rem) and (max-height: 60rem) {
+  #about .container { padding-inline: clamp(1.25rem, 3.5vw, 4rem); }
+  #about .about__overview { grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr); gap: 1.15rem; }
+  #about .about__title { font-size: clamp(1.65rem, 2.7vw, 1.85rem); }
+  #about .about__copy { margin-top: .5rem; }
+  #about .about__copy p, #about .founder__paragraph { font-size: .9375rem; line-height: 1.35; }
+  #about .about__copy p + p { margin-top: .32rem; }
+  #about .sheet { padding: .55rem .95rem; }
+  #about .sheet__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #about .sheet__cell--full { grid-column: auto; }
+  #about .sheet__cell dd { font-size: .925rem; }
+  #about .sheet__stats dd { font-size: 1.35rem; }
+  #about .founder { margin-top: .65rem; }
+  #about .founder__profile { grid-template-columns: minmax(6rem, 8.4rem) minmax(0, 1fr); }
+  #about .founder__quote { margin-top: .25rem; font-size: 1.02rem; }
+}
 @media screen and (min-width: 60rem) and (max-height: 37rem) {
   #about .sheet__cell { padding-block: .15rem; }
   #about .sheet__grid { column-gap: .55rem; }
