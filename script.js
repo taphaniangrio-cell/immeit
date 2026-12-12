@@ -63,14 +63,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const gallery = document.querySelector('.hero-gallery');
   if (gallery) {
     const media = gallery.closest('figure');
     const slides = [...media.querySelectorAll('.hero__slide')];
     const choices = [...gallery.querySelectorAll('.hero-gallery__choices button')];
     const play = gallery.querySelector('.hero-gallery__play');
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    let automatic = !preference.matches;
+    let automatic = !reducedMotion.matches;
     let inView = false;
     let current = 0;
     let request = 0;
@@ -120,9 +120,9 @@ document.addEventListener('DOMContentLoaded', () => {
         schedule();
       }
     });
-    preference.addEventListener('change', () => {
+    reducedMotion.addEventListener('change', () => {
       ++request;
-      automatic = !preference.matches && !gallery.contains(document.activeElement);
+      automatic = !reducedMotion.matches && !gallery.contains(document.activeElement);
       schedule();
     });
     document.addEventListener('visibilitychange', () => { ++request; schedule(); });
@@ -166,6 +166,73 @@ document.addEventListener('DOMContentLoaded', () => {
   if (home) {
     window.addEventListener('hashchange', selectDestination);
     selectDestination();
+  }
+
+  // Start each sequence when its target actually enters the viewport. A repeat
+  // visit, or an explicit replay, has the same timing as a direct link.
+  const services = document.getElementById('services');
+  const replay = services?.querySelector('.services-replay');
+  if (replay && typeof Element.prototype.animate === 'function') {
+    const grid = services.querySelector('.services__grid');
+    const rules = main.querySelectorAll('.section__rule');
+    const effectId = 'section-entrance';
+    const pending = new Set();
+
+    function playEntrance(target, manual = false) {
+      if (!target || (!manual && reducedMotion.matches)) return;
+      if (document.hidden) { pending.add(target); return; }
+      const cards = target === grid;
+      const items = cards ? [...grid.children].filter(card => card.getClientRects().length) : [target];
+      items.forEach((item, i) => {
+        item.getAnimations().filter(animation => animation.id === effectId).forEach(animation => animation.cancel());
+        let start = cards ? { opacity: .08, transform: 'translateY(20px)' } : { transform: 'scaleX(0)' };
+        if (reducedMotion.matches) start = { opacity: .25 };
+        if (cards && item.matches(':focus-within')) return;
+        item.animate([start, { opacity: 1, transform: 'none' }], {
+          id: effectId, duration: cards ? 680 : 1100, delay: cards ? 100 + i * 320 : 80,
+          easing: cards ? 'cubic-bezier(.22,.7,.25,1)' : 'ease-in-out', fill: 'backwards'
+        });
+      });
+    }
+
+    function replaySection(section, manual) {
+      playEntrance(section.querySelector('.section__rule'), manual);
+      if (section === services) playEntrance(grid, manual);
+    }
+
+    // Start direct links before paint. The observer handles scrolling on the home page.
+    function openSection() {
+      pending.clear();
+      const section = selectedSection();
+      if (section) replaySection(section, false);
+    }
+    window.addEventListener('hashchange', openSection);
+    replay.hidden = false;
+    openSection();
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(({target, isIntersecting}) => {
+          if (selectedSection()) return;
+          if (isIntersecting) playEntrance(target);
+          else pending.delete(target);
+        });
+      });
+      [...rules, grid].forEach(target => observer.observe(target));
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      pending.forEach(target => playEntrance(target));
+      pending.clear();
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) document.getAnimations().filter(animation => animation.id === effectId).forEach(animation => animation.cancel());
+    });
+    replay.addEventListener('click', () => replaySection(services, true));
+    menuLinks.forEach(link => link.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.hash !== location.hash) return;
+      const section = document.getElementById(link.hash.slice(1));
+      if (section) replaySection(section, false);
+    }));
   }
 
   if (home && main && 'IntersectionObserver' in window) {
@@ -333,7 +400,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===== Animations d'apparition & Indicateurs KPI =====
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const kpiNumbers = document.querySelectorAll('.kpi__num');
 
   function formatKpi(value, decimals) {
@@ -808,7 +874,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!scope) return;
     const room = document.documentElement.clientHeight - header.getBoundingClientRect().height;
     const shouldAlign = target && (navigating || followFragment);
-    if (scope.getBoundingClientRect().height <= room + 1) {
+    // At high zoom the replay button must stay in the same document flow as the cards.
+    if (scope.id === 'services' || scope.getBoundingClientRect().height <= room + 1) {
       if (shouldAlign) align();
       return;
     }

@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=93">
+  <link rel="stylesheet" href="/style.css?v=94">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
   <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
@@ -413,7 +413,7 @@
   <div class="container">
     <div class="about__overview">
       <div class="about__intro reveal">
-        <p class="section__tag"><span class="section__num">01 /</span> <span data-i18n="nav.about">À propos</span></p>
+        <p class="section__tag"><span class="section__num">01 /<span class="section__rule" aria-hidden="true"></span></span> <span data-i18n="nav.about">À propos</span></p>
         <h2 class="section__title about__title" id="about-title" data-i18n="about.title">Expert en méthodes maintenance <span>&amp;&nbsp;performance industrielle</span></h2>
         <div class="about__copy">
           <p class="intro" data-i18n="about.p1">IMMEIT est spécialisée dans les méthodes de maintenance et la performance industrielle, la climatisation, ainsi que le développement d’applications et la création de sites web.</p>
@@ -476,13 +476,19 @@
 
 <section class="section services surface-muted" id="services" aria-labelledby="services-title">
   <div class="container">
-    <p class="section__tag"><span class="section__num">02 /</span> <span data-i18n="nav.services">Services</span></p>
+    <div class="services-toolbar">
+      <p class="section__tag"><span class="section__num">02 /<span class="section__rule" aria-hidden="true"></span></span> <span data-i18n="nav.services">Services</span></p>
+      <button type="button" class="services-replay" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.3 6.3 0 1 1-.1 4M4 3v5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="services.replay">Rejouer l’animation</span>
+      </button>
+    </div>
     <div class="section__head reveal">
       <h2 class="section__title" id="services-title" data-i18n="services.title">3 domaines d’activité</h2>
       <p class="section__text" data-i18n="services.subtitle">Des équipes spécialisées pour vos équipements, vos bâtiments et vos outils numériques.</p>
     </div>
     <div class="services__grid">
-      <a class="svc reveal" href="/methodes-maintenance.html">
+      <a class="svc" href="/methodes-maintenance.html">
         <img src="/img/atelier-maintenance.webp"
              srcset="/img/atelier-maintenance-768.webp 768w, /img/atelier-maintenance.webp 1280w"
              sizes="(max-width: 640px) 94vw, (max-width: 1440px) 31vw, 440px" alt="" width="1280" height="853" loading="lazy" decoding="async">
@@ -492,7 +498,7 @@
           <span class="svc__cta"><span data-i18n="services.card1.cta">Explorer les prestations</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </div>
       </a>
-      <article class="svc reveal">
+      <article class="svc">
         <div class="svc__media">
           <img class="svc__photo" src="/img/developpement-web-600.webp"
                srcset="/img/developpement-web-600.webp 600w, /img/developpement-web.webp 1200w"
@@ -519,7 +525,7 @@
           <span class="svc__cta"><span data-i18n="services.card3.cta">Voir nos solutions</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         </a>
       </article>
-      <a class="svc reveal" href="/climatisation.html">
+      <a class="svc" href="/climatisation.html">
         <img src="/img/climatisation/intervention.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
         <div class="svc__body">
           <span class="svc__tags" data-i18n="services.card2.tags">Résidentiel · Tertiaire</span>
@@ -573,7 +579,7 @@
   <div class="container">
     <div class="photo-section__layout reveal">
       <div>
-        <p class="section__tag"><span class="section__num">03 /</span> <span data-i18n="nav.methodology">Méthodologie</span></p>
+        <p class="section__tag"><span class="section__num">03 /<span class="section__rule" aria-hidden="true"></span></span> <span data-i18n="nav.methodology">Méthodologie</span></p>
         <h2 class="section__title" id="methodo-title" data-i18n="methodo.title">Une approche structurée en 5 étapes</h2>
         <p class="section__text photo-section__summary" data-i18n="methodo.subtitle">Nous concevons et déployons des modèles de maintenance optimisés, garantissant un équilibre durable entre performance, fiabilité et maîtrise des coûts.</p>
       </div>
@@ -595,7 +601,7 @@
 
 <section class="section surface-muted" id="piliers">
   <div class="container">
-    <p class="section__tag"><span class="section__num">04 /</span> <span data-i18n="nav.pillars">Piliers</span></p>
+    <p class="section__tag"><span class="section__num">04 /<span class="section__rule" aria-hidden="true"></span></span> <span data-i18n="nav.pillars">Piliers</span></p>
     <div class="section__head reveal">
       <h2 class="section__title" data-i18n="piliers.title">Nos 9 piliers d'accompagnement</h2>
     </div>
@@ -616,7 +622,7 @@
 <section class="section engagement-page" id="engagements" aria-labelledby="engagements-title">
     <div class="container engagement-page__layout">
       <header class="engagement-page__intro">
-        <p class="section__tag"><span class="section__num">05 /</span> <span data-i18n="nav.commitments">Engagements</span></p>
+        <p class="section__tag"><span class="section__num">05 /<span class="section__rule" aria-hidden="true"></span></span> <span data-i18n="nav.commitments">Engagements</span></p>
         <h2 id="engagements-title" class="section__title" data-i18n="engagement.title">Une collaboration fondée sur la confiance</h2>
       </header>
       <figure class="engagement-page__visual reveal">
@@ -649,7 +655,7 @@
 <section class="section why-section surface-light" id="why" aria-labelledby="why-title">
   <div class="container why-layout">
     <header class="why-section__intro reveal">
-      <p class="section__tag"><span class="section__num">06 /</span> <span data-i18n="nav.whyUs">Pourquoi IMMEIT</span></p>
+      <p class="section__tag"><span class="section__num">06 /<span class="section__rule" aria-hidden="true"></span></span> <span data-i18n="nav.whyUs">Pourquoi IMMEIT</span></p>
       <h2 class="section__title" id="why-title" data-i18n="footer.whyUs">Pourquoi choisir IMMEIT ?</h2>
       <p class="section__text" data-i18n="why.hero.p">Conseil, méthodes et solutions numériques au service de votre performance industrielle.</p>
     </header>
@@ -782,7 +788,7 @@
 
 <section class="section surface-dark" id="contact">
   <div class="container">
-    <p class="section__tag"><span class="section__num">07 /</span> <span data-i18n="nav.contact">Contact</span></p>
+    <p class="section__tag"><span class="section__num">07 /<span class="section__rule" aria-hidden="true"></span></span> <span data-i18n="nav.contact">Contact</span></p>
     <div class="section__head reveal">
       <h2 class="section__title" data-i18n="contact.title">Une question, un projet ?</h2>
       <p class="section__text" data-i18n="contact.subtitle">Notre équipe vous répond sous 24h.</p>
@@ -939,6 +945,6 @@
   </button>
 
   <script defer src="/i18n.js?v=12"></script>
-  <script defer src="/script.js?v=72"></script>
+  <script defer src="/script.js?v=73"></script>
 </body>
 </html>
