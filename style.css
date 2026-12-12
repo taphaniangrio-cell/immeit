@@ -503,7 +503,10 @@ button { cursor: pointer; }
 .founder__message .section__tag { margin-bottom: .4rem; }
 .founder__message .founder__title { margin: 0 0 .45rem; font-size: clamp(1.6rem, 3vw, 2.55rem); }
 .founder__name { font-weight: 700; }
-.founder__paragraph { line-height: 1.46; margin-top: .55rem; }
+.founder__paragraph { line-height: 1.46; margin-top: .55rem; -webkit-hyphens: none; hyphens: none; text-wrap: pretty; }
+/* Le second paragraphe fixe la largeur de lecture, dans la limite de la colonne. */
+.founder__copy { width: fit-content; max-width: 100%; }
+.founder__paragraph:first-child { contain: inline-size; }
 .founder__quote {
   border-inline-start: .18rem solid var(--signal);
   padding-inline-start: .85rem;
@@ -2089,7 +2092,7 @@ button { cursor: pointer; }
 }
 @media screen and (max-width: 40rem) {
   .founder__profile { grid-template-columns: minmax(4.5rem, 28%) minmax(0, 1fr); gap: .5rem 1rem; }
-  .founder__message { display: contents; }
+  .founder__message, .founder__copy { display: contents; }
   .founder__portrait { width: 100%; grid-row: span 3; }
   .founder__message :is(.section__tag,.founder__title) { margin-bottom: 0; }
   .founder__message .founder__title { font-size: clamp(1.22rem, 5.6vw, 1.65rem); }
