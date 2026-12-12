@@ -2,36 +2,42 @@
   const STORAGE_KEY = 'immeit_lang';
   const DEFAULT_LANG = 'fr';
 
-  let currentLang = DEFAULT_LANG;
+  const languages = ['fr', 'en', 'ar'];
+  let currentLang = getInitialLang();
+  let requestId = 0;
   let translations = {};
   let loaded = false;
 
   const listeners = [];
 
   function getInitialLang() {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'fr' || stored === 'en') return stored;
-    const navLang = (navigator.language || '').slice(0, 2);
-    if (navLang === 'en') return 'en';
-    return DEFAULT_LANG;
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (languages.includes(stored)) return stored;
+    } catch { /* Le stockage local peut être désactivé. */ }
+    const lang = navigator.language?.split('-')[0];
+    return languages.includes(lang) ? lang : DEFAULT_LANG;
   }
 
   async function loadLang(lang) {
+    if (!languages.includes(lang)) return;
+    const id = ++requestId;
+    let data;
     try {
-      const resp = await fetch('/locales/' + lang + '.json?v=' + Date.now());
-      translations = await resp.json();
-      currentLang = lang;
-      loaded = true;
-      localStorage.setItem(STORAGE_KEY, lang);
-      applyTranslations();
-      listeners.forEach(fn => fn(lang));
-      return true;
+      const resp = await fetch('/locales/' + lang + '.json?v=14');
+      if (!resp.ok) throw new Error('Locale unavailable');
+      data = await resp.json();
     } catch {
-      if (lang !== DEFAULT_LANG) {
-        return loadLang(DEFAULT_LANG);
-      }
-      return false;
+      if (id === requestId && !loaded && lang !== DEFAULT_LANG) return loadLang(DEFAULT_LANG);
+      return;
     }
+    if (id !== requestId) return;
+    translations = data;
+    currentLang = lang;
+    loaded = true;
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* Traduction sans persistance. */ }
+    applyTranslations();
+    listeners.forEach(fn => fn(lang));
   }
 
   // Points de césure facultatifs pour les termes métier, y compris quand
@@ -73,7 +79,9 @@
 
   function applyTranslations() {
     document.documentElement.lang = currentLang;
-    const terms = new Map(hyphenation[currentLang].map(term => [
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelector('meta[name="language"]')?.setAttribute('content', currentLang);
+    const terms = new Map((hyphenation[currentLang] || []).map(term => [
       term.replaceAll('-', ''), term.replaceAll('-', '\u00ad'),
     ]));
 
@@ -86,7 +94,7 @@
         el.setAttribute(attr, value);
       } else {
         el.innerHTML = value;
-        addSoftHyphens(el, terms);
+        if (terms.size) addSoftHyphens(el, terms);
       }
     });
 
@@ -96,7 +104,9 @@
     const twitterDesc = document.querySelector('meta[name="twitter:description"]');
     const titleEl = document.querySelector('title');
 
-    updateSwitcher();
+    document.querySelectorAll('.lang-switcher button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.lang === currentLang));
+    });
 
     // Les pages légales et la 404 gardent leur propre titre et description
     if (document.body.hasAttribute('data-static-meta')) return;
@@ -139,22 +149,6 @@
     return translations[key] !== undefined ? translations[key] : null;
   }
 
-  function updateSwitcher() {
-    const btn = document.querySelector('.lang-switcher');
-    if (!btn) return;
-    const nextLang = currentLang === 'fr' ? 'en' : 'fr';
-    btn.innerHTML = currentLang === 'fr' ? '<b>FR</b> / EN' : 'FR / <b>EN</b>';
-    const label = nextLang === 'fr' ? 'Français' : 'English';
-    btn.setAttribute('aria-label', label);
-    btn.title = label;
-  }
-
-  function bindSwitcher() {
-    const btn = document.querySelector('.lang-switcher');
-    btn?.addEventListener('click', () => loadLang(currentLang === 'fr' ? 'en' : 'fr'));
-    updateSwitcher();
-  }
-
   function onLanguageChange(fn) {
     listeners.push(fn);
     if (loaded) fn(currentLang);
@@ -166,9 +160,16 @@
     onLanguageChange,
   };
 
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    const lang = getInitialLang();
+    if (lang !== currentLang) loadLang(lang);
+  });
+
   document.addEventListener('DOMContentLoaded', async () => {
-    currentLang = getInitialLang();
-    bindSwitcher();
+    document.querySelectorAll('.lang-switcher button').forEach(button => {
+      button.addEventListener('click', () => loadLang(button.lang));
+    });
     await loadLang(currentLang);
   });
 })();

@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page introuvable (404) — IMMEIT</title>
+  <title data-i18n="404.meta.title">Page introuvable (404) — IMMEIT</title>
   <link rel="icon" type="image/jpeg" href="/logo-immeit.jpeg">
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=100">
+  <link rel="stylesheet" href="/style.css?v=101">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#fbfaf6">
   <meta name="language" content="fr">
   <meta name="author" content="IMMEIT">
-  <meta name="description" content="Page introuvable - IMMEIT">
+  <meta data-i18n="404.meta.description" data-i18n-attr="content" name="description" content="Page introuvable - IMMEIT">
 
   <meta property="og:title" content="Page introuvable (404) — IMMEIT" />
   <meta property="og:description" content="La page demandée n'existe pas ou a été déplacée." />
@@ -48,8 +48,12 @@
         <li><a href="/#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
-        <button class="lang-switcher" type="button" aria-label="English" title="English"><b>FR</b> / EN</button>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+        <div class="lang-switcher" role="group" aria-label="Langue" data-i18n="nav.language" data-i18n-attr="aria-label">
+          <button type="button" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+          <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+          <button type="button" lang="ar" aria-pressed="false">العربية</button>
+        </div>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Menu" data-i18n="nav.menu" data-i18n-attr="aria-label" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       </div>
     </div>
   </nav>
@@ -142,7 +146,7 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script src="/i18n.js?v=13"></script>
-  <script src="/script.js?v=76"></script>
+  <script src="/i18n.js?v=14"></script>
+  <script src="/script.js?v=77"></script>
 </body>
 </html>

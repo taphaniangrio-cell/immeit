@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=100">
+  <link rel="stylesheet" href="/style.css?v=101">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
@@ -261,7 +261,10 @@
   </script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      CookieConsent.run({
+      if (!window.CookieConsent) return;
+      const openPreferences = new URLSearchParams(location.search).has('cookies');
+      const ready = CookieConsent.run({
+        hideFromBots: !openPreferences,
         guiOptions: {
           consentModal: { layout: 'box', position: 'bottom right' }
         },
@@ -286,8 +289,51 @@
           }
         },
         language: {
-          default: 'fr',
+          default: window.I18N?.currentLang || 'fr',
+          rtl: ['ar'],
           translations: {
+            ar: {
+              consentModal: {
+                title: 'نستخدم ملفات تعريف الارتباط',
+                description: 'تستخدم IMMEIT خدمة Google Analytics لقياس زيارات الموقع دون تحديد هوية الزوار. يمكنك قبول ملف تعريف الارتباط هذا أو رفضه.',
+                acceptAllBtn: 'قبول الكل',
+                acceptNecessaryBtn: 'رفض',
+                showPreferencesBtn: 'تخصيص',
+                footer: '<a href="/mentions-legales.html">البيانات القانونية</a> · <a href="/politique-confidentialite.html">سياسة الخصوصية</a>'
+              },
+              preferencesModal: {
+                title: 'تفضيلات ملفات تعريف الارتباط',
+                closeIconLabel: 'إغلاق',
+                acceptAllBtn: 'قبول الكل',
+                acceptNecessaryBtn: 'رفض الكل',
+                savePreferencesBtn: 'حفظ',
+                sections: [
+                  { title: 'الملفات الضرورية', description: 'هذه الملفات ضرورية لتشغيل الموقع.', linkedCategory: 'necessary' },
+                  { title: 'ملفات قياس الزيارات', description: 'تقيس خدمة Google Analytics الزيارات دون تحديد هوية الزوار بهدف تحسين الموقع.', linkedCategory: 'analytics' }
+                ]
+              }
+            },
+            en: {
+              consentModal: {
+                title: 'We use cookies',
+                description: 'IMMEIT uses Google Analytics for anonymised visitor statistics. You can accept or reject this cookie.',
+                acceptAllBtn: 'Accept all',
+                acceptNecessaryBtn: 'Reject',
+                showPreferencesBtn: 'Customise',
+                footer: '<a href="/mentions-legales.html">Legal notice</a> · <a href="/politique-confidentialite.html">Privacy policy</a>'
+              },
+              preferencesModal: {
+                title: 'Cookie preferences',
+                closeIconLabel: 'Close',
+                acceptAllBtn: 'Accept all',
+                acceptNecessaryBtn: 'Reject all',
+                savePreferencesBtn: 'Save preferences',
+                sections: [
+                  { title: 'Necessary cookies', description: 'These cookies are essential for the site to work.', linkedCategory: 'necessary' },
+                  { title: 'Analytics cookies', description: 'Google Analytics measures visits anonymously to improve the site.', linkedCategory: 'analytics' }
+                ]
+              }
+            },
             fr: {
               consentModal: {
                 title: 'Nous utilisons des cookies',
@@ -320,9 +366,14 @@
         }
       });
 
+      window.I18N?.onLanguageChange(async lang => {
+        await ready;
+        await CookieConsent.setLanguage(lang);
+      });
+
       // Lien "Gérer mes cookies" : ouvre les préférences à l'arrivée sur /?cookies=1
-      if (new URLSearchParams(location.search).has('cookies')) {
-        CookieConsent.showPreferences();
+      if (openPreferences) {
+        ready.then(() => CookieConsent.showPreferences());
       }
     });
   </script>
@@ -346,8 +397,12 @@
         <li><a href="#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
-        <button class="lang-switcher" type="button" aria-label="English" title="English"><b>FR</b> / EN</button>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+        <div class="lang-switcher" role="group" aria-label="Langue" data-i18n="nav.language" data-i18n-attr="aria-label">
+          <button type="button" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+          <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+          <button type="button" lang="ar" aria-pressed="false">العربية</button>
+        </div>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Menu" data-i18n="nav.menu" data-i18n-attr="aria-label" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       </div>
     </div>
   </nav>
@@ -947,7 +1002,7 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script defer src="/i18n.js?v=13"></script>
-  <script defer src="/script.js?v=76"></script>
+  <script defer src="/i18n.js?v=14"></script>
+  <script defer src="/script.js?v=77"></script>
 </body>
 </html>

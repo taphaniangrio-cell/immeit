@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const kpiNumbers = document.querySelectorAll('.kpi__num');
 
   function formatKpi(value, decimals) {
-    const lang = window.I18N?.currentLang === 'en' ? 'en-GB' : 'fr-FR';
+    const lang = window.I18N?.currentLang || 'fr';
     return value.toLocaleString(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
@@ -731,8 +731,13 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
+  // Accepter aussi les chiffres saisis avec un clavier arabe.
+  function phoneNumber() {
+    return telephoneInput.value.trim().replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15));
+  }
+
   function validateTelephone() {
-    const val = telephoneInput.value.trim();
+    const val = phoneNumber();
     if (val.length === 0) { setFieldState(telephoneInput, telephoneError, null); return null; }
     const phoneRegex = /^[+]?[\d\s\-().]{6,20}$/;
     if (!phoneRegex.test(val)) { setFieldState(telephoneInput, telephoneError, false, (window.I18N?.__('validation.phone.invalid') || 'Numéro de téléphone invalide')); return false; }
@@ -757,14 +762,21 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
-  [
+  const fields = [
     [prenomInput, validatePrenom],
     [nomInput, validateNom],
     [emailInput, validateEmail],
     [telephoneInput, validateTelephone],
     [subjectInput, validateSubject],
     [messageInput, validateMessage],
-  ].forEach(([input, validate]) => {
+  ];
+  window.I18N?.onLanguageChange(() => {
+    for (const [input, validate] of fields) {
+      if (input.classList.contains('error')) validate();
+    }
+    if (submitBtn.disabled) setLoading(true);
+  });
+  fields.forEach(([input, validate]) => {
     input.addEventListener('blur', event => {
       // La soumission valide déjà les champs. Une erreur affichée entre
       // l’appui et le relâchement déplacerait le bouton sous le pointeur.
@@ -876,7 +888,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const prenom = prenomInput.value.trim();
     const nom = nomInput.value.trim();
     const email = emailInput.value.trim();
-    const telephone = telephoneInput.value.trim();
+    const telephone = phoneNumber();
     const sujet = subjectInput.value.trim() || (window.I18N?.__('form.subject') || 'Nouveau message');
     const message = messageInput.value.trim();
     const fromName = `${prenom} ${nom}`;

@@ -65,7 +65,7 @@ La mise en page est définie dans `style.css` et les interactions dans `script.j
 | Tailles | Typographie fluide en rem, mise en colonnes selon la largeur disponible |
 | Sections | Accès direct aux rubriques par fragment, lecture continue des prestations, sommaires natifs |
 | Animations | Les contenus sont immédiatement visibles. Les compteurs respectent la préférence de mouvement réduit. |
-| Textes | `locales/fr.json` et `locales/en.json` : `i18n.js` remplace le contenu des éléments `data-i18n` au chargement. Modifier un texte dans le HTML seul ne suffit pas |
+| Textes | `locales/fr.json`, `locales/en.json` et `locales/ar.json` : `i18n.js` remplace le contenu des éléments `data-i18n` au chargement. Modifier un texte dans le HTML seul ne suffit pas |
 | Photos | `img/` : visuels générés par IA, à remplacer par des photos de terrain réelles dès que possible |
 
 Après une modification de `style.css` ou `script.js`, incrémenter le `?v=` dans les pages HTML.
