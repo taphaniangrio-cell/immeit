@@ -64,6 +64,10 @@ Les couleurs et les règles communes sont définies dans `style.css`, les intera
 | Actions | Liens de texte soulignés en `--link` (#165362) sur fond clair. Bouton ambre à texte pétrole ou bouton pétrole à texte ivoire. Préserver le contour de focus visible au clavier. |
 | Formulaires | Texte et saisie en bleu pétrole. Exemples de saisie en `--placeholder` (#39535A) et messages d’erreur en `--danger` (#A73328). |
 | Polices | Archivo pour les textes et titres, IBM Plex Mono pour les repères et IBM Plex Sans Arabic pour l’arabe. Polices locales dans `fonts/`. |
+| Hiérarchie | Pour les titres de page et de rubrique, utiliser `--t-display` et `--t-h2`. Les titres de fiche utilisent `--t-subhead`, les titres de carte et questions de FAQ `--t-h3`. |
+| Corps du texte | Les paragraphes et listes reprennent `--t-body` (16 px par défaut, 15 px en mode compact) et `--leading`. Les résumés utilisent `--t-intro`. La FAQ et les textes juridiques ont un interligne de 1,6. |
+| Espacement | `--copy-gap` sépare les paragraphes, `--title-gap` sépare un titre et son résumé, `--heading-gap` précède le contenu. Les grilles partagent `--gap` et la marge du menu `--gutter`. |
+| Alignement | Les textes suivis sont justifiés en français et en anglais et alignés à droite en arabe. Les grilles de cartes alignent les descriptions par rangée avec `subgrid`, y compris quand un titre revient à la ligne. |
 | Thème | Menu clair et collant, photographies de terrain, fonds de lecture ivoire et pied de page sombre |
 | Pages intérieures | Le gabarit `.page-intro` réunit le fil d’Ariane, le titre, les actions et le visuel. Les pages de service partagent `.detail-page`, `.service-nav`, `.detail-section` et le bandeau `.service-contact` |
 | Tailles | Typographie fluide en rem, mise en colonnes selon la largeur disponible |
