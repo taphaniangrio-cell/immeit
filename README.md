@@ -52,14 +52,18 @@ Les deux points de configuration sont dans `index.html` (bloc `<script>` en têt
 
 ---
 
-## Design system
+## Charte graphique IMMEIT
 
-La mise en page est définie dans `style.css` et les interactions dans `script.js`.
+Les couleurs et les règles communes sont définies dans `style.css`, les interactions dans `script.js`. Les textes de l’accueil, des prestations, des pages légales et de la page 404 suivent les mêmes règles en français, en anglais et en arabe.
 
 | Élément | Choix |
 |---|---|
-| Polices | Archivo et IBM Plex Mono, servies depuis `fonts/` |
-| Couleurs | Encre `#102B35`, ivoire `#F7F6F1` et ambre `#E9AD4C` |
+| Lecture sur fond clair | Bleu pétrole `--ink` (#102B35) sur ivoire `--paper` (#F7F6F1), blanc chaud `--surface` (#FFFEFA) ou sauge `--wash` (#E9EEE8) |
+| Lecture sur fond sombre | Ivoire `--paper` sur bleu pétrole ou bleu nuit `--night` (#091E26). Le pied de page conserve son fond bleu nuit. |
+| Repères | Sur fond clair, les numéros et libellés de rubrique utilisent `--accent` (#895817). Sur fond sombre, utiliser `--signal` (#E9AD4C). Réserver `--bronze` aux filets décoratifs. |
+| Actions | Liens de texte soulignés en `--link` (#165362) sur fond clair. Bouton ambre à texte pétrole ou bouton pétrole à texte ivoire. Préserver le contour de focus visible au clavier. |
+| Formulaires | Texte et saisie en bleu pétrole. Exemples de saisie en `--placeholder` (#39535A) et messages d’erreur en `--danger` (#A73328). |
+| Polices | Archivo pour les textes et titres, IBM Plex Mono pour les repères et IBM Plex Sans Arabic pour l’arabe. Polices locales dans `fonts/`. |
 | Thème | Menu clair et collant, photographies de terrain, fonds de lecture ivoire et pied de page sombre |
 | Pages intérieures | Le gabarit `.page-intro` réunit le fil d’Ariane, le titre, les actions et le visuel. Les pages de service partagent `.detail-page`, `.service-nav`, `.detail-section` et le bandeau `.service-contact` |
 | Tailles | Typographie fluide en rem, mise en colonnes selon la largeur disponible |
@@ -67,6 +71,10 @@ La mise en page est définie dans `style.css` et les interactions dans `script.j
 | Animations | Les contenus sont immédiatement visibles. Les compteurs respectent la préférence de mouvement réduit. |
 | Textes | `locales/fr.json`, `locales/en.json` et `locales/ar.json` : `i18n.js` remplace le contenu des éléments `data-i18n` au chargement. Modifier un texte dans le HTML seul ne suffit pas |
 | Photos | `img/` : visuels générés par IA, à remplacer par des photos de terrain réelles dès que possible |
+
+**Règle de composition** — Une surface définit sa couleur de fond et sa couleur de texte. Les paragraphes, listes et citations héritent de cette couleur. Pour distinguer un titre, une introduction ou une légende, jouer sur la taille, la graisse et l’espacement. Garder les textes à pleine opacité une fois les animations terminées.
+
+Par exemple, le bloc de contact utilise un texte ivoire sur fond pétrole. Le formulaire à l’intérieur rétablit le couple inverse. Vérifier ces deux usages sur ordinateur et mobile et viser un contraste d’au moins 4,5 pour 1 pour le texte courant.
 
 Après une modification de `style.css` ou `script.js`, incrémenter le `?v=` dans les pages HTML.
 
