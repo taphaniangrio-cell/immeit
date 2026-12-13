@@ -86,20 +86,29 @@
 :root {
   color-scheme: light;
   /* Charte IMMEIT. La couleur du texte se transmet du fond aux paragraphes et aux listes. */
-  --paper: #f7f6f1;
+  --paper: #f7f5f0;
   --surface: #fffefa;
-  --wash: #e9eee8;
-  --ink: #102b35;
+  --wash: #f5efe4;
+  --ink: #122b39;
   --night: #091e26;
   --placeholder: #39535a;
   --bronze: #b97b21;
-  --signal: #e9ad4c;
+  --signal: #ebb14a;
   --signal-hover: #f3c478;
-  --accent: #895817;
+  --accent: #925208;
   --link: #165362;
-  --rule: #c9d1cb;
+  --rule: #e5dac9;
   --rule-strong: #82948f;
   --danger: #a73328;
+  --body-ink: #435c6e;
+  --gold-text: #ac650d;
+  --card-radius: clamp(.85rem,1.2vw,1.25rem);
+  --photo-radius: clamp(1rem,1.6vw,1.65rem);
+  --card-pad: clamp(.8rem,1.25vw,1.35rem);
+  --card-shadow: 0 .85rem 1.5rem -1rem #122b3955;
+  --frame: clamp(.5rem,1vw,1rem) clamp(-1rem,-1vw,-.5rem) 0 -.12rem var(--signal), 0 1.65rem 2.3rem -1.6rem #10253166;
+  --navy-panel: linear-gradient(115deg,#122b39,#1d3e51);
+  --canvas: radial-gradient(ellipse 52% 65% at 96% 7%, #f9e8c6, transparent 80%), radial-gradient(ellipse 38% 50% at 0 100%, #efe6d6, transparent 85%), var(--paper);
   --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --nav-h: 64px;
@@ -2259,14 +2268,11 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 
 /* Méthodologie */
 #methodo {
-  --method-gold: #ebb14a;
-  --method-muted: #506675;
+  --method-gold: var(--signal);
+  --method-muted: var(--body-ink);
   --method-fill: linear-gradient(135deg, #edb451, #c68428);
   color: #122b39;
-  background:
-    radial-gradient(ellipse 52% 65% at 96% 7%, #f9e8c6, transparent 80%),
-    radial-gradient(ellipse 38% 50% at 0 100%, #efe6d6, transparent 85%),
-    #f7f5f0;
+  background: var(--canvas);
 }
 #methodo > .container {
   container-type: inline-size;
@@ -2374,10 +2380,10 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   background: white;
   border: 1px solid #eee3cf;
   border-radius: 1.25cqw;
-  box-shadow: 0 .85rem 1.5rem -1rem #122b3955;
+  box-shadow: var(--card-shadow);
 }
 .step:first-child {
-  background: linear-gradient(115deg,#122b39,#1d3e51);
+  background: var(--navy-panel);
   border-color: #122b39;
   color: white;
   --method-muted: #cbd7dd;
@@ -2602,6 +2608,151 @@ html #cc-main {
   --cc-toggle-on-bg: var(--signal);
   --cc-btn-border-radius: 6px;
   --cc-modal-border-radius: 12px;
+}
+
+/* Charte transversale issue de la rubrique Méthodologie */
+:is(#about, #services, #piliers, #why, #engagements, #temoignages, #faq, #contact, #collaboration),
+.hero, .detail-page .page-intro, .service-page [data-catalog], .detail-page .detail-section:has(.document-layout) {
+  background: var(--canvas);
+  color: var(--ink);
+}
+:where(.section__title, .hero__title, .page-intro__title) .highlight,
+#about-title span, .hero .hero__accent, .detail-page .page-intro__title span {
+  color: var(--gold-text);
+}
+.detail-page .page-intro__title span { font-weight: 650; }
+.section__tag, .hero__kicker, #contact .section__tag, .detail-page .crumb [aria-current],
+#collaboration .band__eyebrow { color: var(--accent); letter-spacing: .14em; }
+.section__num .section__rule { background: var(--signal); }
+.section__head .section__text, .hero__lead, .detail-page .page-intro__lead,
+.why-section__intro .section__text, .detail-feature__lead {
+  border-inline-start: 3px solid var(--signal);
+  padding-inline-start: clamp(.8rem, 1.35vw, 1.45rem);
+}
+:is(.hero__lead, .page-intro__lead, .section__text, .detail-feature__lead, .detail-feature__text,
+.about__copy p, .founder__copy p, .pillar .acc__body, .commitment p, .why-benefit p,
+.web-offer p, .clim-service p, .detail-item ul, .web-case__copy p, .faq__answer, .document-copy p, .document-copy li) {
+  color: var(--body-ink);
+}
+#perf .section__text, #outils .section__text { color: #d5e1e7; }
+.hero__actions .btn--ghost, .detail-page .page-intro__actions .btn--ghost, #faq .btn--ghost {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: white;
+}
+:is(.hero__actions, .detail-page .page-intro__actions, #faq) .btn--ghost:hover {
+  background: var(--ink);
+  color: white;
+}
+
+/* Photographies et barre de coordonnées */
+.hero .hero__media {
+  align-self: stretch;
+  min-height: 0;
+  margin-block: clamp(1rem,4svh,3rem);
+  margin-inline: 0 var(--hero-gutter);
+  height: auto;
+}
+.hero .hero__media, .detail-page .page-intro__frame:not(figure), .detail-page .web-hero__proof,
+.engagement-page__visual, .detail-feature__media, #collaboration .band__media, .founder__portrait img {
+  border: clamp(4px,.38vw,7px) solid white;
+  border-radius: var(--photo-radius);
+  box-shadow: var(--frame);
+}
+.engagement-page__visual::after { content: none; }
+.engagement-page__visual img, .detail-page .page-intro__frame > img { border-radius: calc(var(--photo-radius) - .35rem); }
+.hero > .container:not(.hero__inner) { background: var(--ink); color: white; border-inline-start: .35rem solid var(--signal); }
+.hero .rail__label { color: var(--signal); }
+.hero__rail > * + * { border-inline-start: 1px solid #ffffff35; padding-inline-start: var(--gap); }
+.hero .ticker { background: #f9ecd4; }
+@media (max-width: 48rem) {
+  .hero .hero__media { margin: .8rem var(--gutter) 1.25rem; min-height: clamp(9rem, min(42vw, 26svh), 18rem); }
+  .hero__rail > * + * { padding-inline-start: 0; border: 0; }
+}
+
+/* Les cartes d'une même rangée gardent leurs lignes de texte alignées. */
+:is(.svc, .clim-service, .sheet, .why-benefit, .quote, .pillar, .web-offer, .commitment, .faq__item, .contact__form, .document-index, .error-page__services),
+.service-page :is(.detail-index, .web-case, .detail-item) {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+:is(.commitment, .web-offer, .pillar, .quote, .error-page__services) { padding: var(--card-pad); }
+:is(.commitment, .web-offer, .pillar)::before { content: none; }
+:is(.commitment, .web-offer, .pillar):first-child, .why-benefit:first-child,
+#contact .contact__links, .document-index, .why-section__closing, .service-contact .service-contact__layout {
+  color: white;
+  background: var(--navy-panel);
+  border-color: var(--ink);
+}
+:is(.commitment, .web-offer, .pillar, .why-benefit):first-child :is(h3,h4) { color: white; }
+:is(.commitment, .web-offer, .pillar, .why-benefit):first-child p { color: #d5e1e7; }
+.detail-page .web-offer:first-child a { color: var(--signal); }
+.why-benefit__icon, .pillar .item__num, .quote__initials {
+  background: var(--ink);
+  color: var(--signal);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ebb14a38;
+}
+.why-benefit__icon { stroke: var(--signal); }
+.why-benefit:first-child .why-benefit__icon, .pillar:first-child .item__num {
+  background: var(--signal); color: var(--ink); stroke: var(--ink);
+}
+.pillars, .commitments, .web-offers__list { gap: clamp(.7rem,1vw,1rem); }
+.pillar .item__num { display: inline-grid; place-items: center; width: 1.8rem; aspect-ratio: 1; font-size: .8rem; letter-spacing: .03em; }
+.pillar .acc__head { align-items: center; }
+.pillar .acc__body { padding-inline-start: 0; }
+.commitment h3, .web-offer h3 { border-inline-start: 3px solid var(--signal); padding-inline-start: .65rem; }
+.quote::before { inset-inline-start: 1rem; }
+.quotes { padding-top: 1rem; }
+#faq .faq__list { display: grid; gap: .65rem; border: 0; }
+.faq__item { padding-inline: var(--card-pad); }
+.faq__item[open] { border-color: var(--signal); }
+:is(.faq__item, .svc, .clim-service, .web-offer):is(:hover,:focus-within) { border-color: var(--signal); }
+@media (min-width: 48rem) and (max-height: 54rem) {
+  .pillars, .commitments { gap: .55rem; }
+  .pillar, .commitment { padding-block: clamp(.45rem,1.3svh,.9rem); }
+}
+@media (min-width: 48rem) and (max-height: 42rem) {
+  .pillar .item__num { width: 1.45rem; }
+  .pillar .acc__head { grid-template-columns: 1.7rem 1fr; }
+  .pillar { padding-block: .35rem; }
+}
+
+/* Navigation des prestations et documents */
+.service-page .detail-index a { border-radius: .72rem; }
+.service-page .detail-index a[aria-current] { background: var(--navy-panel); color: white; }
+.service-page .detail-item, .service-page .web-case, .contact__form { border-top: .25rem solid var(--signal); }
+.detail-page #outils, #perf { background: var(--navy-panel); }
+.tool li { border-radius: .65rem; border-color: #ffffff45; background: #ffffff09; }
+.document-index { padding: var(--card-pad); }
+.document-index p, .document-index a:hover { color: var(--signal); }
+.document-index a { color: white; }
+.document-index li + li { border-color: #ffffff38; }
+.document-copy section { border-color: var(--rule); }
+.document-copy section:first-child { border-color: var(--signal); }
+.error-page .error-page__code, .error-page .error-page__services a:hover { color: var(--accent); }
+.error-page .error-page__services a { border-color: var(--rule); color: var(--ink); }
+.error-page .btn--ghost { color: var(--ink); border-color: var(--ink); }
+
+/* Invitations et coordonnées */
+#contact .contact__links, .why-section__closing, .service-contact .service-contact__layout {
+  border-inline-start: .36rem solid var(--signal);
+  border-radius: var(--photo-radius);
+}
+#contact .contact__links { padding: .3rem var(--card-pad); }
+.contact__links a:first-child { border-top: 0; }
+.contact__links a span:first-child { color: var(--signal); }
+.contact__form .field :is(input,textarea) { border-radius: .65rem; background: #fbfaf7; }
+.service-contact { background: var(--paper); padding-inline: var(--gutter); }
+.service-contact .service-contact__layout { padding: clamp(1rem,2vw,2.1rem); }
+.service-contact .band__text { color: #d5e1e7; }
+.service-contact .section__title, .why-section__closing p { color: white; }
+.service-contact .btn--primary, .why-section__closing .btn { box-shadow: 0 .6rem 1.35rem -.8rem #ebb14aaa; }
+@media (max-width: 40rem) {
+  .service-contact .btn { max-width: 100%; white-space: normal; }
+  .section__tag, .hero__kicker { letter-spacing: .08em; }
 }
 
 /* Lecture arabe. Les chiffres, coordonnées et interfaces capturées gardent leur sens. */
