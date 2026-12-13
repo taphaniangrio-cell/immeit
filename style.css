@@ -164,7 +164,7 @@ p { text-wrap: pretty; }
 
 /* Texte courant et listes rédigées. Les repères, les chiffres et la navigation
    conservent leur alignement propre. La langue du document pilote la césure. */
-main :where(p:not(.section__tag, .hero__kicker, .founder__name, .founder__label,
+main :where(p:not(.section__tag, .hero__kicker, .founder__label,
                   .band__eyebrow, .kpi__value, .error-page__code, .form__char-counter, .document-index p),
        blockquote, .faq__answer, .document-copy li, .detail-item li,
        .web-case__features li), .footer__brand p {
@@ -756,7 +756,6 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 .founder__message { max-width: min(85ch, 100%); }
 .founder__message .section__tag { margin-bottom: .4rem; }
 .founder__message .founder__title { margin: 0 0 var(--copy-gap); }
-.founder__name { font-weight: 700; }
 .founder__paragraph { -webkit-hyphens: none; hyphens: none; text-wrap: pretty; }
 /* Le second paragraphe fixe la largeur de lecture, dans la limite de la colonne. */
 .founder__copy { width: fit-content; max-width: 100%; }

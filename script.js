@@ -394,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: '.hero__title, .page-intro__title, .section__title, .band__title, .detail-item h3, .web-case__copy h3',
       label: '.hero__kicker, .band__eyebrow, .section__tag, .why-section__subheading, .error-page__code',
       text: [
-        '.hero__lead', '.page-intro__lead', '.section__text', '.about__copy > p', '.founder__name',
+        '.hero__lead', '.page-intro__lead', '.section__text', '.about__copy > p',
         '.founder__paragraph', '.band__text', '.detail-feature__lead', '.detail-feature__text',
         '.web-case__copy > p', '.tools__note'
       ].join(','),
