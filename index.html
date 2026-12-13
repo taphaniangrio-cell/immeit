@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=111">
+  <link rel="stylesheet" href="/style.css?v=117">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
@@ -667,25 +667,27 @@
 
 <section class="section photo-section surface-light" id="methodo" aria-labelledby="methodo-title">
   <div class="container">
-    <div class="photo-section__layout reveal">
-      <div>
-        <p class="section__tag"><span class="section__num">03 /<span class="section__rule" aria-hidden="true"></span></span> <span data-i18n="nav.methodology">Méthodologie</span></p>
-        <h2 class="section__title" id="methodo-title" data-i18n="methodo.title">Une approche structurée en 5 étapes</h2>
-        <p class="section__text photo-section__summary" data-i18n="methodo.subtitle">Nous concevons et déployons des modèles de maintenance optimisés, garantissant un équilibre durable entre performance, fiabilité et maîtrise des coûts.</p>
-      </div>
-      <img class="photo-section__image" src="/img/salle-supervision.webp"
+    <div class="method-intro reveal">
+      <p class="section__tag"><span class="section__num">03 /<span class="section__rule" aria-hidden="true"></span></span> <span data-i18n="nav.methodology">Méthodologie</span></p>
+      <h2 class="section__title" id="methodo-title" data-i18n="methodo.title">Une approche structurée en 5 étapes</h2>
+      <p class="section__text photo-section__summary" data-i18n="methodo.subtitle">Nous concevons et déployons des modèles de maintenance optimisés, garantissant un équilibre durable entre performance, fiabilité et maîtrise des coûts.</p>
+    </div>
+    <figure class="engagement-page__visual reveal">
+      <img src="/img/salle-supervision.webp"
            srcset="/img/salle-supervision-768.webp 768w, /img/salle-supervision.webp 1280w"
            sizes="(max-width: 759px) 94vw, 50vw" width="1280" height="853" loading="lazy" decoding="async"
            alt="Trois techniciens autour d’un poste de supervision dans un atelier industriel" data-i18n="methodo.photo.alt" data-i18n-attr="alt">
+    </figure>
+    <div class="method-stages">
+      <ol class="steps" role="list">
+        <li class="step acc reveal"><div class="acc__head"><span class="item__num">01</span><h3 data-i18n="methodo.step1.title">Analyser</h3></div><p class="acc__body" data-i18n="methodo.step1.desc">Analyse de criticité et hiérarchisation des actifs pour identifier les équipements prioritaires et les axes d'amélioration.</p></li>
+        <li class="step acc reveal"><div class="acc__head"><span class="item__num">02</span><h3 data-i18n="methodo.step2.title">Stratégie</h3></div><p class="acc__body" data-i18n="methodo.step2.desc">Définition de stratégies de maintenance adaptées aux enjeux spécifiques de chaque installation et processus.</p></li>
+        <li class="step acc reveal"><div class="acc__head"><span class="item__num">03</span><h3 data-i18n="methodo.step3.title">Optimiser</h3></div><p class="acc__body" data-i18n="methodo.step3.desc">Optimisation des plans et standards d'intervention pour maximiser la disponibilité et réduire les coûts opérationnels.</p></li>
+        <li class="step acc reveal"><div class="acc__head"><span class="item__num">04</span><h3 data-i18n="methodo.step4.title">Structurer</h3></div><p class="acc__body" data-i18n="methodo.step4.desc">Structuration des données techniques et déploiement des outils GMAO pour une gestion centralisée et fiable.</p></li>
+        <li class="step acc reveal"><div class="acc__head"><span class="item__num">05</span><h3 data-i18n="methodo.step5.title">Piloter</h3></div><p class="acc__body" data-i18n="methodo.step5.desc">Pilotage par indicateurs clairs et amélioration continue pour garantir la performance dans la durée.</p></li>
+      </ol>
+      <p class="objective reveal" data-i18n="methodo.objective"><strong>Objectif :</strong> Performance opérationnelle durable, fiabilité des équipements et maîtrise des coûts</p>
     </div>
-    <ol class="steps">
-      <li class="step acc reveal"><div class="acc__head"><span class="item__num">01</span><h3 data-i18n="methodo.step1.title">Analyser</h3></div><p class="acc__body" data-i18n="methodo.step1.desc">Analyse de criticité et hiérarchisation des actifs pour identifier les équipements prioritaires et les axes d'amélioration.</p></li>
-      <li class="step acc reveal"><div class="acc__head"><span class="item__num">02</span><h3 data-i18n="methodo.step2.title">Stratégie</h3></div><p class="acc__body" data-i18n="methodo.step2.desc">Définition de stratégies de maintenance adaptées aux enjeux spécifiques de chaque installation et processus.</p></li>
-      <li class="step acc reveal"><div class="acc__head"><span class="item__num">03</span><h3 data-i18n="methodo.step3.title">Optimiser</h3></div><p class="acc__body" data-i18n="methodo.step3.desc">Optimisation des plans et standards d'intervention pour maximiser la disponibilité et réduire les coûts opérationnels.</p></li>
-      <li class="step acc reveal"><div class="acc__head"><span class="item__num">04</span><h3 data-i18n="methodo.step4.title">Structurer</h3></div><p class="acc__body" data-i18n="methodo.step4.desc">Structuration des données techniques et déploiement des outils GMAO pour une gestion centralisée et fiable.</p></li>
-      <li class="step acc reveal"><div class="acc__head"><span class="item__num">05</span><h3 data-i18n="methodo.step5.title">Piloter</h3></div><p class="acc__body" data-i18n="methodo.step5.desc">Pilotage par indicateurs clairs et amélioration continue pour garantir la performance dans la durée.</p></li>
-    </ol>
-    <p class="objective reveal" data-i18n="methodo.objective"><strong>Objectif :</strong> Performance opérationnelle durable, fiabilité des équipements et maîtrise des coûts</p>
   </div>
 </section>
 
