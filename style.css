@@ -1220,13 +1220,34 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   background: linear-gradient(105deg, #f6d292, var(--signal));
   color: var(--ink);
 }
-.immeitrix__mark { width: clamp(2.5rem, 4vw, 3.5rem); }
+.immeitrix__mark {
+  width: clamp(2.8rem, 4vw, 3.5rem);
+  aspect-ratio: 1;
+  padding: clamp(.68rem, 1vw, .875rem);
+  background: linear-gradient(135deg, #3986ff, #204fda);
+  border-radius: 26%;
+  box-shadow: 0 .4rem .8rem rgb(23 69 158 / 23%);
+}
+.immeitrix__brand {
+  border-inline-end: 2px solid rgb(16 44 55 / 18%);
+  padding-inline-end: clamp(.75rem, 2vw, 2rem);
+}
 .immeitrix h3 {
   width: fit-content;
-  font: 800 var(--t-subhead)/1.15 'Archivo', sans-serif;
-  letter-spacing: -.025em;
+  font: 750 clamp(1.3rem, 1.7vw, 1.6rem)/1.15 'Archivo', sans-serif;
+  letter-spacing: .035em;
 }
-.immeitrix h3 + span { font-weight: 500; }
+.immeitrix h3 span { color: #b9400b; }
+.immeitrix h3 + span {
+  display: block;
+  margin-top: .15rem;
+  font-size: .875rem;
+  line-height: 1.35;
+  color: #354754;
+}
+@media (max-width: 64rem) {
+  .immeitrix__brand { border: 0; padding: 0; }
+}
 .immeitrix .btn {
   --btn-h: 2.125rem;
   position: relative;
