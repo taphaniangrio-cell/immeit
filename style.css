@@ -386,9 +386,37 @@ button { cursor: pointer; }
 .rail__value:hover { text-decoration: underline; }
 .partners { display: flex; gap: .45rem; }
 .partners img { width: 32px; height: 32px; object-fit: contain; background: #fff; }
-.ticker { grid-area: ticker; overflow: hidden; padding-block: .55rem; background: #eadfc8; color: var(--ink); }
-.ticker__track { width: max-content; display: flex; align-items: center; gap: 2.2rem; padding-inline: var(--gutter); font: 500 .7rem/1.4 var(--mono); letter-spacing: .03em; }
-.ticker__track span { white-space: nowrap; }
+.ticker {
+  grid-area: ticker;
+  display: flex;
+  overflow: hidden;
+  padding-block: .55rem;
+  background: #eadfc8;
+  color: var(--ink);
+  font: 500 .7rem/1.4 var(--mono);
+  letter-spacing: .03em;
+}
+.ticker:focus-visible { outline-offset: -3px; }
+.ticker__track {
+  flex: none;
+  min-width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 2.2rem;
+  padding-inline: 1.1rem;
+  white-space: nowrap;
+}
+.ticker__track strong { font: 780 1.1em var(--font); letter-spacing: .04em; }
+@keyframes ticker-scroll { to { transform: translateX(-100%); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ticker__track { animation: ticker-scroll 26s linear infinite; }
+  .ticker:is(:hover, :focus) .ticker__track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .ticker { overflow-x: auto; }
+  .ticker__track[aria-hidden] { display: none; }
+}
 
 .footer { background: var(--night); color: var(--paper); padding-block: clamp(2rem,4vw,4rem) 1rem; }
 .footer__grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.2fr); gap: var(--gap); padding-bottom: 2.4rem; }
@@ -1118,6 +1146,12 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   gap: clamp(1.5rem, 6vw, 7rem);
 }
 .detail-feature__lead { max-width: min(47ch, 100%); margin-top: var(--title-gap); }
+#terrain .detail-feature__lead, #terrain .detail-feature__text {
+  max-width: none;
+  font-size: var(--t-body);
+  text-align: var(--prose-align);
+  hyphens: none;
+}
 .detail-feature__text { max-width: min(60ch, 100%); margin-top: var(--title-gap); }
 /* Garder les proportions naturelles des photos, même lorsque la hauteur disponible diminue. */
 .detail-feature__media { justify-self: center; width: 100%; height: auto; max-width: min(100%, 78svh, 45rem); }
@@ -1150,7 +1184,18 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 .tool h3 { color: var(--signal); margin-bottom: var(--title-gap); }
 .tool ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
 .tool li { font-size: .9rem; padding: .22rem .55rem; border: 1px solid #536d71; line-height: 1.5; }
-.tools__note { max-width: min(72ch, 100%); padding-top: var(--heading-gap); }
+.tools__note { padding-top: var(--heading-gap); hyphens: none; }
+/* La conclusion occupe la largeur utile. Le texte reste libre de revenir à la ligne. */
+@media (min-width: 78rem) {
+  .tools__note:lang(fr) {
+    font-size: clamp(.875rem, 1.11vw, 1rem);
+    font-stretch: 80%;
+    letter-spacing: -.012em;
+  }
+}
+@media (min-width: 93rem) {
+  .tools__note:lang(fr) { font-stretch: 84%; }
+}
 
 .clim-services__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap); }
 .clim-service {
