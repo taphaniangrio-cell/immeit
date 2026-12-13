@@ -1,5 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  // Copie visuelle pour raccorder les deux extrémités du défilement.
+  const featureList = document.querySelector('.immeitrix__features ul');
+  if (featureList) {
+    const copy = featureList.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    featureList.after(copy);
+  }
+
   // ===== Navigation, Scroll & Retour en haut =====
   const navbar = document.getElementById('navbar');
   const backToTop = document.getElementById('backToTop');

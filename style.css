@@ -1211,7 +1211,7 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 .detail-page #outils { background: var(--ink); color: var(--paper); }
 .immeitrix {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
   margin-bottom: var(--heading-gap);
@@ -1227,6 +1227,65 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   letter-spacing: -.025em;
 }
 .immeitrix h3 + span { font-weight: 500; }
+.immeitrix__features {
+  min-width: 0;
+  display: flex;
+  overflow-x: auto;
+  padding-inline: 1rem;
+  mask-image: linear-gradient(90deg, transparent, black 1rem, black calc(100% - 1rem), transparent);
+}
+.immeitrix__features ul {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding-inline-end: .65rem;
+  margin: 0;
+}
+.immeitrix__features li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-block: .35rem;
+  padding-inline: .35rem .85rem;
+  background: rgb(255 253 246 / 55%);
+  border: 1px solid rgb(16 44 55 / 12%);
+  border-radius: .85rem;
+  font-size: .9rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.immeitrix__features svg {
+  width: 1.95rem;
+  height: 1.95rem;
+  padding: .4rem;
+  color: #2352a2;
+  background: rgb(35 82 162 / 10%);
+  border-radius: .55rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.immeitrix__features li:nth-child(4n+2) svg { color: #a4430d; background: rgb(193 82 19 / 12%); }
+.immeitrix__features li:nth-child(4n+3) svg { color: #66399a; background: rgb(112 59 167 / 11%); }
+.immeitrix__features li:nth-child(4n) svg { color: #086459; background: rgb(8 100 89 / 10%); }
+.immeitrix__features ul:where([aria-hidden]) { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .immeitrix__features:has(ul + ul) { overflow: clip; }
+  .immeitrix__features:has(ul + ul) ul { display: flex; animation: ticker-scroll 65s linear infinite; }
+  .immeitrix__features:dir(rtl):has(ul + ul) ul { animation-name: service-tags-rtl; }
+  .immeitrix__features:has(ul + ul):is(:hover, :focus) ul { animation-play-state: paused; }
+}
+@media (max-width: 64rem) {
+  .immeitrix { grid-template-columns: auto 1fr auto; }
+  .immeitrix__features { grid-column: 1 / -1; grid-row: 2; }
+}
+@media print {
+  .immeitrix__features { grid-column: 1 / -1; mask-image: none; }
+  .immeitrix__features ul { flex: 1; flex-wrap: wrap; }
+}
 @media (max-width: 42rem) {
   .immeitrix { grid-template-columns: auto 1fr; }
   .immeitrix .btn { grid-column: 1 / -1; padding-inline: .7rem; }
