@@ -69,8 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const media = gallery.closest('figure');
     const slides = [...media.querySelectorAll('.hero__slide')];
     const choices = [...gallery.querySelectorAll('.hero-gallery__choices button')];
-    const play = gallery.querySelector('.hero-gallery__play');
-    let automatic = !reducedMotion.matches;
     let inView = false;
     let current = 0;
     let request = 0;
@@ -78,8 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function schedule() {
       clearTimeout(timer);
-      play.setAttribute('aria-pressed', String(automatic));
-      if (automatic && inView && !document.hidden) {
+      if (inView && !document.hidden && !reducedMotion.matches && !gallery.querySelector(':focus-visible')) {
         timer = setTimeout(() => show((current + 1) % slides.length), 5000);
       }
     }
@@ -92,7 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
         img.loading = 'eager';
         await img.decode();
       } catch {
-        if (token === request) { automatic = false; schedule(); }
         return;
       }
       if (token !== request) return;
@@ -104,27 +100,10 @@ document.addEventListener('DOMContentLoaded', () => {
       schedule();
     }
 
-    choices.forEach((button, index) => button.addEventListener('click', () => {
-      automatic = false;
-      show(index);
-    }));
-    play.addEventListener('click', () => {
-      ++request;
-      automatic = !automatic;
-      schedule();
-    });
-    gallery.addEventListener('focusin', event => {
-      if (event.target.matches(':focus-visible')) {
-        ++request;
-        automatic = false;
-        schedule();
-      }
-    });
-    reducedMotion.addEventListener('change', () => {
-      ++request;
-      automatic = !reducedMotion.matches && !gallery.contains(document.activeElement);
-      schedule();
-    });
+    choices.forEach((button, index) => button.addEventListener('click', () => show(index)));
+    gallery.addEventListener('focusin', schedule);
+    gallery.addEventListener('focusout', schedule);
+    reducedMotion.addEventListener('change', () => { ++request; schedule(); });
     document.addEventListener('visibilitychange', () => { ++request; schedule(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
@@ -133,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
         schedule();
       }, { threshold: .2 }).observe(media);
     } else {
-      automatic = false;
       inView = true;
     }
     gallery.hidden = false;
@@ -169,25 +147,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let replayMotion;
-  // Start each sequence when its target actually enters the viewport. A repeat
-  // visit, or an explicit replay, has the same timing as a direct link.
+  // Animate sections on direct visits, scrolling and repeat navigation.
   const services = document.getElementById('services');
-  const replay = services?.querySelector('.services-replay');
-  if (replay && typeof Element.prototype.animate === 'function') {
+  if (services && typeof Element.prototype.animate === 'function') {
     const grid = services.querySelector('.services__grid');
     const rules = main.querySelectorAll('.section__rule');
     const effectId = 'section-entrance';
     const pending = new Set();
 
-    function playEntrance(target, manual = false) {
-      if (!target || (!manual && reducedMotion.matches)) return;
+    function playEntrance(target) {
+      if (!target || reducedMotion.matches) return;
       if (document.hidden) { pending.add(target); return; }
       const cards = target === grid;
       const items = cards ? [...grid.children].filter(card => card.getClientRects().length) : [target];
       items.forEach((item, i) => {
         item.getAnimations().filter(animation => animation.id === effectId).forEach(animation => animation.cancel());
-        let start = cards ? { opacity: .08, transform: 'translateY(20px)' } : { transform: 'scaleX(0)' };
-        if (reducedMotion.matches) start = { opacity: .25 };
+        const start = cards ? { opacity: .08, transform: 'translateY(20px)' } : { transform: 'scaleX(0)' };
         if (cards && item.matches(':focus-within')) return;
         item.animate([start, { opacity: 1, transform: 'none' }], {
           id: effectId, duration: cards ? 680 : 1100, delay: cards ? 100 + i * 320 : 80,
@@ -196,9 +171,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    function replaySection(section, manual) {
-      playEntrance(section.querySelector('.section__rule'), manual);
-      if (section === services) playEntrance(grid, manual);
+    function replaySection(section) {
+      playEntrance(section.querySelector('.section__rule'));
+      if (section === services) playEntrance(grid);
       replayMotion?.(section);
     }
 
@@ -206,10 +181,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function openSection() {
       pending.clear();
       const section = selectedSection();
-      if (section) replaySection(section, false);
+      if (section) replaySection(section);
     }
     window.addEventListener('hashchange', openSection);
-    replay.hidden = false;
     openSection();
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
@@ -229,7 +203,6 @@ document.addEventListener('DOMContentLoaded', () => {
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) document.getAnimations().filter(animation => animation.id === effectId).forEach(animation => animation.cancel());
     });
-    replay.addEventListener('click', () => replaySection(services, true));
     services.addEventListener('focusin', event => {
       event.target.closest('.svc')?.getAnimations().forEach(animation => {
         if (animation.id === effectId) animation.cancel();
@@ -238,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
     menuLinks.forEach(link => link.addEventListener('click', event => {
       if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.hash !== location.hash) return;
       const section = document.getElementById(link.hash.slice(1));
-      if (section) replaySection(section, false);
+      if (section) replaySection(section);
     }));
   }
 
@@ -326,38 +299,6 @@ document.addEventListener('DOMContentLoaded', () => {
     heading.focus({ preventScroll: true });
     heading.scrollIntoView({ block: 'start' });
   });
-
-  // ===== Captures des applications (Modale Accueil) =====
-  const applicationPreview = document.getElementById('application-preview');
-  const previewLink = document.getElementById('application-preview-link');
-  if (previewLink && typeof applicationPreview?.showModal === 'function') {
-    const choices = applicationPreview.querySelectorAll('[aria-controls]');
-
-    function selectCapture(selected) {
-      choices.forEach(choice => {
-        const active = choice === selected;
-        const panel = document.getElementById(choice.getAttribute('aria-controls'));
-        choice.setAttribute('aria-pressed', String(active));
-        if (panel) panel.hidden = !active;
-        if (active && panel) {
-          const frame = panel.querySelector('.app-preview__frame');
-          if (frame && !frame.scrollLeft) frame.scrollLeft = frame.scrollWidth * 0.12;
-        }
-      });
-    }
-
-    previewLink.setAttribute('aria-haspopup', 'dialog');
-    previewLink.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      applicationPreview.showModal();
-      selectCapture(applicationPreview.querySelector('[aria-pressed="true"]'));
-    });
-    choices.forEach(choice => choice.addEventListener('click', () => selectCapture(choice)));
-    applicationPreview.addEventListener('click', event => {
-      if (event.target === applicationPreview) applicationPreview.close();
-    });
-  }
 
   // ===== Lightbox des captures (Page Développement Web) =====
   const zoomLinks = Array.from(document.querySelectorAll('.web-shot figcaption a, .web-hero__proof figcaption > a, .web-shot__phone'));
