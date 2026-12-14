@@ -2819,6 +2819,42 @@ html #cc-main {
   .commitments, .why-benefits, .pillars, .steps, #faq .faq__list { gap: 1rem; }
   .commitment, .pillar, .why-benefit, .step { padding-block: 1rem; }
 }
+/* Méthodologie sur tablette : resserrer les cinq cartes selon la hauteur de l’écran. */
+@media screen and (min-width: 42rem) and (max-width: 63.99rem) {
+  #methodo .steps { gap: clamp(.4rem, 1.1svh, 1rem); }
+  #methodo .step { padding: clamp(.4rem, .95svh, 1rem) .8rem; }
+}
+@media screen and (min-width: 42rem) and (max-width: 55.99rem) {
+  #methodo .method-visual img { max-height: clamp(8rem, 42svh - 14rem, 20rem); }
+}
+/* Écran peu haut : placer la photo à côté des étapes. */
+@media screen and (min-width: 42rem) and (max-width: 55.99rem) and (max-height: 56rem) {
+  #methodo > .container { grid-template-columns: 36% minmax(0, 1fr); gap: clamp(.5rem, 1.4svh, .9rem) 3%; }
+  #methodo .method-visual {
+    display: grid;
+    place-self: stretch;
+    width: 100%;
+    grid-template-rows: minmax(9rem, 1fr) auto;
+    row-gap: .8rem;
+  }
+  #methodo .method-visual img { height: 100%; max-height: none; min-height: 0; contain: size; aspect-ratio: auto; }
+  #methodo .method-track { margin-top: 0; }
+  #methodo .method-track b { display: none; }
+}
+@media screen and (min-width: 42rem) and (max-width: 55.99rem) and (max-height: 46rem) {
+  #methodo > .container { grid-template-columns: 30% minmax(0, 1fr); }
+  #methodo .method-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: .1rem 1rem; }
+  #methodo .method-intro .section__text { font-size: .875rem; line-height: 1.3; }
+  #methodo-title { font-size: clamp(1.35rem, 3.5cqw, 1.9rem); }
+  #methodo .steps { gap: .3rem; }
+  #methodo .step { padding-block: .25rem; gap: 0 .7rem; }
+  #methodo .step h3 { font-size: 1rem; }
+  #methodo .step .acc__body { font-size: .875rem; line-height: 1.25; }
+  #methodo .method-icon { width: 2rem; padding: .45rem; }
+}
+@media screen and (min-width: 56rem) and (max-width: 63.99rem) and (max-height: 48rem) {
+  #methodo > .container { grid-template-columns: 43% 54%; column-gap: 3%; }
+}
 
 @media screen and (min-width: 45rem) and (max-width: 63.99rem) and (orientation: portrait) {
   #collaboration .band__layout, #faq > .container, #contact > .container {
@@ -2832,6 +2868,65 @@ html #cc-main {
   #services .svc > :is(img, .svc__media) { aspect-ratio: 4 / 5; }
   #services .svc__body { padding-block: 2rem; }
   #engagements .engagement-page__visual img { aspect-ratio: 1.15; }
+}
+
+/* Autres rubriques sur tablette : même principe que Méthodologie. */
+@media screen and (min-width: 42rem) and (max-width: 63.99rem) {
+  #piliers .pillars { gap: clamp(.45rem, 1.1svh, 1rem); }
+  #piliers .pillar { padding: clamp(.45rem, 1svh, 1rem) .8rem; }
+  #why .why-benefits { gap: clamp(.4rem, 1svh, 1rem); }
+  #why .why-benefit { padding-block: clamp(.4rem, .9svh, 1rem); }
+}
+@media screen and (min-width: 45rem) and (max-width: 56.25rem) {
+  #piliers .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #piliers .pillar .acc__body { text-align: start; }
+}
+@media screen and (min-width: 45rem) and (max-width: 47.99rem) and (max-height: 56rem),
+  screen and (min-width: 45rem) and (max-width: 52rem) and (max-height: 50rem) {
+  #piliers:is(:target, [data-entry]) { padding-block: .75rem; }
+  #piliers .section__head { margin-bottom: .75rem; }
+  #piliers .section__title { font-size: 1.75rem; }
+  #piliers .pillar { padding-inline: .65rem; }
+  #piliers .pillar h3 { font-size: 1rem; }
+  #piliers .pillar .acc__body { font-size: .875rem; line-height: 1.3; }
+}
+@media screen and (min-width: 45rem) and (max-width: 56.25rem) and (max-height: 60rem) {
+  #about:is(:target, [data-entry], :has(:target)) { padding-block: .6rem; }
+  #about .about__copy p, #about .founder__paragraph { font-size: .9rem; line-height: 1.35; }
+  #about .founder { margin-top: clamp(.5rem, 1.25svh, .9rem); }
+  #about .founder__quote { font-size: 1rem; margin-top: .5rem; }
+}
+@media screen and (min-width: 45rem) and (max-width: 56.25rem) and (max-height: 50rem) {
+  #about:is(:target, [data-entry], :has(:target)) { padding-block: .4rem; }
+  #about .sheet { --sheet-space: .6rem; --sheet-row: .27rem; --sheet-font: .925rem; }
+  #about .sheet__stats dd { font-size: 1.52rem; }
+}
+/* Écran peu haut : la démarche passe à côté des huit points. */
+@media screen and (min-width: 45rem) and (max-width: 63.99rem) and (max-height: 56rem) {
+  #why .why-layout { grid-template-columns: 30% minmax(0, 1fr); grid-template-areas: "intro expertise" "approach expertise"; gap: .65rem 2.5%; }
+  #why-title { font-size: clamp(1.25rem, 2.7cqw, 1.65rem); }
+  #why .why-section__intro .section__text { font-size: .9375rem; line-height: 1.35; margin-top: .4rem; }
+  #why .why-approach { display: block; }
+  #why .why-approach img { height: auto; }
+  #why .why-approach > div { padding: .7rem; }
+  #why .why-approach h3 { margin-bottom: .5rem; }
+  #why .why-approach__steps { grid-template-columns: 1fr; gap: .35rem; }
+  #why .why-section__subheading { margin-bottom: .5rem; }
+  #why .why-benefit { padding-inline: .6rem; column-gap: .5rem; }
+  #why .why-benefit__icon { width: 1.85rem; padding: .4rem; }
+  #why .why-benefit h4 { font-size: 1rem; line-height: 1.2; }
+  #why .why-benefit p { font-size: .875rem; line-height: 1.3; margin-top: .15rem; }
+}
+/* Tablette debout : le formulaire reste sous les coordonnées tant que la hauteur le permet. */
+@media screen and (min-width: 45rem) and (max-width: 63.99rem) and (orientation: portrait) and (max-height: 68rem) {
+  #contact > .container { row-gap: .75rem; }
+  #contact .contact__form { gap: .6rem; padding-block: 1.15rem; }
+}
+@media screen and (min-width: 45rem) and (max-width: 63.99rem) and (orientation: portrait) and (max-height: 62rem) {
+  #contact > .container {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    grid-template-areas: "tag form" "heading form" "offices form";
+  }
 }
 
 /* Navigation des prestations et documents */
