@@ -2942,6 +2942,48 @@ html #cc-main {
   }
 }
 
+/* Ordinateur : fiche d’identité réduite d’un tiers, calée à droite. Le texte reprend la place libérée. */
+@media screen and (min-width: 64rem) {
+  #about .about__overview { grid-template-columns: minmax(0, 1fr) clamp(18.5rem, 26.65vw, 21.35rem); }
+  #about .about__copy { max-width: none; }
+  #about .sheet { --sheet-pad: .85rem; --sheet-space: .55rem; --sheet-row: .26rem; --sheet-font: .8rem; }
+  #about .sheet__brand { display: flex; gap: .6rem; padding-inline: var(--sheet-pad); }
+  #about .sheet__brand picture { position: static; width: 2.25rem; }
+  #about .sheet__head { min-height: 0; margin: 0 0 .1rem; font-size: .7rem; }
+  #about .sheet__brand span { font-size: clamp(.75rem, 3.75cqi, .8rem); font-stretch: 90%; line-height: 1.25; }
+  #about .sheet__grid { padding-inline: var(--sheet-pad); }
+  #about .sheet__cell { grid-template-columns: 5.9rem minmax(0, 1fr); gap: .1rem .4rem; }
+  #about .sheet__cell dt { font-size: .78rem; gap: .35rem; }
+  #about .sheet__cell svg { width: .9rem; }
+  #about .sheet__cell dd { padding-inline-start: 0; font-size: .8rem; font-stretch: 94%; }
+  #about .sheet__stats { grid-template-columns: 1.12fr .82fr 1.12fr; padding: .45rem .2rem; }
+  #about .sheet__stats dt { font-size: .75rem; font-stretch: 88%; }
+  #about .sheet__stats dd { font-size: 1.3rem; }
+  #about .about__title span { display: block; }
+  @container (width < 20rem) {
+    #about .sheet__stats dt { font-stretch: 78%; }
+  }
+}
+@media screen and (min-width: 64rem) and (max-height: 44rem) {
+  #about .sheet { --sheet-space: .42rem; --sheet-row: .15rem; }
+  #about .sheet__brand picture { width: 2rem; }
+  #about .sheet__stats { padding-block: .3rem; }
+  #about .sheet__stats > div { gap: .1rem; }
+  #about .sheet__stats dd { font-size: 1.15rem; }
+}
+/* Présentation : texte plus grand et plus foncé, qui occupe la hauteur à côté de la fiche. */
+@media screen and (min-width: 64rem) {
+  #about .about__copy { margin-top: clamp(.5rem, 1.6svh, 1.1rem); }
+  #about .about__copy p { color: var(--ink); font-size: clamp(1.0625rem, 2.05svh, 1.2rem); line-height: 1.5; }
+  #about .about__copy p + p { margin-top: clamp(.4rem, 1.3svh, .85rem); }
+  #about .founder__paragraph { color: var(--ink); }
+  #about .about__copy .intro { font-weight: 500; }
+  #about .about__copy .about__claim { font-weight: 700; color: var(--accent); }
+}
+@media screen and (min-width: 64rem) and (max-height: 44rem) {
+  #about .about__copy p { font-size: 1.0625rem; line-height: 1.42; }
+}
+
 /* Navigation des prestations et documents */
 .service-page .detail-index a { border-radius: .72rem; }
 .service-page .detail-index a[aria-current] { background: var(--navy-panel); color: white; }
