@@ -2803,12 +2803,25 @@ html #cc-main {
 
 
   #contact .field textarea { min-height: clamp(5rem, 15svh, 10rem); }
-  .hero__lead, .hero__actions { margin-top: clamp(1rem, 3.2svh, 2.25rem); }
   #about .founder__profile, #about .groups { padding-block: clamp(.7rem, 1.8svh, 1.5rem); }
   #services .svc > :is(img, .svc__media) { max-height: 40svh; }
   #services .svc__body { padding-block: clamp(1rem, 2.8svh, 2rem); }
   #services .section__head { margin-bottom: clamp(1.25rem, 4svh, 3rem); }
   #engagements .engagement-page__visual img { aspect-ratio: 1.28; max-height: 63svh; }
+}
+
+@media screen and (min-width: 64rem) and (min-height: 32rem) {
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1rem, 6svh - .75rem, 3rem);
+    padding-block: 1rem;
+  }
+  .hero__inner .hero__kicker { margin-bottom: 0; }
+  .hero__inner .hero__title { line-height: 1.1; }
+  .hero__inner .hero__lead { margin-top: 0; line-height: 1.55; }
+  .hero__inner .hero__actions { margin-top: 0; }
 }
 
 /* Pages en défilement continu : conserver un rythme indépendant de la largeur. */
