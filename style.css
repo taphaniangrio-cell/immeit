@@ -990,8 +990,6 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   #why:is(:target, [data-entry]) { padding-block: .5rem; }
   .why-layout { row-gap: .65rem; }
   .why-section__intro .section__text, .why-approach h3, .why-section__subheading { margin-block: .4rem; }
-  .why-approach img { max-height: 32svh; }
-  .why-approach > div { padding-block: .45rem .65rem; }
   .why-benefit { padding-block: .45rem; }
 }
 @media (max-width: 63.99rem) {
@@ -2754,6 +2752,14 @@ html #cc-main {
   #methodo:is(:target, [data-entry]) > .container {
     grid-template-rows: auto 1fr auto;
   }
+  .why-approach {
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: minmax(clamp(9rem, 29svh, 17rem), 1fr) auto;
+  }
+  .why-approach img { height: 100%; min-height: 0; contain: size; aspect-ratio: auto; }
+  .why-approach > div { padding-block: clamp(.85rem, 2.5svh, 1.75rem); }
+  .why-approach__steps { row-gap: clamp(.65rem, 1.8svh, 1.25rem); }
   #why .why-section__expertise { align-self: stretch; display: flex; flex-direction: column; }
   #why .why-benefits { flex: 1; }
   #why .why-benefit { align-content: center; }
@@ -2778,8 +2784,8 @@ html #cc-main {
   .site-home main > section:is(#why, #methodo):is(:target, [data-entry]) { --edge: 1.35svh; }
 }
 @media screen and (min-width: 64rem) and (min-height: 40rem) {
-  #why .why-approach { align-self: center; }
-  #why .why-approach img { aspect-ratio: 1.52; }
+
+
   #contact .field textarea { min-height: clamp(5rem, 15svh, 10rem); }
   .hero__lead, .hero__actions { margin-top: clamp(1rem, 3.2svh, 2.25rem); }
   #about .founder__profile, #about .groups { padding-block: clamp(.7rem, 1.8svh, 1.5rem); }
