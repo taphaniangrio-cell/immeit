@@ -1819,22 +1819,84 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 #contact .section__head { grid-area: heading; display: block; margin: 0; }
 #contact .section__text { justify-self: auto; margin: var(--title-gap) 0 0; }
 .contact { display: contents; }
-.contact__links { grid-area: offices; width: 100%; max-width: 32rem; margin-top: clamp(.9rem, 2vw, 1.7rem); }
-.contact__links a {
+/* Une ligne par contact. Les trois liens partagent les mêmes colonnes : icône, intitulé, coordonnée, flèche. */
+.contact__links {
+  grid-area: offices;
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .25rem .5rem;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  column-gap: clamp(.75rem, 1.25vw, 1.15rem);
+  width: 100%;
+  max-width: 32rem;
+  margin-top: clamp(.9rem, 2vw, 1.7rem);
+}
+.contact__links a {
+  --chip: 2.25rem;
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  border-top: 1px solid #536a6e;
-  padding: .83rem 0;
+  padding-block: .55rem;
   color: var(--paper);
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
-.contact__links a::after { grid-column: 2; grid-row: 1 / 3; color: var(--signal); }
-.contact__links a span:first-child { grid-column: 1; font-size: .83rem; }
-.contact__links a span + span { grid-column: 1; font-weight: 550; font-size: var(--t-h3); }
-.contact__links a:hover span + span { text-decoration: underline; text-underline-offset: .18em; }
+/* Filet discret, qui s’éteint vers la flèche. */
+.contact__links a + a::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(235 177 74 / 45%), rgb(255 255 255 / 14%) 45%, transparent);
+}
+.contact__links:dir(rtl) a + a::before { scale: -1 1; }
+.contact__links svg {
+  width: var(--chip);
+  height: var(--chip);
+  padding: calc(var(--chip) * .25);
+  border: 1px solid rgb(235 177 74 / 45%);
+  border-radius: 50%;
+  background: rgb(235 177 74 / 12%);
+  color: var(--signal);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: background .25s, color .25s;
+}
+.contact__links a::after { grid-column: 4; color: var(--signal); transition: translate .25s var(--ease); }
+.contact__links a span { white-space: nowrap; line-height: 1.3; }
+.contact__links a span:first-of-type { font-size: .9375rem; color: var(--signal); }
+.contact__links a span + span { font-weight: 600; font-size: var(--t-h3); letter-spacing: .005em; }
+.contact__links a:is(:hover, :focus-visible) svg { background: var(--signal); color: var(--ink); }
+.contact__links a:hover::after { translate: .2rem 0; }
+.contact__links:dir(rtl) a:hover::after { translate: -.2rem 0; }
+.contact__links a:hover span + span { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: .22em; }
+@container (width < 21rem) {
+  .contact__links a { --chip: 1.8rem; }
+  .contact__links a span:first-of-type { font-size: .83rem; }
+  .contact__links a span + span { font-size: 1rem; }
+  .contact__links a::after { content: none; }
+}
+/* Panneau très étroit : réduire un peu, puis empiler plutôt que couper une coordonnée. */
+@container (width < 19.25rem) {
+  .contact__links a { --chip: 1.65rem; }
+  .contact__links a span:first-of-type { font-size: .8rem; }
+  .contact__links a span + span { font-size: .9375rem; }
+}
+@container (width < 18rem) {
+  .contact__links svg { display: none; }
+  .contact__links a span:first-of-type { grid-column: 1 / 3; }
+  .contact__links a span + span { grid-column: 3 / -1; }
+}
+@container (width < 17rem) {
+  .contact__links a span + span { font-size: .9rem; }
+}
+@container (width < 14.75rem) {
+  .contact__links a span:nth-of-type(n) { grid-column: 1 / -1; }
+  .contact__links a span + span { font-size: 1rem; }
+}
 .contact__form {
   grid-area: form;
   min-width: 0;
@@ -2045,8 +2107,6 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   .commitment { padding-top: .5rem; }
   .quote { padding-top: .75rem; }
   #contact > .container { row-gap: .5rem; }
-  .contact__links a { grid-template-columns: 1fr auto; padding-block: .6rem; }
-  .contact__links a span + span { grid-column: 2; font-size: 1rem; }
   .contact__links a::after { content: none; }
 }
 @media screen and (min-width: 22rem) and (max-width: 40rem) {
@@ -2807,8 +2867,11 @@ html #cc-main {
   #engagements .commitment h3 { align-self: end; }
   #contact:is(:target, [data-entry]) > .container { min-height: min(44rem, var(--room)); }
   #contact .contact__form { align-self: stretch; align-content: space-between; }
-  #contact .contact__links { align-self: stretch; display: grid; }
-  #contact .contact__links a { align-content: center; }
+  /* Le bloc de gauche est centré face au formulaire, plus haut que lui. */
+  #contact > .container {
+    grid-template-areas: ". form" "tag form" "heading form" "offices form" ". form";
+    grid-template-rows: 1fr auto auto auto 1fr;
+  }
   #faq .faq__list { gap: clamp(.7rem, 2svh, 1.25rem); }
   #faq summary { padding-block: clamp(1.1rem, 3.6svh, 2rem); }
   :is(#perf, #temoignages) .section__head { margin-bottom: clamp(1.5rem, 5svh, 3.5rem); }
@@ -3039,8 +3102,6 @@ html #cc-main {
   border-radius: var(--photo-radius);
 }
 #contact .contact__links { padding: .3rem var(--card-pad); }
-.contact__links a:first-child { border-top: 0; }
-.contact__links a span:first-child { color: var(--signal); }
 .contact__form .field :is(input,textarea) { border-radius: .65rem; background: #fbfaf7; }
 .service-contact { background: var(--paper); padding-inline: var(--gutter); }
 .service-contact .service-contact__layout { padding: clamp(1rem,2vw,2.1rem); }
