@@ -2726,6 +2726,25 @@ html #cc-main {
   .pillar { padding-block: .35rem; }
 }
 
+/* Répartir la hauteur libre entre les trois rangées de piliers. */
+@media screen and (min-width: 901px) {
+  #piliers:is(:target, [data-entry]) {
+    --pillar-edge: clamp(.85rem, 3svh, 2.25rem);
+    padding-block: var(--pillar-edge);
+  }
+  #piliers:is(:target, [data-entry]) > .container {
+    min-height: min(50rem, calc(var(--view-height) - 2 * var(--pillar-edge)));
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+  }
+  .pillars { gap: clamp(.65rem, 2.5svh, 1.65rem) clamp(.65rem, 1.2vw, 1.25rem); }
+  .pillar .acc__head { align-self: end; }
+  .pillar .acc__body { align-self: start; margin-top: clamp(.4rem, 1svh, .75rem); }
+}
+@media screen and (min-width: 901px) and (min-height: 42rem) {
+  .pillar .acc__body { line-height: 1.5; }
+}
+
 /* Navigation des prestations et documents */
 .service-page .detail-index a { border-radius: .72rem; }
 .service-page .detail-index a[aria-current] { background: var(--navy-panel); color: white; }
