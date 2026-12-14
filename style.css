@@ -2982,6 +2982,15 @@ html #cc-main {
 @media screen and (min-width: 64rem) and (max-height: 44rem) {
   #about .about__copy p { font-size: 1.0625rem; line-height: 1.42; }
 }
+/* Expérience du fondateur : la ligne respire sous le trait et sous le portrait. */
+@media screen and (min-width: 64rem) {
+  #about .groups { margin-top: clamp(.7rem, 1.95svh, 1.15rem); padding-top: clamp(.75rem, 2.2svh, 1.75rem); }
+}
+@media screen and (min-width: 64rem) and (max-height: 37rem) {
+  .site-home main > section#about:is(:target, [data-entry]) { padding-bottom: .5rem; }
+  #about .founder { margin-top: .4rem; }
+  #about .groups { margin-top: .5rem; padding-top: .8rem; }
+}
 
 /* Navigation des prestations et documents */
 .service-page .detail-index a { border-radius: .72rem; }
