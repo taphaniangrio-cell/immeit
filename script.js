@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ].join(','),
       action: [
         '.hero__actions', '.page-intro__actions', '.band__actions', '.service-contact .btn', '.section__action',
-        '.objective', '.founder__quote', '.groups', '.web-projects__intro > a'
+        '.founder__quote', '.groups', '.web-projects__intro > a'
       ].join(',')
     };
     const targets = new Map();
