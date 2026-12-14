@@ -914,7 +914,7 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   display: grid;
   container-type: inline-size;
   grid-template-columns: 30% minmax(0, 1fr);
-  grid-template-areas: "intro expertise" "approach expertise" "closing closing";
+  grid-template-areas: "intro expertise" "approach expertise";
   gap: clamp(1rem, 3svh, 1.65rem) 3%;
   align-items: center;
 }
@@ -977,20 +977,6 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 }
 .why-benefit h4 { font-size: clamp(1rem, 1.15cqw, 1.2rem); }
 .why-benefit p { grid-column: 2; margin-top: .3rem; font-size: clamp(.925rem, .98cqw, 1rem); line-height: 1.45; }
-.why-section__closing {
-  grid-area: closing;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  background: var(--wash);
-  border-radius: 1.25rem;
-  padding: clamp(.8rem, 1.2cqw, 1.25rem) clamp(1rem, 1.8cqw, 2rem);
-}
-.why-section__closing p { font-size: clamp(1rem, 1.28cqw, 1.3rem); font-weight: 650; line-height: 1.3; text-align: start; }
-.why-section__closing .btn { flex: none; }
-.why-section__closing .btn::after { content: "→"; }
-.why-section__closing .btn:dir(rtl)::after { content: "←"; }
 @media (min-width: 64rem) and (max-width: 76rem), (min-width: 64rem) and (max-height: 46rem) {
   .why-approach > div { padding: .8rem; }
   .why-approach__steps li { gap: .35rem; font-size: .8125rem; }
@@ -999,7 +985,6 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   .why-benefit__icon { width: 2rem; padding: .45rem; }
   .why-benefits { gap: .55rem; }
   .why-benefit p { line-height: 1.35; margin-top: .2rem; }
-  .why-section__closing { padding-block: .55rem; }
 }
 @media (min-width: 64rem) and (max-height: 39rem) {
   #why:is(:target, [data-entry]) { padding-block: .5rem; }
@@ -1008,16 +993,12 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   .why-approach img { max-height: 32svh; }
   .why-approach > div { padding-block: .45rem .65rem; }
   .why-benefit { padding-block: .45rem; }
-  .why-section__closing { padding-block: .35rem; }
-  .why-section__closing .btn { min-height: 2.25rem; padding-block: .4rem; }
 }
 @media (max-width: 63.99rem) {
-  .why-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "approach" "expertise" "closing"; }
+  .why-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "approach" "expertise"; }
   #why-title { font-size: var(--t-h2); }
   .why-approach { display: grid; grid-template-columns: 42% 1fr; align-items: center; }
   .why-approach img { height: 100%; }
-  .why-section__closing { flex-wrap: wrap; }
-  .why-section__closing p { flex: 1 1 16rem; }
 }
 @media (min-width: 40.01rem) and (max-width: 63.99rem) {
   #why:is(:target, [data-entry]) { padding-block: 1rem; }
@@ -1025,7 +1006,6 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   .why-benefits { gap: .65rem; }
   .why-benefit { padding: .7rem; column-gap: .55rem; }
   .why-benefit p { line-height: 1.35; }
-  .why-section__closing { padding-block: .65rem; }
 }
 @media (max-width: 48rem) {
   .why-approach__steps { grid-template-columns: 1fr; }
@@ -1036,7 +1016,6 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   .why-approach img { height: auto; }
   .why-approach__steps { grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
   .why-benefits { grid-template-columns: 1fr; }
-  .why-section__closing .btn { width: 100%; }
 }
 
 /* Témoignages et invitation */
@@ -2697,7 +2676,7 @@ html #cc-main {
 :is(.commitment, .web-offer, .pillar, .quote, .error-page__services) { padding: var(--card-pad); }
 :is(.commitment, .web-offer, .pillar)::before { content: none; }
 :is(.commitment, .web-offer, .pillar):first-child, .why-benefit:first-child,
-#contact .contact__links, .document-index, .why-section__closing, .service-contact .service-contact__layout {
+#contact .contact__links, .document-index, .service-contact .service-contact__layout {
   color: white;
   background: var(--navy-panel);
   border-color: var(--ink);
@@ -2770,6 +2749,9 @@ html #cc-main {
   }
   :is(#methodo, #why):is(:target, [data-entry]) > .container {
     min-height: min(50rem, var(--room));
+  }
+  #why:is(:target, [data-entry]) > .container { grid-template-rows: auto 1fr; }
+  #methodo:is(:target, [data-entry]) > .container {
     grid-template-rows: auto 1fr auto;
   }
   #why .why-section__expertise { align-self: stretch; display: flex; flex-direction: column; }
@@ -2852,7 +2834,7 @@ html #cc-main {
 .error-page .btn--ghost { color: var(--ink); border-color: var(--ink); }
 
 /* Invitations et coordonnées */
-#contact .contact__links, .why-section__closing, .service-contact .service-contact__layout {
+#contact .contact__links, .service-contact .service-contact__layout {
   border-inline-start: .36rem solid var(--signal);
   border-radius: var(--photo-radius);
 }
@@ -2863,7 +2845,7 @@ html #cc-main {
 .service-contact { background: var(--paper); padding-inline: var(--gutter); }
 .service-contact .service-contact__layout { padding: clamp(1rem,2vw,2.1rem); }
 .service-contact .band__text { color: #d5e1e7; }
-.service-contact .section__title, .why-section__closing p { color: white; }
+.service-contact .section__title { color: white; }
 .btn--primary { box-shadow: var(--soft-shadow); }
 @media (max-width: 40rem) {
   .service-contact .btn { max-width: 100%; white-space: normal; }

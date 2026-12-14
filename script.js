@@ -12,16 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   const backToTop = document.getElementById('backToTop');
   const contactPanel = document.getElementById('contact');
-  const whyContact = document.querySelector('.why-section__closing');
 
   let scrollTicking = false;
   function onScroll() {
     navbar?.classList.toggle('is-scrolled', window.scrollY > 24);
     const contactRect = contactPanel?.getBoundingClientRect();
     const onContact = contactRect && contactRect.top < window.innerHeight / 2 && contactRect.bottom > window.innerHeight / 2;
-    const whyContactRect = whyContact?.getBoundingClientRect();
-    const onWhyContact = whyContactRect && whyContactRect.top < window.innerHeight && whyContactRect.bottom > 0;
-    backToTop?.classList.toggle('visible', window.scrollY > 500 && !onContact && !onWhyContact);
+    backToTop?.classList.toggle('visible', window.scrollY > 500 && !onContact);
     scrollTicking = false;
   }
   window.addEventListener('scroll', () => {
@@ -421,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ].join(','),
       action: [
         '.hero__actions', '.page-intro__actions', '.band__actions', '.service-contact .btn', '.section__action',
-        '.objective', '.why-section__closing', '.founder__quote', '.groups', '.web-projects__intro > a'
+        '.objective', '.founder__quote', '.groups', '.web-projects__intro > a'
       ].join(',')
     };
     const targets = new Map();
