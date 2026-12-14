@@ -1,3 +1,25 @@
+# Charte commune IMMEIT — 13 décembre 2026
+
+[Référence utilisateur](C:/Users/deman/AppData/Local/Temp/codex-clipboard-4ba95331-fc1f-490e-a957-635b1247b3c0.png) · [Aperçu](http://127.0.0.1:59308/#methodo)
+
+## Comparaison visuelle
+
+La source mesure 1 846 × 719 pixels et montre la rubrique seule. La zone utile de 1 235 × 476 pixels CSS dans une fenêtre de 1 250 × 540 correspond approximativement à un facteur 1,5, après exclusion de la navigation et de la barre de défilement. Comparaison visuelle, sans prétendre à une superposition au pixel près. La capture du navigateur intégré figure dans le fil de travail, sous « Comparaison finale avec la référence et ouverture de l’accueil local », quadrant supérieur gauche de la planche de 989 × 541 pixels. Le navigateur ne fournit pas de chemin de fichier pour cette capture.
+
+Le titre sur une ligne, la photo encadrée, la frise, les cinq cartes et le bandeau restent visibles. Le bas du bandeau garde 12 pixels de marge. La même planche montre l’adaptation aux engagements, aux offres digitales et aux services. Le libellé de première carte reste blanc sur bleu nuit. La frise est réservée à la séquence chronologique.
+
+## Contrôles et corrections
+
+- Ordinateur, 1 280 × 720. Accueil, rubriques principales, trois pages de prestation, mentions légales, politique de confidentialité et erreur 404. Pas de débordement horizontal observé.
+- Mobile, 390 × 844. Contrôle en français de l’accueil, de Services, de Pourquoi IMMEIT et du Contact. Contrôle en arabe de l’accueil, des piliers, du contact et du développement web. Les contenus longs défilent verticalement.
+- P2 corrigé. Le lien de la première offre héritait du bleu foncé #165362 sur bleu nuit. Le sélecteur corrigé donne #ebb14a. Le lien Planning d’équipe ouvre bien /developpement-web.html#web-team. Contrôle visuel de la carte dans le quadrant supérieur droit de la planche finale.
+- Les vues anglaises ont couvert l’offre digitale, la maintenance, la climatisation et Pourquoi IMMEIT. Aucun formulaire transmis.
+- La console de la planche temporaire multi-cadres a signalé une erreur MutationObserver. Aucun nouvel événement similaire relevé en navigation directe. Les scripts du site ne déclarent pas cet observateur.
+
+final result: passed
+
+---
+
 # Contrôle visuel de « Pourquoi choisir IMMEIT ? »
 
 L’état comparé est la section ouverte depuis la navigation en français, avec la photo et les polices chargées. [Maquette fournie](C:/Users/deman/AppData/Local/Temp/codex-clipboard-8420048e-febf-40f3-942a-e7be554cac50.png) · [Aperçu local](http://127.0.0.1:59308/#why)

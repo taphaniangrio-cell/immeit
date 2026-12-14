@@ -2383,203 +2383,107 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   background-color: var(--bronze);
 }
 
-/* Méthodologie */
-#methodo {
-  --method-gold: var(--signal);
-  --method-muted: var(--body-ink);
-  color: #122b39;
-  background: var(--canvas);
-}
-#methodo > .container {
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: 46% 50%;
-  gap: clamp(1rem, 4svh, 3.5rem) 4%;
-}
-.method-intro { grid-column: 1 / -1; }
-.method-intro {
-  display: grid;
-  grid-template-columns: 63% 34%;
-  gap: 1rem 3%;
-  align-items: center;
-}
-.method-intro .section__tag {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: #97550b;
-  letter-spacing: .2em;
-}
-#methodo-title { font-size: 3.45cqw; font-weight: 700; letter-spacing: -.03em; }
-#methodo-title span { color: #c7821f; background: linear-gradient(100deg,#c58122,#ecad42); background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; }
-.method-intro .section__text {
-  max-width: none;
-  padding-inline-start: 1.45cqw;
-  border-inline-start: 3px solid var(--method-gold);
-  color: var(--method-muted);
-  font-size: clamp(.9375rem, 1.22cqw, 1.125rem);
-}
-.method-visual {
-  position: relative;
-  margin: 0;
-  padding-top: var(--frame-offset);
-  align-self: center;
-  isolation: isolate;
-}
-.method-visual::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset-block-end: 13%;
-  inset-inline-start: -1.25cqw;
-  width: 18%;
-  aspect-ratio: 1;
-  background: radial-gradient(#dda657 1.5px, transparent 2px) 0 0 / max(9px, 1cqw) max(9px, 1cqw);
-}
+/* Méthodologie : le titre et la photo, puis un seul parcours en cinq étapes. */
+#methodo { color: var(--ink); background: var(--canvas); }
+#methodo > .container { display: grid; gap: clamp(1rem, 3svh, 2.5rem) clamp(1.5rem, 4vw, 4.5rem); }
+.method-intro .section__text { max-width: 38rem; margin-top: var(--title-gap); font-size: clamp(1rem, 1.3vw, 1.1875rem); }
+.method-visual { display: grid; min-height: clamp(9rem, 100svh - 51rem, 22rem); margin: 0; }
 .method-visual img {
-  display: block;
-  width: calc(100% - var(--frame-offset));
-  height: auto;
-  aspect-ratio: 1.52;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  contain: size;
+  aspect-ratio: auto;
   object-fit: cover;
-  object-position: 50% 25%;
-  border: max(4px,.42cqw) solid white;
-  border-radius: 1.6cqw;
-  box-shadow: var(--frame);
+  object-position: 50% 15%;
+  border-radius: var(--photo-radius);
 }
-.method-track {
-  display: flex;
-  margin: 2.4cqw 0 0;
-  color: white;
-  filter: drop-shadow(var(--soft-shadow));
-  border-radius: .7rem;
-  overflow: hidden;
-}
-.method-track li {
-  flex: 1;
+.steps {
+  --dot: 2.75rem;
+  --step-gap: clamp(.9rem, 2svh, 1.4rem);
   display: grid;
-  align-content: center;
-  gap: .15rem;
-  font-size: clamp(.72rem, .94cqw, .95rem);
-  padding: .72cqw 0;
-  padding-inline-start: 1.45cqw;
-  background: #122b39;
-  clip-path: polygon(0 0,90% 0,100% 50%,90% 100%,0 100%,10% 50%);
-}
-.method-track li:first-child { clip-path: polygon(0 0,90% 0,100% 50%,90% 100%,0 100%); padding-inline-start: 1cqw; }
-.method-track li:nth-child(even) { background: #1c3d50; }
-.method-track span { color: var(--method-gold); font: 600 .84em var(--mono); letter-spacing: .12em; }
-.method-track li:last-child { background: var(--method-gold); color: #122b39; }
-.method-track li:last-child span { color: inherit; }
-.method-track:dir(rtl), .method-track:dir(rtl) > li > * { transform: scaleX(-1); }
-.method-track:dir(rtl) { flex-direction: row-reverse; }
-.method-track:dir(rtl) li { padding-inline: 0; text-align: center; }
-@container (max-width: 65rem) {
-  .method-track li { text-align: center; padding-inline: 0; }
-}
-.steps { display: grid; gap: .85cqw; margin: 0; }
-.step {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: .18cqw 1.35cqw;
-  align-content: center;
-  padding: 1.15cqw 1.5cqw;
+  gap: var(--step-gap);
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.75rem);
   background: white;
-  border: 1px solid #eee3cf;
-  border-radius: 1.25cqw;
+  border-radius: var(--photo-radius);
   box-shadow: var(--card-shadow);
 }
-.step:first-child {
-  background: var(--navy-panel);
-  border-color: #122b39;
-  color: white;
-  --method-muted: #cbd7dd;
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--dot) auto minmax(0, 1fr);
+  gap: .2rem .7rem;
+  align-items: center;
 }
-.step:hover { border-color: var(--method-gold); }
 .method-icon {
   grid-row: 1 / 3;
-  width: 3.65cqw;
+  align-self: start;
+  width: var(--dot);
   aspect-ratio: 1;
-  padding: 1cqw;
-  stroke: var(--method-gold);
-  stroke-width: 2.25;
+  padding: calc(var(--dot) * .27);
+  border-radius: 50%;
+  background: var(--ink);
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  fill: none;
-  background: #122b39;
-  border-radius: 50%;
-  box-shadow: var(--icon-ring);
 }
-.step:first-child .method-icon { background: var(--method-gold); stroke: #122b39; }
-.step h3 { font-size: clamp(1.05rem, 1.35cqw, 1.35rem); color: inherit; }
-.step .acc__body { grid-column: 2 / -1; margin: 0; color: var(--method-muted); font-size: clamp(.925rem, 1.06cqw, 1rem); line-height: 1.5; }
+/* Dernière étape : le point d’arrivée. */
+.step:last-child .method-icon { background: var(--signal); stroke: var(--ink); }
+.step__num { color: #97550b; font: 600 .9375rem var(--mono); letter-spacing: .06em; }
+.step .acc__body {
+  grid-column: 2 / -1;
+  margin: 0;
+  color: var(--body-ink);
+  font-size: clamp(1rem, .95vw, 1.125rem);
+  line-height: 1.45;
+  text-align: start;
+  text-wrap: pretty;
+  hyphens: none;
+}
+/* Le fil qui relie une étape à la suivante. */
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--dot) + .3rem) calc(.3rem - var(--step-gap));
+  inset-inline-start: calc(var(--dot) / 2 - 1px);
+  width: 2px;
+  background: rgb(235 177 74 / 60%);
+}
+/* Écran large, ou tablette peu haute : la photo passe à côté du titre. */
+@media (min-width: 56rem), (min-width: 42rem) and (max-height: 62rem) {
+  #methodo > .container { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .method-intro { align-self: center; }
+  .steps { grid-column: 1 / -1; }
+}
 @media (min-width: 56rem) {
-  .method-visual {
-    display: grid;
-    align-self: stretch;
-    grid-template-rows: minmax(12rem, 1fr) auto;
-    row-gap: clamp(1rem, 3.5svh, 2rem);
+  .steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(1rem, 2.1vw, 2rem);
   }
-  .method-visual img { height: 100%; min-height: 0; contain: size; aspect-ratio: auto; }
-  .method-track { margin-top: 0; }
-  .method-track li { padding-block: clamp(.65rem, 2svh, 1.25rem); }
+  .step { grid-template-columns: auto auto minmax(0, 1fr); gap: 0 .7rem; align-content: start; }
+  .method-icon { grid-row: 1; }
+  .step:not(:last-child)::before {
+    position: static;
+    grid-area: 1 / 3;
+    width: auto;
+    height: 2px;
+    margin-inline-end: calc(-1 * clamp(.5rem, 1.4vw, 1.4rem));
+  }
+  .step > :is(h3, .acc__body) { grid-column: 1 / -1; }
+  .step h3 { margin-top: clamp(.7rem, 1.8svh, 1.1rem); font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
+  .step .acc__body { margin-top: .3rem; }
 }
-@media (min-width: 56rem) and (max-height: 64rem) {
-  #methodo:is(:target, [data-entry]) { padding-block: 2svh; }
-  #methodo > .container { row-gap: 2.5svh; }
-  .steps { gap: .75cqw; }
-  .step { padding-block: .8cqw; }
+/* Introduction : lignes pleines, bords gauche et droit alignés. La largeur suit la longueur du texte. */
+@media (min-width: 64rem) {
+  .method-intro .section__text:lang(en) { max-width: 31.4em; }
+  .method-intro .section__text:lang(fr) { max-width: 25.4em; }
+  .method-intro .section__text:not(:lang(ar)) { hyphens: none; text-wrap: balance; text-align-last: justify; }
 }
-@media (min-width: 56rem) and (max-height: 54rem) {
-  #methodo > .container { row-gap: 2.2svh; }
-  .method-intro { row-gap: .45rem; }
-  .method-intro .section__text { line-height: 1.35; }
-  .steps { gap: .9svh; }
-  .step { padding: .8svh 1.1cqw; gap: .15rem 1cqw; }
-  .step .acc__body { font-size: .91rem; line-height: 1.32; }
-}
-@media (min-width: 56rem) and (max-height: 42rem) {
-  #methodo:is(:target, [data-entry]) { padding-block: 1svh; }
-  #methodo > .container { row-gap: 1.25svh; grid-template-columns: 43% 54%; column-gap: 3%; }
-  .method-intro { grid-template-columns: 49% 48%; row-gap: .1rem; }
-  #methodo-title { font-size: 3cqw; }
-  .method-intro .section__text { font-size: .875rem; }
-  .steps { gap: .75svh; }
-  .step { padding-block: .55svh; }
-  .step h3 { font-size: 1rem; }
-  .step .acc__body { font-size: .875rem; line-height: 1.25; }
-
-}
-@media (max-width: 55.99rem) {
-  #methodo > .container { grid-template-columns: minmax(0,1fr); row-gap: 1.5rem; }
-  .method-intro { grid-template-columns: 1fr; }
-  #methodo-title { font-size: clamp(1.65rem, 5.75cqw, 2.5rem); }
-  .method-intro .section__text { padding-inline-start: 1rem; }
-  .method-visual { width: min(100%, 34rem); justify-self: center; }
-  .method-visual img, .step { border-radius: 1rem; }
-  .method-track { margin-top: 1.4rem; }
-  .method-track li { text-align: center; padding: .6rem 0; }
-  .steps { gap: .75rem; }
-  .step { padding: 1rem; gap: .35rem .8rem; }
-  .method-icon { width: 2.5rem; padding: .6rem; }
-}
-@media (min-width: 42rem) and (max-width: 55.99rem) {
-  #methodo:is(:target, [data-entry]) { padding-block: 1rem; }
-  #methodo > .container { row-gap: .9rem; }
-  .method-intro { gap: .5rem; }
-  .method-visual { width: min(100%, 26rem); }
-  .method-visual img { max-height: 23svh; }
-  .method-track { margin-top: .8rem; }
-  .steps { gap: .45rem; }
-  .step { padding: .55rem .8rem; row-gap: .12rem; }
-  .step .acc__body { font-size: .9rem; line-height: 1.3; }
-}
-@media (max-width: 30rem) {
-  #methodo-title { font-size: clamp(1.25rem, 6.1cqw, 1.65rem); }
-  .method-track b { display: none; }
-  .method-track li { padding: .55rem 0; text-align: center; font-size: .9rem; }
-  .step { align-items: center; }
-  .method-icon { grid-row: 1; width: 2rem; padding: .45rem; }
-  .step .acc__body { grid-column: 1 / -1; }
+@media (min-width: 75rem) {
+  .method-intro .section__text:lang(fr) { max-width: 36.3em; }
 }
 @media (max-width: 72rem) {
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
@@ -2689,7 +2593,7 @@ html #cc-main {
   color: var(--ink);
 }
 :where(.section__title, .hero__title, .page-intro__title) .highlight,
-#about-title span, .hero .hero__accent, .detail-page .page-intro__title span {
+#about-title span, #methodo-title span, .hero .hero__accent, .detail-page .page-intro__title span {
   color: var(--gold-text);
 }
 .detail-page .page-intro__title span { font-weight: 650; }
@@ -2844,9 +2748,13 @@ html #cc-main {
     min-height: min(47rem, var(--room));
     align-content: space-around;
   }
-  :is(#methodo, #why):is(:target, [data-entry]) > .container {
+  #why:is(:target, [data-entry]) > .container {
     min-height: min(50rem, var(--room));
     grid-template-rows: auto 1fr;
+  }
+  #methodo:is(:target, [data-entry]) > .container {
+    min-height: min(46rem, var(--room));
+    grid-template-rows: minmax(0, 1fr) auto;
   }
   .why-approach {
     align-self: stretch;
@@ -2880,7 +2788,7 @@ html #cc-main {
   #collaboration :is(.band__text, .band__actions) { margin-top: clamp(1rem, 3.5svh, 2.5rem); }
 }
 @media screen and (min-width: 64rem) and (max-height: 39rem) {
-  .site-home main > section:is(#why, #methodo):is(:target, [data-entry]) { --edge: 1.35svh; }
+  .site-home main > section#why:is(:target, [data-entry]) { --edge: 1.35svh; }
 }
 @media screen and (min-width: 64rem) and (min-height: 40rem) {
 
@@ -2917,46 +2825,9 @@ html #cc-main {
   .error-page__services a { padding-block: clamp(.9rem, 2svh, 1.5rem); }
 }
 @media screen and (max-width: 63.99rem) {
-  .commitments, .why-benefits, .pillars, .steps, #faq .faq__list { gap: 1rem; }
-  .commitment, .pillar, .why-benefit, .step { padding-block: 1rem; }
+  .commitments, .why-benefits, .pillars, #faq .faq__list { gap: 1rem; }
+  .commitment, .pillar, .why-benefit { padding-block: 1rem; }
 }
-/* Méthodologie sur tablette : resserrer les cinq cartes selon la hauteur de l’écran. */
-@media screen and (min-width: 42rem) and (max-width: 63.99rem) {
-  #methodo .steps { gap: clamp(.4rem, 1.1svh, 1rem); }
-  #methodo .step { padding: clamp(.4rem, .95svh, 1rem) .8rem; }
-}
-@media screen and (min-width: 42rem) and (max-width: 55.99rem) {
-  #methodo .method-visual img { max-height: clamp(8rem, 42svh - 14rem, 20rem); }
-}
-/* Écran peu haut : placer la photo à côté des étapes. */
-@media screen and (min-width: 42rem) and (max-width: 55.99rem) and (max-height: 56rem) {
-  #methodo > .container { grid-template-columns: 36% minmax(0, 1fr); gap: clamp(.5rem, 1.4svh, .9rem) 3%; }
-  #methodo .method-visual {
-    display: grid;
-    place-self: stretch;
-    width: 100%;
-    grid-template-rows: minmax(9rem, 1fr) auto;
-    row-gap: .8rem;
-  }
-  #methodo .method-visual img { height: 100%; max-height: none; min-height: 0; contain: size; aspect-ratio: auto; }
-  #methodo .method-track { margin-top: 0; }
-  #methodo .method-track b { display: none; }
-}
-@media screen and (min-width: 42rem) and (max-width: 55.99rem) and (max-height: 46rem) {
-  #methodo > .container { grid-template-columns: 30% minmax(0, 1fr); }
-  #methodo .method-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: .1rem 1rem; }
-  #methodo .method-intro .section__text { font-size: .875rem; line-height: 1.3; }
-  #methodo-title { font-size: clamp(1.35rem, 3.5cqw, 1.9rem); }
-  #methodo .steps { gap: .3rem; }
-  #methodo .step { padding-block: .25rem; gap: 0 .7rem; }
-  #methodo .step h3 { font-size: 1rem; }
-  #methodo .step .acc__body { font-size: .875rem; line-height: 1.25; }
-  #methodo .method-icon { width: 2rem; padding: .45rem; }
-}
-@media screen and (min-width: 56rem) and (max-width: 63.99rem) and (max-height: 48rem) {
-  #methodo > .container { grid-template-columns: 43% 54%; column-gap: 3%; }
-}
-
 @media screen and (min-width: 45rem) and (max-width: 63.99rem) and (orientation: portrait) {
   #collaboration .band__layout, #faq > .container, #contact > .container {
     grid-template-columns: minmax(0, 1fr);
