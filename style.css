@@ -617,7 +617,7 @@ button { cursor: pointer; }
 .about__title { max-width: min(20ch, 100%); }
 .about__copy { max-width: min(65ch, 100%); margin-top: var(--title-gap); }
 .about__copy p + p, .founder__paragraph { margin-top: var(--copy-gap); }
-.about__claim { font-weight: 650; }
+#about .about__claim { font-weight: 650; color: var(--ink); }
 
 /* Fiche d’identité — la mise en page suit la largeur de la fiche. */
 .sheet {
@@ -2977,8 +2977,7 @@ html #cc-main {
   #about .about__copy p { color: var(--ink); font-size: clamp(1.0625rem, 2.05svh, 1.2rem); line-height: 1.5; }
   #about .about__copy p + p { margin-top: clamp(.4rem, 1.3svh, .85rem); }
   #about .founder__paragraph { color: var(--ink); }
-  #about .about__copy .intro { font-weight: 500; }
-  #about .about__copy .about__claim { font-weight: 700; color: var(--accent); }
+  #about .about__copy .about__claim { font-weight: 700; }
 }
 @media screen and (min-width: 64rem) and (max-height: 44rem) {
   #about .about__copy p { font-size: 1.0625rem; line-height: 1.42; }
