@@ -933,7 +933,7 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   color: white;
   overflow: hidden;
   border-radius: 1.25rem;
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--frame);
 }
 .why-approach img { display: block; width: 100%; height: auto; aspect-ratio: 1.76; object-fit: cover; object-position: 50% 40%; }
 .why-approach > div { padding: clamp(1rem, 1.5cqw, 1.5rem); }
@@ -1265,7 +1265,18 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 #avantages .detail-feature__media { max-width: min(100%, 72svh, 35rem); }
 #avantages .detail-feature__lead { max-width: none; }
 @media (min-width: 75rem) {
-  #avantages .detail-feature__lead:lang(fr) { font-stretch: 95%; }
+  #avantages .detail-feature__lead:lang(fr) {
+    font-stretch: 95%;
+    max-width: calc(39.5em + clamp(.8rem, 1.35vw, 1.45rem) + 3px);
+    hyphens: none;
+    text-align-last: justify;
+  }
+}
+@media (75rem <= width < 79rem) {
+  #avantages .detail-feature__lead:lang(fr) {
+    font-stretch: 90%;
+    max-width: calc(37.8em + 1.35vw + 3px);
+  }
 }
 .service-contact {
   background: #efd3a1;
