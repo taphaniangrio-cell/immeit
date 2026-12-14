@@ -1253,11 +1253,22 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   gap: clamp(1.5rem, 6vw, 7rem);
 }
 .detail-feature__lead { max-width: min(47ch, 100%); margin-top: var(--title-gap); }
+#terrain .detail-feature { gap: clamp(1.75rem, 4vw, 4.5rem); }
+@media (min-width: 64rem) {
+  #terrain .detail-feature { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); }
+  #terrain .detail-feature__media { max-width: min(100%, 88svh, 45rem); }
+}
+@media (min-width: 46.01rem) and (max-width: 63.99rem) {
+  #terrain .detail-feature { grid-template-columns: minmax(0, 1fr); }
+  #terrain .detail-feature__media { max-width: min(100%, 40rem); }
+}
 #terrain .detail-feature__lead, #terrain .detail-feature__text {
   max-width: none;
+  margin-top: clamp(1rem, 1.6vw, 1.75rem);
   font-size: var(--t-body);
+  line-height: 1.65;
   text-align: var(--prose-align);
-  hyphens: none;
+  hyphens: auto;
 }
 .detail-feature__text { max-width: min(60ch, 100%); margin-top: var(--title-gap); }
 /* Garder les proportions naturelles des photos, même lorsque la hauteur disponible diminue. */
