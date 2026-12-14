@@ -786,6 +786,19 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   }
   .founder__copy:lang(fr) .founder__paragraph:last-child { text-align-last: justify; }
 }
+/* Sur ordinateur, la phrase d’ouverture tient sur une ligne : la police suit la largeur disponible. */
+@media screen and (min-width: 64rem) {
+  #about .founder__message:lang(fr) { width: auto; max-width: none; }
+  .founder__copy:lang(fr) .founder__paragraph { font-size: clamp(.875rem, 1.54cqi, 1rem); font-stretch: 90%; }
+  .founder__copy:lang(fr) .founder__paragraph:first-child { white-space: nowrap; }
+  .founder__copy:lang(fr) .founder__paragraph:last-child { text-align-last: start; }
+  @container (width < 57rem) {
+    .founder__copy:lang(fr) .founder__paragraph { font-size: 1.66cqi; font-stretch: 82%; }
+  }
+  @container (width < 53rem) {
+    .founder__copy:lang(fr) .founder__paragraph { font-size: 1.78cqi; font-stretch: 75%; }
+  }
+}
 .founder__quote {
   border-inline-start: .18rem solid var(--signal);
   padding-inline-start: .85rem;
