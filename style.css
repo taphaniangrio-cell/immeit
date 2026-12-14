@@ -3021,6 +3021,33 @@ html #cc-main {
 .service-contact .service-contact__layout { padding: clamp(1rem,2vw,2.1rem); }
 .service-contact .band__text { color: #d5e1e7; }
 .service-contact .section__title { color: white; }
+/* Méthodes de maintenance, ordinateur : deux lignes pleines, bords gauche et droit alignés.
+   La largeur en em garde le même remplissage quelle que soit la taille du texte. */
+@media screen and (min-width: 64rem) {
+  .detail-page #outils .section__head { container-type: inline-size; }
+  .detail-page #outils .section__head .section__text:lang(fr), #maintenance-contact-title + .band__text:lang(fr) {
+    hyphens: none;
+    text-wrap: balance;
+    text-align-last: justify;
+  }
+  .detail-page #outils .section__head .section__text:lang(fr) {
+    font-size: min(1.62cqi, 1.125rem);
+    font-stretch: 90%;
+    max-width: calc(48.8em + clamp(.8rem, 1.35vw, 1.45rem) + 3px);
+  }
+  #maintenance-contact-title + .band__text:lang(fr) {
+    font-size: min(1.74cqi, 1.125rem);
+    font-stretch: 95%;
+    max-width: 56.6em;
+  }
+}
+@media screen and (min-width: 78rem) {
+  .detail-page #outils .section__head .section__text:lang(fr) {
+    font-size: min(1.53cqi, 1.125rem);
+    font-stretch: 100%;
+    max-width: calc(53.2em + clamp(.8rem, 1.35vw, 1.45rem) + 3px);
+  }
+}
 .btn--primary { box-shadow: var(--soft-shadow); }
 @media (max-width: 40rem) {
   .service-contact .btn { max-width: 100%; white-space: normal; }
