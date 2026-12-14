@@ -1465,17 +1465,10 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 .tool h3 { color: var(--signal); margin-bottom: var(--title-gap); }
 .tool ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
 .tool li { font-size: .9rem; padding: .22rem .55rem; border: 1px solid #536d71; line-height: 1.5; }
-.tools__note { padding-top: var(--heading-gap); hyphens: none; }
-/* La conclusion occupe la largeur utile. Le texte reste libre de revenir à la ligne. */
-@media (min-width: 78rem) {
-  .tools__note:lang(fr) {
-    font-size: clamp(.875rem, 1.11vw, 1rem);
-    font-stretch: 80%;
-    letter-spacing: -.012em;
-  }
-}
-@media (min-width: 93rem) {
-  .tools__note:lang(fr) { font-stretch: 84%; }
+/* La conclusion reprend exactement la police du texte d’ouverture de la rubrique. */
+.tools__note { padding-top: var(--heading-gap); hyphens: none; font-size: var(--t-intro); color: #d5e1e7; }
+@media (min-width: 48rem) {
+  .tools__note { font-stretch: 95%; letter-spacing: -.01em; }
 }
 
 .clim-services__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap); }
@@ -3056,17 +3049,21 @@ html #cc-main {
 /* Méthodes de maintenance, ordinateur : deux lignes pleines, bords gauche et droit alignés.
    La largeur en em garde le même remplissage quelle que soit la taille du texte. */
 @media screen and (min-width: 64rem) {
-  .detail-page #outils .section__head { container-type: inline-size; }
-  .detail-page #outils .section__head .section__text:lang(fr), #maintenance-contact-title + .band__text:lang(fr) {
+  .detail-page #outils > .container { container-type: inline-size; }
+  .detail-page #outils .section__head .section__text:lang(fr), .tools__note:not(:lang(ar)), #maintenance-contact-title + .band__text:lang(fr) {
     hyphens: none;
     text-wrap: balance;
     text-align-last: justify;
   }
-  .detail-page #outils .section__head .section__text:lang(fr) {
+  .detail-page #outils .section__head .section__text:lang(fr), .tools__note:lang(fr) {
     font-size: min(1.62cqi, 1.125rem);
     font-stretch: 90%;
     max-width: calc(48.8em + clamp(.8rem, 1.35vw, 1.45rem) + 3px);
   }
+  .tools__note:lang(fr) { max-width: 46.3em; }
+  /* Première ligne composée de mots longs : répartir un peu d’espace dans les mots. */
+  .tools__note:lang(fr)::first-line { letter-spacing: .01em; }
+  .tools__note:lang(en) { max-width: 40.4em; }
   #maintenance-contact-title + .band__text:lang(fr) {
     font-size: min(1.74cqi, 1.125rem);
     font-stretch: 95%;
@@ -3074,11 +3071,12 @@ html #cc-main {
   }
 }
 @media screen and (min-width: 78rem) {
-  .detail-page #outils .section__head .section__text:lang(fr) {
+  .detail-page #outils .section__head .section__text:lang(fr), .tools__note:lang(fr) {
     font-size: min(1.53cqi, 1.125rem);
     font-stretch: 100%;
     max-width: calc(53.2em + clamp(.8rem, 1.35vw, 1.45rem) + 3px);
   }
+  .tools__note:lang(fr) { max-width: 50.5em; }
 }
 .btn--primary { box-shadow: var(--soft-shadow); }
 @media (max-width: 40rem) {
