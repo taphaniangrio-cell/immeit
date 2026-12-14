@@ -1330,89 +1330,111 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 .detail-item li, .web-case__features li { padding-inline-start: .15rem; }
 .detail-item li::marker, .web-case__features li::marker { color: var(--bronze); font-size: .75em; }
 .detail-page #outils { background: var(--ink); color: var(--paper); }
+/* IMMEITRIX : bandeau fin. Un onglet ambre coupé en biais porte la marque,
+   les fonctions défilent ensuite sur le bleu nuit, séparées par le même biais. */
 .immeitrix {
+  --band-h: 2.5rem;
+  --cut: 1rem;
+  --slant: -21.8deg;
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
+  min-height: var(--band-h);
   margin-bottom: var(--heading-gap);
-  padding: clamp(1rem, 2vw, 1.65rem);
-  border-radius: 1rem;
-  background: linear-gradient(105deg, #f6d292, var(--signal));
-  color: var(--ink);
+  overflow: clip;
+  border-radius: .7rem;
+  background: linear-gradient(90deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 5%));
+  box-shadow: inset 0 0 0 1px rgb(235 177 74 / 42%);
+  color: #f1f5f7;
+}
+.immeitrix:dir(rtl) { --slant: 21.8deg; }
+.immeitrix::before {
+  content: '';
+  z-index: -1;
+  grid-area: 1 / 1 / 2 / 3;
+  align-self: stretch;
+  background: linear-gradient(100deg, #f9dca2, var(--signal));
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+}
+.immeitrix:dir(rtl)::before { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%); }
+.immeitrix::after {
+  content: '';
+  grid-area: 1 / 2 / 2 / 3;
+  place-self: stretch end;
+  width: .2rem;
+  margin-inline-end: -.1rem;
+  background: var(--signal);
+  opacity: .55;
+  transform: skewX(var(--slant));
 }
 .immeitrix__mark {
-  width: clamp(2.8rem, 4vw, 3.5rem);
+  grid-area: 1 / 1;
+  width: 1.65rem;
   aspect-ratio: 1;
-  padding: clamp(.68rem, 1vw, .875rem);
+  margin-inline: .45rem .6rem;
+  padding: .34rem;
   background: linear-gradient(135deg, #3986ff, #204fda);
-  border-radius: 26%;
-  box-shadow: var(--soft-shadow);
+  border-radius: .45rem;
 }
 .immeitrix__brand {
-  border-inline-end: 2px solid rgb(16 44 55 / 18%);
-  padding-inline-end: clamp(.75rem, 2vw, 2rem);
+  grid-area: 1 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .7rem;
+  padding-inline-end: calc(var(--cut) + .85rem);
+  color: var(--ink);
 }
 .immeitrix h3 {
-  width: fit-content;
-  font: 750 clamp(1.3rem, 1.7vw, 1.6rem)/1.15 'Archivo', sans-serif;
-  letter-spacing: .035em;
+  font: 780 1.1875rem/1.2 'Archivo', sans-serif;
+  letter-spacing: .04em;
 }
-.immeitrix h3 span { color: #b9400b; }
-.immeitrix h3 + span {
-  display: block;
-  margin-top: .15rem;
-  font-size: .875rem;
-  line-height: 1.35;
-  color: #354754;
-}
-@media (max-width: 64rem) {
-  .immeitrix__brand { border: 0; padding: 0; }
-}
+.immeitrix h3 span { color: #9a3305; }
+.immeitrix h3 + span { font-size: .875rem; font-weight: 520; line-height: 1.3; color: #24404f; }
 .immeitrix__features {
+  grid-area: 1 / 3;
   min-width: 0;
   display: flex;
   overflow-x: auto;
-  padding-inline: 1rem;
-  mask-image: linear-gradient(90deg, transparent, black 1rem, black calc(100% - 1rem), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 40%) transparent;
+  margin-inline-start: .5rem;
+  mask-image: linear-gradient(90deg, transparent, black 1.25rem, black calc(100% - 1.25rem), transparent);
 }
-.immeitrix__features ul {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  padding-inline-end: .65rem;
-  margin: 0;
-}
+.immeitrix__features:focus-visible { outline-offset: -3px; }
+.immeitrix__features ul { flex: none; display: flex; align-items: center; margin: 0; }
 .immeitrix__features li {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: .5rem;
-  padding-block: .35rem;
-  padding-inline: .35rem .85rem;
-  background: rgb(255 253 246 / 55%);
-  border: 1px solid rgb(16 44 55 / 12%);
-  border-radius: .85rem;
+  gap: .45rem;
+  padding-inline: 1.05rem;
   font-size: .9rem;
-  font-weight: 650;
+  font-weight: 580;
+  line-height: 1.75rem;
   white-space: nowrap;
 }
+.immeitrix__features li::before {
+  content: '';
+  position: absolute;
+  inset-block: .45rem;
+  inset-inline-start: 0;
+  width: 1px;
+  background: rgb(255 255 255 / 32%);
+  transform: skewX(var(--slant));
+}
 .immeitrix__features svg {
-  width: 1.95rem;
-  height: 1.95rem;
-  padding: .4rem;
-  color: #2352a2;
-  background: rgb(35 82 162 / 10%);
-  border-radius: .55rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--signal);
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.9;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.immeitrix__features li:nth-child(4n+2) svg { color: #a4430d; background: rgb(193 82 19 / 12%); }
-.immeitrix__features li:nth-child(4n+3) svg { color: #66399a; background: rgb(112 59 167 / 11%); }
-.immeitrix__features li:nth-child(4n) svg { color: #086459; background: rgb(8 100 89 / 10%); }
 .immeitrix__features ul:where([aria-hidden]) { display: none; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .immeitrix__features:has(ul + ul) { overflow: clip; }
@@ -1420,12 +1442,22 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   .immeitrix__features:dir(rtl):has(ul + ul) ul { animation-name: service-tags-rtl; }
   .immeitrix__features:has(ul + ul):is(:hover, :focus) ul { animation-play-state: paused; }
 }
-@media (max-width: 64rem) {
-  .immeitrix { grid-template-columns: auto 1fr; }
-  .immeitrix__features { grid-column: 1 / -1; grid-row: 2; }
+/* Écran étroit : la marque occupe toute la première ligne, les fonctions passent dessous. */
+@media (max-width: 56rem) {
+  .immeitrix { --cut: 0px; grid-template-columns: auto minmax(0, 1fr); }
+  .immeitrix::before { min-height: var(--band-h); }
+  .immeitrix::after { display: none; }
+  .immeitrix__brand { padding-block: .3rem; }
+  .immeitrix__features { grid-area: 2 / 1 / 3 / -1; margin: 0; padding-block: .25rem; }
+}
+@media (max-width: 30rem) {
+  .immeitrix__brand { padding-inline-end: .5rem; }
+  .immeitrix h3 + span { font-stretch: 82%; }
+  .immeitrix:dir(rtl) h3 + span { font-size: .8125rem; }
 }
 @media print {
-  .immeitrix__features { grid-column: 1 / -1; mask-image: none; }
+  .immeitrix { color: var(--ink); }
+  .immeitrix__features { grid-area: 2 / 1 / 3 / -1; mask-image: none; }
   .immeitrix__features ul { flex: 1; flex-wrap: wrap; }
 }
 .tools { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.3rem clamp(1rem, 2.5vw, 2.5rem); }
