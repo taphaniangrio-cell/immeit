@@ -24,7 +24,7 @@
     const id = ++requestId;
     let data;
     try {
-      const resp = await fetch('/locales/' + lang + '.json?v=22');
+      const resp = await fetch('/locales/' + lang + '.json?v=23');
       if (!resp.ok) throw new Error('Locale unavailable');
       data = await resp.json();
     } catch {

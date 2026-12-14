@@ -388,6 +388,8 @@ button { cursor: pointer; }
 .hero__media img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 88% 48%; }
 .hero__kicker { color: var(--signal); margin-bottom: 1.5rem; }
 .hero__title { max-width: 100%; overflow-wrap: break-word; }
+.hero__inner:lang(fr) { container-type: inline-size; }
+.hero__title:lang(fr) { font-size: min(var(--t-display), max(1.45rem, 8.85cqi)); }
 .hero__accent { color: var(--signal); }
 .hero__lead { max-width: min(54ch, 100%); margin-top: var(--heading-gap); }
 .hero__actions { margin-top: clamp(1.3rem,2.3vw,2.25rem); display: flex; flex-wrap: wrap; gap: .65rem; }
@@ -467,7 +469,7 @@ button { cursor: pointer; }
   .hero { grid-template-columns: 1fr; grid-template-areas: 'copy' 'image' 'rail' 'ticker'; }
   .hero__inner { padding: 2.25rem var(--gutter) 1.75rem; }
   .hero__media { min-height: 0; height: clamp(10rem,44vw,19rem); }
-  .hero__title br { display: none; }
+  .hero__title:not(:lang(fr)) br { display: none; }
   .hero__kicker { margin-bottom: 1rem; }
   .hero__rail, .footer__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; }
   .rail__value { font-size: .85rem; }
@@ -2015,7 +2017,7 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   .site-home main > section.section:is(:target, [data-entry]), #about:is(:target, [data-entry], :has(:target)),
   .engagement-page, .detail-page .page-intro { padding-block: .55rem; }
   .hero__inner { padding-block: .5rem; }
-  .hero__title br { display: none; }
+  .hero__title:not(:lang(fr)) br { display: none; }
   .hero__lead { font-size: var(--t-body); }
   .hero__kicker { letter-spacing: .02em; }
   .hero__kicker::before { display: none; }
