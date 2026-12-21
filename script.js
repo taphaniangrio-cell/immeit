@@ -650,29 +650,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function validatePrenom() {
+  function validatePrenom(submitting = false) {
     const val = prenomInput.value.trim();
-    if (val.length === 0) { setFieldState(prenomInput, prenomError, null); return null; }
+    if (val.length === 0) {
+      setFieldState(prenomInput, prenomError, submitting ? false : null,
+        window.I18N?.__('toast.firstname') || 'Veuillez saisir votre prénom');
+      return submitting ? false : null;
+    }
     if (val.length < 2) { setFieldState(prenomInput, prenomError, false, (window.I18N?.__('validation.firstname.required') || 'Le prénom doit contenir au moins 2 caractères')); return false; }
     if (val.length > 50) { setFieldState(prenomInput, prenomError, false, (window.I18N?.__('validation.firstname.max') || 'Le prénom ne peut pas dépasser 50 caractères')); return false; }
     setFieldState(prenomInput, prenomError, true);
     return true;
   }
 
-  function validateNom() {
+  function validateNom(submitting = false) {
     const val = nomInput.value.trim();
-    if (val.length === 0) { setFieldState(nomInput, nomError, null); return null; }
+    if (val.length === 0) {
+      setFieldState(nomInput, nomError, submitting ? false : null,
+        window.I18N?.__('toast.lastname') || 'Veuillez saisir votre nom');
+      return submitting ? false : null;
+    }
     if (val.length < 2) { setFieldState(nomInput, nomError, false, (window.I18N?.__('validation.lastname.required') || 'Le nom doit contenir au moins 2 caractères')); return false; }
     if (val.length > 50) { setFieldState(nomInput, nomError, false, (window.I18N?.__('validation.lastname.max') || 'Le nom ne peut pas dépasser 50 caractères')); return false; }
     setFieldState(nomInput, nomError, true);
     return true;
   }
 
-  function validateEmail() {
+  function validateEmail(submitting = false) {
     const val = emailInput.value.trim();
-    if (val.length === 0) { setFieldState(emailInput, emailError, null); return null; }
+    if (val.length === 0) {
+      setFieldState(emailInput, emailError, submitting ? false : null,
+        window.I18N?.__('toast.email') || 'Veuillez indiquer votre adresse e-mail');
+      return submitting ? false : null;
+    }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(val)) { setFieldState(emailInput, emailError, false, (window.I18N?.__('validation.email.invalid') || 'Email invalide (ex: nom@domaine.com)')); return false; }
+    if (!emailRegex.test(val)) { setFieldState(emailInput, emailError, false, (window.I18N?.__('validation.email.invalid') || 'Adresse e-mail invalide (ex. : nom@domaine.com)')); return false; }
     setFieldState(emailInput, emailError, true);
     return true;
   }
@@ -691,17 +703,25 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
-  function validateSubject() {
+  function validateSubject(submitting = false) {
     const val = subjectInput.value.trim();
-    if (val.length === 0) { setFieldState(subjectInput, subjectError, null); return null; }
+    if (val.length === 0) {
+      setFieldState(subjectInput, subjectError, submitting ? false : null,
+        window.I18N?.__('toast.subject') || 'Veuillez indiquer le sujet');
+      return submitting ? false : null;
+    }
     if (val.length > 200) { setFieldState(subjectInput, subjectError, false, (window.I18N?.__('validation.subject.max') || 'Le sujet ne peut pas dépasser 200 caractères')); return false; }
     setFieldState(subjectInput, subjectError, true);
     return true;
   }
 
-  function validateMessage() {
+  function validateMessage(submitting = false) {
     const val = messageInput.value.trim();
-    if (val.length === 0) { setFieldState(messageInput, messageError, null); return null; }
+    if (val.length === 0) {
+      setFieldState(messageInput, messageError, submitting ? false : null,
+        window.I18N?.__('toast.message') || 'Veuillez rédiger votre message');
+      return submitting ? false : null;
+    }
     if (val.length < 10) { setFieldState(messageInput, messageError, false, (window.I18N?.__('validation.message.required') || 'Le message doit contenir au moins 10 caractères')); return false; }
     if (val.length > 2000) { setFieldState(messageInput, messageError, false, (window.I18N?.__('validation.message.max') || 'Le message ne peut pas dépasser 2000 caractères')); return false; }
     setFieldState(messageInput, messageError, true);
@@ -782,48 +802,12 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const isPrenomValid = validatePrenom();
-    const isNomValid = validateNom();
-    const isEmailValid = validateEmail();
-    const isTelephoneValid = validateTelephone();
-    const isSubjectValid = validateSubject();
-    const isMessageValid = validateMessage();
-
-    const __t = (k, fb) => window.I18N?.__(k) || fb;
-    if (!isPrenomValid || !isNomValid || !isEmailValid || isTelephoneValid === false || !isSubjectValid || !isMessageValid) {
-      if (prenomInput.classList.contains('error')) {
-        prenomInput.focus();
-        showToast(__t('toast.firstname', 'Veuillez remplir votre prénom'), 'error');
-      } else if (nomInput.classList.contains('error')) {
-        nomInput.focus();
-        showToast(__t('toast.lastname', 'Veuillez remplir votre nom'), 'error');
-      } else if (emailInput.classList.contains('error')) {
-        emailInput.focus();
-        showToast(__t('toast.email', 'Veuillez remplir votre email'), 'error');
-      } else if (telephoneInput.classList.contains('error')) {
-        telephoneInput.focus();
-        showToast(__t('toast.phone', 'Numéro de téléphone invalide'), 'error');
-      } else if (subjectInput.classList.contains('error')) {
-        subjectInput.focus();
-        showToast(__t('toast.subject', 'Veuillez remplir le sujet'), 'error');
-      } else if (messageInput.classList.contains('error')) {
-        messageInput.focus();
-        showToast(__t('toast.message', 'Veuillez remplir votre message'), 'error');
-      } else {
-        const req = __t('toast.required', 'Veuillez remplir tous les champs obligatoires');
-        if (!prenomInput.value.trim()) {
-          prenomInput.focus();
-        } else if (!nomInput.value.trim()) {
-          nomInput.focus();
-        } else if (!emailInput.value.trim()) {
-          emailInput.focus();
-        } else if (!subjectInput.value.trim()) {
-          subjectInput.focus();
-        } else {
-          messageInput.focus();
-        }
-        showToast(req, 'error');
-      }
+    for (const [, validate] of fields) validate(true);
+    const invalid = fields.find(([input]) => input.classList.contains('error'));
+    if (invalid) {
+      const [input] = invalid;
+      input.focus();
+      showToast(document.getElementById(input.getAttribute('aria-describedby')).textContent, 'error');
       form.classList.add('shake');
       setTimeout(() => form.classList.remove('shake'), 500);
       return;
@@ -893,7 +877,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (ok) {
       setLoading(false);
-      showConfirmation(window.I18N?.__('toast.success') || 'Message envoyé avec succès ! Nous vous répondrons sous 24h.');
+      showConfirmation(window.I18N?.__('toast.success') || 'Message envoyé avec succès ! Nous vous répondrons sous 24 h.');
       clearForm();
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { value: 1, currency: 'EUR', event_category: 'Contact', event_label: sujet, subject: sujet, lead_source: 'Formulaire site web' });
       return;
@@ -905,7 +889,7 @@ document.addEventListener('DOMContentLoaded', () => {
       + '&body='   + encodeURIComponent(mailBody);
 
     setLoading(false);
-    showConfirmation((window.I18N?.__('toast.fallback') || 'Votre logiciel de messagerie va s\'ouvrir avec le message pré-rempli. Sinon, écrivez-nous à ') + '<a href="mailto:contact@immeit.com">contact@immeit.com</a>');
+    showConfirmation((window.I18N?.__('toast.fallback') || 'Votre message n’a pas été envoyé par le formulaire. Envoyez-le depuis votre messagerie. Si elle ne s’ouvre pas, écrivez-nous à ') + '<a href="mailto:contact@immeit.com">contact@immeit.com</a>');
   });
 
 });

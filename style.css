@@ -3043,3 +3043,39 @@ html[dir="rtl"] :is([data-i18n^="contact.phone"], [data-i18n="contact.email"], .
   unicode-bidi: isolate;
 }
 html[dir="rtl"] :is(.kpi__value, [data-i18n^="contact.phone"], [data-i18n="contact.email"]) { text-align: right; }
+
+/* Glossaire des piliers */
+#piliers .section__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; }
+.glossary-toggle, .glossary-head button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: white;
+  padding: .55rem 1rem;
+  border: 1px solid var(--signal);
+  border-radius: 2rem;
+}
+.glossary-toggle:hover, .glossary-head button:hover { background: var(--signal); }
+#glossary {
+  margin: auto;
+  width: min(38rem, 92vw);
+  max-height: 85dvh;
+  padding: 0 1.2rem 1rem;
+  border: 0;
+  border-radius: 1rem;
+  background: white;
+  color: var(--ink);
+  box-shadow: var(--raised-shadow);
+  overscroll-behavior: contain;
+}
+#glossary::backdrop { background: rgb(18 43 57 / 45%); }
+.glossary-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1rem; position: sticky; top: 0; background: white; }
+.glossary-head h3, #glossary dl { margin: 0; }
+#glossary dl { display: grid; grid-template-columns: minmax(6rem, 8rem) 1fr; }
+#glossary :is(dt, dd) { margin: 0; padding-block: .6rem; border-top: 1px solid #e4e8ea; }
+#glossary dt { font-weight: 700; color: #935309; }
+@media (max-width: 32rem) {
+  #glossary dl { display: block; }
+  #glossary dt { padding-bottom: 0; }
+  #glossary dd { border: 0; padding-top: .2rem; }
+}
