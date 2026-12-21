@@ -877,9 +877,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (ok) {
       setLoading(false);
-      showConfirmation(window.I18N?.__('toast.success') || 'Message envoyé avec succès ! Nous vous répondrons sous 24 h.');
+      showConfirmation(window.I18N?.__('toast.success') || 'Message envoyé avec succès ! Nous vous répondrons sous 24 heures ouvrées.');
       clearForm();
-      if (typeof gtag === 'function') gtag('event', 'generate_lead', { value: 1, currency: 'EUR', event_category: 'Contact', event_label: sujet, subject: sujet, lead_source: 'Formulaire site web' });
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { value: 1, currency: 'EUR', event_category: 'Contact', lead_source: 'Formulaire site web' });
       return;
     }
 
