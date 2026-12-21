@@ -1801,6 +1801,39 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   padding-block-end: 1.45rem;
 }
 
+.faq__software { max-width: none; padding-inline-end: 0; }
+.faq-product {
+  display: grid;
+  gap: .35rem;
+  margin-bottom: .85rem;
+  padding: clamp(.85rem, 1.6vw, 1.35rem);
+  border-radius: 1rem;
+  background: linear-gradient(115deg, #fff2d5, #f5c56b);
+  color: var(--ink);
+  text-decoration: none;
+  text-align: start;
+  line-height: 1.4;
+  hyphens: none;
+}
+.faq-product__brand, .faq-product__link { display: flex; align-items: center; gap: .6rem; }
+.faq-product .immeitrix__mark { margin: 0; width: 2rem; }
+.faq-product__brand strong { font-size: 1.4rem; font-weight: 800; letter-spacing: .015em; }
+.faq-product__brand strong span { color: #9a3305; }
+.faq-product__label, .faq-product__link { font-weight: 700; }
+.faq-product__link { margin-top: .3rem; font-size: .925em; }
+.faq-product__link span:last-child {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  background: var(--ink);
+}
+.faq-product:dir(rtl) .faq-product__link span:last-child { transform: scaleX(-1); }
+.faq-product:is(:hover, :focus-visible) .faq-product__link span:first-child { text-decoration: underline; text-underline-offset: .2em; }
+
 /* Contact : persistent labels, generous finger targets and inline error feedback */
 #contact {
   background: var(--ink);
