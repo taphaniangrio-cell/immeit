@@ -1,6 +1,6 @@
 # IMMEIT — site vitrine
 
-Site statique (HTML / CSS / JS pur, aucun build). Déploiement principal :
+Site statique (HTML, CSS et JavaScript, traductions prégénérées). Déploiement principal :
 **GitHub Pages** sur la branche `main`.
 
 ---
@@ -73,14 +73,26 @@ Les couleurs et les règles communes sont définies dans `style.css`, les intera
 | Tailles | Typographie fluide en rem, mise en colonnes selon la largeur disponible |
 | Sections | Accès direct aux rubriques par fragment, lecture continue des prestations, sommaires natifs |
 | Animations | Les contenus sont immédiatement visibles. Les compteurs respectent la préférence de mouvement réduit. |
-| Textes | `locales/fr.json`, `locales/en.json` et `locales/ar.json` : `i18n.js` remplace le contenu des éléments `data-i18n` au chargement. Modifier un texte dans le HTML seul ne suffit pas |
+| Textes | Modifier les trois dictionnaires du dossier 'locales' et régénérer les pages avant publication. |
 | Photos | `img/` : visuels générés par IA, à remplacer par des photos de terrain réelles dès que possible |
 
 **Règle de composition** — Une surface définit sa couleur de fond et sa couleur de texte. Les paragraphes, listes et citations héritent de cette couleur. Pour distinguer un titre, une introduction ou une légende, jouer sur la taille, la graisse et l’espacement. Garder les textes à pleine opacité une fois les animations terminées.
 
 Par exemple, le bloc de contact utilise un texte ivoire sur fond pétrole. Le formulaire à l’intérieur rétablit le couple inverse. Vérifier ces deux usages sur ordinateur et mobile et viser un contraste d’au moins 4,5 pour 1 pour le texte courant.
 
-Après une modification de `style.css` ou `script.js`, incrémenter le `?v=` dans les pages HTML.
+### Générer et vérifier les versions linguistiques
+
+Le français reste à la racine. Les versions anglaise et arabe sont publiées dans /en/ et /ar/. L’adresse détermine la langue. Les pages françaises servent de modèles et les attributs data-i18n renvoient aux dictionnaires. Ne pas modifier les copies générées directement.
+
+À la racine, avec Node.js installé, exécuter ces commandes avant la publication.
+
+    npm ci --prefix tools
+    npm run build --prefix tools
+    npm test --prefix tools
+
+Après modification des scripts ou du CSS, augmenter assetVersion dans tools/build-locales.cjs avant la génération. Inclure les HTML générés et sitemap.xml dans le commit. GitHub Pages sert directement ces fichiers. Les anciens liens engagements.html sont redirigés côté navigateur.
+
+Pour la recette, ouvrir les liens directs des fiches dans les trois langues et vérifier le menu, le réglage des animations, le formulaire et les captures au clavier. Refaire les mesures de chargement sur les URL publiées.
 
 ---
 

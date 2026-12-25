@@ -101,7 +101,7 @@
   --rule-strong: #82948f;
   --danger: #a73328;
   --body-ink: #435c6e;
-  --gold-text: #ac650d;
+  --gold-text: #945407;
   --card-radius: clamp(.85rem,1.2vw,1.25rem);
   --photo-radius: clamp(1rem,1.6vw,1.65rem);
   --card-pad: clamp(.8rem,1.25vw,1.35rem);
@@ -346,7 +346,12 @@ button { cursor: pointer; }
   border-inline-start: 1px solid var(--rule);
   padding-inline-start: .6rem;
 }
-.lang-switcher button {
+.lang-switcher a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  text-decoration: none;
   border: 0;
   background: transparent;
   padding: .25rem .45rem;
@@ -354,7 +359,7 @@ button { cursor: pointer; }
   color: inherit;
   font: 500 .8rem var(--mono);
 }
-.lang-switcher [aria-pressed="true"], .lang-switcher button:hover {
+.lang-switcher [aria-current="page"], .lang-switcher a:hover {
   color: var(--ink);
   text-decoration: underline .13rem var(--bronze);
   text-underline-offset: .36rem;
@@ -365,7 +370,7 @@ button { cursor: pointer; }
 @media (max-width: 23rem) {
   .nav__inner, .nav__actions { gap: .25rem; }
   .nav__name { font-size: 1rem; }
-  .lang-switcher button { padding-inline: .3rem; }
+  .lang-switcher a { padding-inline: .3rem; }
 }
 .hamburger { display: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--rule); border-radius: 3px; background: transparent; }
 .hamburger span { display: block; width: 1.1rem; height: 2px; margin: 4px auto; background: var(--ink); }
@@ -3112,3 +3117,66 @@ html[dir="rtl"] :is(.kpi__value, [data-i18n^="contact.phone"], [data-i18n="conta
   #glossary dt { padding-bottom: 0; }
   #glossary dd { border: 0; padding-top: .2rem; }
 }
+
+/* Localised navigation and persistent motion preference. */
+.motion-control {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+}
+.motion-control[hidden] { display: none; }
+.motion-control:hover { background: #fbebcf; }
+.motion-control[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--signal); }
+.motion-control[aria-pressed="false"] .motion-stop { display: none; }
+html.reduce-motion { scroll-behavior: auto; }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.reduce-motion :is(.ticker, .immeitrix__features) { overflow-x: auto; mask-image: none; }
+.reduce-motion .ticker__track[aria-hidden], .reduce-motion .svc__tags > [aria-hidden],
+.reduce-motion .immeitrix__features ul[aria-hidden] { display: none; }
+.reduce-motion .svc__tags { display: block; overflow: visible; mask-image: none; }
+.reduce-motion .svc__tags > span:first-child { white-space: normal; }
+.reduce-motion .svc__tags > span::after { content: none; }
+.hero__rail .rail__value { display: inline-flex; align-items: center; min-height: 32px; }
+.document-copy a { text-decoration-thickness: .09em; }
+:focus-visible { outline: 3px solid #0a5268; outline-offset: 3px; box-shadow: 0 0 0 3px white; }
+:is(.surface-dark,.footer,.hero__rail,.hero-gallery) :focus-visible { outline-color: #ffca65; box-shadow: 0 0 0 3px #102b39; }
+@media (max-width: 48rem) {
+  :root { --prose-align: start; }
+  main :is(p, blockquote, .faq__answer, .detail-item li, .document-copy li, .web-case__features li),
+  .footer__brand p {
+    text-align: start;
+    text-align-last: auto !important;
+    hyphens: none;
+    overflow-wrap: anywhere;
+  }
+  .founder__paragraph:lang(fr) { text-align: start; hyphens: none; }
+}
+@media (max-width: 24rem) {
+  .nav__actions, .nav__inner { gap: .18rem; }
+  .nav__logo { gap: .25rem; }
+  .motion-control { width: 32px; height: 32px; }
+}
+@media (max-width: 21rem) {
+  .navbar .nav__name { font-size: .9rem; }
+  .navbar .logo-badge { width: 30px; height: 30px; }
+}
+@media (max-width: 63.99rem) {
+  html:not(.js) .navbar { position: static; }
+  html:not(.js) .nav__inner { height: auto; flex-wrap: wrap; }
+  html:not(.js) .nav__links { display: flex; position: static; order: 3; width: 100%; gap: .5rem; }
+  html:not(.js) .hamburger { display: none; }
+}
+
+.js .motion-control[hidden] { display: inline-grid; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .js .motion-control[hidden] { display: none; } }
+html:not(.js) .contact__form { display: none; }

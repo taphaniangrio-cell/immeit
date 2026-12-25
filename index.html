@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="site-home">
+<html lang="fr" class="site-home" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,22 +11,23 @@
      <meta name="theme-color" content="#fbfaf6" />
    <meta name="language" content="fr">
    <meta name="author" content="IMMEIT">
-   <meta property="og:title" content="IMMEIT — Installation, Méthodes et Maintenance des Équipements Industriels et Tertiaires" />
-  <meta property="og:description" content="Maintenance industrielle, climatisation, applications métier et sites web sur mesure. IMMEIT vous accompagne depuis Dakar et Paris." />
+   <meta property="og:title" content="IMMEIT — Maintenance industrielle, climatisation et web | Dakar · Paris" />
+  <meta property="og:description" content="IMMEIT accompagne vos projets de maintenance industrielle, de climatisation, de développement d’applications et de création de sites web à Dakar et Paris." />
   <meta property="og:image" content="https://www.immeit.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="IMMEIT — Expert en méthodes de maintenance et performance industrielle" />
-  <meta property="og:url" content="https://www.immeit.com" />
+  <meta property="og:image:alt" content="IMMEIT — Maintenance industrielle, climatisation et web | Dakar · Paris" />
+  <meta property="og:url" content="https://www.immeit.com/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="IMMEIT — Installation, Méthodes et Maintenance des Équipements Industriels et Tertiaires" />
-    <meta name="twitter:description" content="Maintenance industrielle, climatisation, applications métier et sites web sur mesure. IMMEIT vous accompagne depuis Dakar et Paris." />
-    <link rel="canonical" href="https://www.immeit.com" />
-    <link rel="alternate" hreflang="fr" href="https://www.immeit.com" />
-    <link rel="alternate" hreflang="en" href="https://www.immeit.com" />
-    <link rel="alternate" hreflang="x-default" href="https://www.immeit.com" />
+  <meta name="twitter:title" content="IMMEIT — Maintenance industrielle, climatisation et web | Dakar · Paris" />
+    <meta name="twitter:description" content="IMMEIT accompagne vos projets de maintenance industrielle, de climatisation, de développement d’applications et de création de sites web à Dakar et Paris." />
+    <link rel="canonical" href="https://www.immeit.com/" />
+  <link rel="alternate" hreflang="fr" href="https://www.immeit.com/">
+  <link rel="alternate" hreflang="en" href="https://www.immeit.com/en/">
+  <link rel="alternate" hreflang="ar" href="https://www.immeit.com/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://www.immeit.com/">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>IMMEIT — Maintenance industrielle, climatisation et web | Dakar · Paris</title>
   <link rel="icon" type="image/jpeg" href="/logo-immeit.jpeg">
@@ -43,7 +44,7 @@
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=155">
+  <link rel="stylesheet" href="/style.css?v=157">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
@@ -55,7 +56,6 @@
     // 2) Web3Forms         : secours, clé d'accès issue de web3forms.com (publique par conception)
     // 3) Repli mailto:      utilisé automatiquement si aucun des deux ne répond
     window.WORKER_API_URL = 'https://immeit-contact.taphaniangrio.workers.dev/api/contact';
-    window.WEB3FORMS_KEY = '1537e384-9a6b-433e-b684-a6916a6de7e5';
   </script>
   <!-- Données structurées Schema.org — Organization + Services + FAQ -->
   <script type="application/ld+json">
@@ -63,7 +63,10 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "LocalBusiness"],
+        "@type": [
+          "Organization",
+          "LocalBusiness"
+        ],
         "@id": "https://www.immeit.com/#organization",
         "name": "IMMEIT",
         "legalName": "IMMEIT — Installation, Méthodes et Maintenance des Équipements Industriels et Tertiaires",
@@ -75,7 +78,7 @@
           "height": 80
         },
         "image": "https://www.immeit.com/og-image.png",
-        "description": "IMMEIT est spécialisée dans les méthodes de maintenance et la performance industrielle, la climatisation, le développement d’applications et la création de sites web. Basée à Dakar (Sénégal) et à Paris (France).",
+        "description": "IMMEIT accompagne vos projets de maintenance industrielle, de climatisation, de développement d’applications et de création de sites web à Dakar et Paris.",
         "foundingDate": "2024",
         "founder": {
           "@type": "Person",
@@ -93,13 +96,28 @@
             "addressCountry": "SN"
           }
         ],
-        "telephone": ["+221710338809", "+33754011945"],
+        "telephone": [
+          "+221710338809",
+          "+33754011945"
+        ],
         "email": "contact@immeit.com",
         "areaServed": [
-          { "@type": "Country", "name": "Sénégal" },
-          { "@type": "Country", "name": "France" },
-          { "@type": "Country", "name": "Mali" },
-          { "@type": "Country", "name": "Côte d'Ivoire" }
+          {
+            "@type": "Country",
+            "name": "Sénégal"
+          },
+          {
+            "@type": "Country",
+            "name": "France"
+          },
+          {
+            "@type": "Country",
+            "name": "Mali"
+          },
+          {
+            "@type": "Country",
+            "name": "Côte d'Ivoire"
+          }
         ],
         "sameAs": [
           "https://www.linkedin.com/company/immeit-installation-m%C3%A9thodes-maintenance-des-%C3%A9quipements-industriels-et-tertiaires/"
@@ -156,22 +174,51 @@
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "serviceType": "Méthodes de maintenance et performance industrielle",
+    "serviceType": "Méthodes de maintenance & performance industrielle",
     "provider": {
       "@id": "https://www.immeit.com/#organization"
     },
-    "name": "Méthodes de maintenance et performance industrielle",
-    "description": "Audit, analyse de criticité, AMDEC, plans de maintenance préventive et réglementaire, indicateurs KPI, GMAO, digitalisation des processus de maintenance.",
+    "name": "Méthodes de maintenance & performance industrielle",
+    "description": "IMMEIT vous aide à fiabiliser vos équipements grâce aux audits, à la maintenance préventive et à la mise en place de votre GMAO.",
     "url": "https://www.immeit.com/methodes-maintenance.html",
-    "areaServed": ["Sénégal", "France", "Mali", "Côte d'Ivoire"],
+    "areaServed": [
+      "Sénégal",
+      "France",
+      "Mali",
+      "Côte d'Ivoire"
+    ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Services de méthodes de maintenance",
+      "name": "Méthodes de maintenance & performance industrielle",
       "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Audit & Amélioration des Performances" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Maintenance Préventive & Stratégie" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Indicateurs & Pilotage de la Maintenance (KPI)" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "GMAO & Gestion des Données" } }
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Audit & Amélioration des Performances"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Maintenance Préventive & Stratégie"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Indicateurs & pilotage de la maintenance"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "GMAO & Gestion des données"
+          }
+        }
       ]
     }
   }
@@ -183,7 +230,7 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Quels secteurs IMMEIT couvre-t-il ?",
+        "name": "Quels secteurs couvrez-vous ?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Nous accompagnons les sites industriels et tertiaires en maintenance. La climatisation s’adresse aux logements, bureaux et commerces. Nous créons des applications et des sites web pour les entreprises."
@@ -191,18 +238,18 @@
       },
       {
         "@type": "Question",
-        "name": "IMMEIT intervient-il uniquement au Sénégal ?",
+        "name": "Intervenez-vous uniquement au Sénégal ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Non. IMMEIT est présent au Sénégal (siège à Keur Massar, Dakar), en France (Paris) et intervient également au Mali et en Côte d'Ivoire."
+          "text": "Non. Nous sommes présents au Sénégal (siège à Keur Massar), en France (Paris) et intervenons également au Mali et en Côte d'Ivoire."
         }
       },
       {
         "@type": "Question",
-        "name": "IMMEIT propose-t-il des contrats de maintenance ?",
+        "name": "Proposez-vous des contrats de maintenance ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Oui, IMMEIT propose des contrats de maintenance préventive et corrective sur mesure, avec un suivi rigoureux et des rapports mensuels de performance."
+          "text": "Oui, nous proposons des contrats de maintenance préventive et corrective sur mesure, avec un suivi rigoureux et des rapports mensuels de performance."
         }
       },
       {
@@ -210,7 +257,7 @@
         "name": "Quels logiciels GMAO maîtrisez-vous ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "IMMEITRIX, la GMAO développée sur mesure par IMMEIT. Planifiez la maintenance préventive, suivez les interventions et gérez vos stocks de pièces de rechange. Nous vous accompagnons aussi dans le déploiement, le paramétrage et l’optimisation de Coswin, SAP, Maximo, CARL et DIMOMAINT."
+          "text": "IMMEITRIX — La GMAO développée sur mesure par IMMEIT. Planifiez la maintenance préventive, suivez les interventions et gérez vos stocks de pièces de rechange. Nous vous accompagnons aussi dans le déploiement, le paramétrage et l’optimisation de Coswin, SAP, Maximo, CARL et DIMOMAINT."
         }
       }
     ]
@@ -289,7 +336,7 @@
           }
         },
         language: {
-          default: window.I18N?.currentLang || 'fr',
+          default: document.documentElement.lang,
           rtl: ['ar'],
           translations: {
             ar: {
@@ -397,10 +444,15 @@
         <li><a href="#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
+        <button type="button" class="motion-control" hidden aria-label="Réduire les animations" aria-pressed="false" data-i18n="nav.motion" data-i18n-attr="aria-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
+            <circle cx="15" cy="12" r="6"/><path class="motion-lines" d="M3 7h4M1 12h5M3 17h4"/><path class="motion-stop" d="M3 3l18 18"/>
+          </svg>
+        </button>
         <div class="lang-switcher" role="group" aria-label="Langue" data-i18n="nav.language" data-i18n-attr="aria-label">
-          <button type="button" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
-          <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
-          <button type="button" lang="ar" aria-label="العربية" aria-pressed="false">AR</button>
+          <a href="/" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
+          <a href="/en/" lang="en" hreflang="en" aria-label="English">EN</a>
+          <a href="/ar/" lang="ar" hreflang="ar" aria-label="العربية">AR</a>
         </div>
         <button class="hamburger" id="hamburger" type="button" aria-label="Menu" data-i18n="nav.menu" data-i18n-attr="aria-label" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       </div>
@@ -416,11 +468,11 @@
       <img src="/img/hero-usine.jpg" alt="" width="1536" height="864" fetchpriority="high">
     </picture>
     <picture class="hero__slide">
-      <img src="/img/atelier-tableau-de-bord.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="/img/atelier-tableau-de-bord.webp" data-srcset="/img/atelier-tableau-de-bord-768.webp 768w, /img/atelier-tableau-de-bord.webp 1536w" sizes="(max-width: 760px) 100vw, 50vw" width="1536" height="1024" alt="" loading="lazy" decoding="async">
     </picture>
     <picture class="hero__slide">
-      <source media="(max-width: 760px)" srcset="/img/climatisation/salon-640.webp">
-      <img src="/img/climatisation/salon.webp" width="1130" height="722" alt="" loading="lazy" decoding="async">
+      <source media="(max-width: 760px)" data-srcset="/img/climatisation/salon-640.webp">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="/img/climatisation/salon.webp" width="1130" height="722" alt="" loading="lazy" decoding="async">
     </picture>
     <figcaption class="hero-gallery" hidden>
       <div class="hero-gallery__choices" role="group" aria-label="Choisir un domaine d’activité" data-i18n="gallery.choose" data-i18n-attr="aria-label">
@@ -537,7 +589,7 @@
     <section class="founder reveal" id="fondateur" aria-labelledby="founder-title">
       <div class="founder__profile">
         <div class="founder__portrait">
-          <img src="/img/fondateur-yelli-niang.webp?v=4" alt="Portrait de Yelli NIANG" width="1024" height="1024" loading="lazy" decoding="async"
+          <img src="/img/fondateur-yelli-niang-384.webp" srcset="/img/fondateur-yelli-niang-384.webp 384w, /img/fondateur-yelli-niang.webp?v=4 1024w" sizes="160px" alt="Portrait de Yelli NIANG" width="1024" height="1024" loading="lazy" decoding="async"
                data-i18n="about.founder.alt" data-i18n-attr="alt">
         </div>
         <div class="founder__message">
@@ -550,7 +602,7 @@
         </div>
       </div>
       <div class="groups">
-        <h4 class="groups__label" data-i18n="about.groups">Expérience industrielle du fondateur&nbsp;:</h4>
+        <h4 class="groups__label" data-i18n="about.groups">Expérience industrielle du fondateur :</h4>
         <ul class="groups__list">
           <li>Renault Group</li>
           <li>Stellantis</li>
@@ -948,6 +1000,7 @@
         <a href="mailto:contact@immeit.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3 6.5l9 7 9-7"/></svg><span data-i18n="form.email">Adresse e-mail</span><span data-i18n="contact.email">contact@immeit.com</span></a>
       </div>
       <form class="contact__form reveal" id="contactForm" novalidate>
+        <input type="hidden" name="access_key" value="1537e384-9a6b-433e-b684-a6916a6de7e5">
         <input class="form__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form__row">
           <div class="field field--req">
@@ -1050,7 +1103,7 @@
       </div>
       <div class="footer__bottom">
         <span data-i18n="footer.copyright">© 2026 IMMEIT</span>
-        <nav aria-label="Informations légales" data-i18n="footer.legalTitle" data-i18n-attr="aria-label">
+        <nav aria-label="Légal" data-i18n="footer.legalTitle" data-i18n-attr="aria-label">
           <ul class="footer__legal" role="list">
             <li><a href="/mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
             <li><a href="/politique-confidentialite.html" data-i18n="footer.privacy">Politique de confidentialité</a></li>
@@ -1065,7 +1118,8 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script defer src="/i18n.js?v=31"></script>
-  <script defer src="/script.js?v=82"></script>
+  <script id="messages" type="application/json">{"services.preview.close":"Fermer","toast.firstname":"Veuillez saisir votre prénom","validation.firstname.required":"Le prénom doit contenir au moins 2 caractères","validation.firstname.max":"Le prénom ne peut pas dépasser 50 caractères","toast.lastname":"Veuillez saisir votre nom","validation.lastname.required":"Le nom doit contenir au moins 2 caractères","validation.lastname.max":"Le nom ne peut pas dépasser 50 caractères","toast.email":"Veuillez indiquer votre adresse e-mail","validation.email.invalid":"Adresse e-mail invalide (ex. : nom@domaine.com)","validation.phone.invalid":"Numéro de téléphone invalide","toast.subject":"Veuillez indiquer le sujet","validation.subject.max":"Le sujet ne peut pas dépasser 200 caractères","toast.message":"Veuillez rédiger votre message","validation.message.required":"Le message doit contenir au moins 10 caractères","validation.message.max":"Le message ne peut pas dépasser 2000 caractères","form.sending":"Envoi en cours...","form.send":"Envoyer","form.subject":"Sujet","toast.success":"Message envoyé avec succès ! Nous vous répondrons sous 24 heures ouvrées.","toast.fallback":"Votre message n’a pas été envoyé par le formulaire. Envoyez-le depuis votre messagerie. Si elle ne s’ouvre pas, écrivez-nous à "}</script>
+  <script defer src="/i18n.js?v=157"></script>
+  <script defer src="/script.js?v=157"></script>
 </body>
 </html>

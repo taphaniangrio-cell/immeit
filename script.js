@@ -43,9 +43,15 @@ document.addEventListener('DOMContentLoaded', () => {
       hamburger.classList.toggle('active', isOpen);
       hamburger.setAttribute('aria-expanded', String(isOpen));
       document.body.style.overflow = isOpen ? 'hidden' : '';
+      if (isOpen) navLinks.querySelector('a')?.focus();
     }
 
     hamburger.addEventListener('click', () => toggleMenu());
+    document.addEventListener('focusin', event => {
+      if (navLinks.classList.contains('open') && !navLinks.contains(event.target) && event.target !== hamburger) {
+        toggleMenu(false);
+      }
+    });
     // Garder le menu en place jusqu'au changement de document.
     navLinks.addEventListener('click', event => {
       const link = event.target.closest('a[href]');
@@ -68,7 +74,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const systemMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = new EventTarget();
+  const toggle = document.querySelector('.motion-control');
+  let manual = false;
+  try { manual = localStorage.getItem('immeit_reduce_motion') === '1'; } catch {}
+  function applyMotion() {
+    reducedMotion.matches = manual || systemMotion.matches;
+    document.documentElement.classList.toggle('reduce-motion', reducedMotion.matches);
+    if (toggle) {
+      toggle.hidden = systemMotion.matches;
+      toggle.setAttribute('aria-pressed', String(reducedMotion.matches));
+      toggle.title = toggle.getAttribute('aria-label');
+    }
+    reducedMotion.dispatchEvent(new Event('change'));
+  }
+  toggle?.addEventListener('click', () => {
+    manual = !manual;
+    try { localStorage.setItem('immeit_reduce_motion', manual ? '1' : '0'); } catch {}
+    applyMotion();
+  });
+  systemMotion.addEventListener('change', applyMotion);
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    try { manual = localStorage.getItem('immeit_reduce_motion') === '1'; } catch {}
+    applyMotion();
+  });
+  applyMotion();
   const gallery = document.querySelector('.hero-gallery');
   if (gallery) {
     const media = gallery.closest('figure');
@@ -78,10 +110,27 @@ document.addEventListener('DOMContentLoaded', () => {
     let current = 0;
     let request = 0;
     let timer;
+    let preload;
+    function prepare(index) {
+      const slide = slides[index];
+      const img = slide.querySelector('img');
+      slide.querySelectorAll('[data-srcset]').forEach(source => {
+        source.srcset = source.dataset.srcset;
+        delete source.dataset.srcset;
+      });
+      if (img.dataset.src) {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+      img.loading = 'eager';
+      return img;
+    }
 
     function schedule() {
       clearTimeout(timer);
+      clearTimeout(preload);
       if (inView && !document.hidden && !reducedMotion.matches && !gallery.querySelector(':focus-visible')) {
+        preload = setTimeout(() => prepare((current + 1) % slides.length), 3000);
         timer = setTimeout(() => show((current + 1) % slides.length), 5000);
       }
     }
@@ -89,9 +138,9 @@ document.addEventListener('DOMContentLoaded', () => {
     async function show(index) {
       const token = ++request;
       clearTimeout(timer);
-      const img = slides[index].querySelector('img');
+      clearTimeout(preload);
+      const img = prepare(index);
       try {
-        img.loading = 'eager';
         await img.decode();
       } catch {
         return;
@@ -269,6 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function openEntry(hash) {
       if (location.hash !== hash) history.pushState(null, '', hash);
       selectEntry();
+      window.dispatchEvent(new Event('catalogchange'));
       replayMotion?.(catalog.querySelector('[data-selected]'));
     }
 
@@ -824,7 +874,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fromName = `${prenom} ${nom}`;
 
     const WORKER_API  = window.WORKER_API_URL  || '';
-    const WEB3FORMS_KEY = window.WEB3FORMS_KEY || '';
+    const fallbackKey = form.elements.namedItem('access_key')?.value;
 
     function buildApiPayload() {
       return { prenom, nom, email, telephone, sujet, message, botcheck: !!form.querySelector('[name="botcheck"]')?.checked };
@@ -849,10 +899,10 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) { console.warn('Worker API failed:', e); }
     }
 
-    if (!ok && WEB3FORMS_KEY) {
+    if (!ok && fallbackKey) {
       try {
         const params = new URLSearchParams({
-          access_key: WEB3FORMS_KEY,
+          access_key: fallbackKey,
           subject: '[IMMEIT - Demande] ' + sujet,
           from_name: fromName,
           email,

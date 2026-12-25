@@ -1,0 +1,6 @@
+{
+  "name": "immeit-static-build",
+  "private": true,
+  "scripts": { "test": "cd .. && node tools/check.cjs", "build": "cd .. && node tools/build-locales.cjs" },
+  "dependencies": { "parse5": "7.3.0" }
+}

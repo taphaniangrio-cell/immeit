@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,18 +13,19 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=153">
+  <link rel="stylesheet" href="/style.css?v=157">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <link rel="canonical" href="https://www.immeit.com/developpement-web.html">
   <link rel="alternate" hreflang="fr" href="https://www.immeit.com/developpement-web.html">
-  <link rel="alternate" hreflang="en" href="https://www.immeit.com/developpement-web.html">
+  <link rel="alternate" hreflang="en" href="https://www.immeit.com/en/developpement-web.html">
+  <link rel="alternate" hreflang="ar" href="https://www.immeit.com/ar/developpement-web.html">
   <link rel="alternate" hreflang="x-default" href="https://www.immeit.com/developpement-web.html">
   <meta property="og:title" content="Développement d’applications et création de sites web | IMMEIT">
   <meta property="og:description" content="Sites web et e-commerce, applications métier, tableaux de bord et automatisation. Découvrez les solutions digitales et les réalisations d’IMMEIT.">
   <meta property="og:image" content="https://www.immeit.com/img/og-developpement-web.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vue du Planning Unique Maintenance avec les indicateurs et la charge hebdomadaire" data-i18n="web.hero.alt" data-i18n-attr="content">
+  <meta property="og:image:alt" content="Développement d’applications et création de sites web | IMMEIT" data-i18n="web.hero.alt" data-i18n-attr="content">
   <meta property="og:url" content="https://www.immeit.com/developpement-web.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IMMEIT">
@@ -39,22 +40,37 @@
     "@graph": [
       {
         "@type": "Service",
-        "name": "Développement d’applications et création de sites web",
-        "serviceType": ["Développement d’applications métier", "Création de sites web et e-commerce", "Tableaux de bord et reporting", "Automatisation et intégration"],
+        "name": "Développement d’applications & création de sites web",
+        "serviceType": [
+          "Applications et logiciels métier",
+          "Sites web et e-commerce",
+          "Données, KPI et pilotage",
+          "Automatisation, IA et cloud"
+        ],
         "provider": {
           "@type": "Organization",
           "@id": "https://www.immeit.com/#organization",
           "name": "IMMEIT",
           "url": "https://www.immeit.com/"
         },
-        "description": "Développement de sites web et e-commerce, d’applications métier et de tableaux de bord. Intégration, automatisation et accompagnement du cadrage à la maintenance.",
+        "description": "Sites web et e-commerce, applications métier, tableaux de bord et automatisation. Découvrez les solutions digitales et les réalisations d’IMMEIT.",
         "url": "https://www.immeit.com/developpement-web.html"
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.immeit.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Développement web", "item": "https://www.immeit.com/developpement-web.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://www.immeit.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Développement d’applications & création de sites web",
+            "item": "https://www.immeit.com/developpement-web.html"
+          }
         ]
       }
     ]
@@ -80,10 +96,15 @@
         <li><a href="/#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
+        <button type="button" class="motion-control" hidden aria-label="Réduire les animations" aria-pressed="false" data-i18n="nav.motion" data-i18n-attr="aria-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
+            <circle cx="15" cy="12" r="6"/><path class="motion-lines" d="M3 7h4M1 12h5M3 17h4"/><path class="motion-stop" d="M3 3l18 18"/>
+          </svg>
+        </button>
         <div class="lang-switcher" role="group" aria-label="Langue" data-i18n="nav.language" data-i18n-attr="aria-label">
-          <button type="button" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
-          <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
-          <button type="button" lang="ar" aria-label="العربية" aria-pressed="false">AR</button>
+          <a href="/developpement-web.html" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
+          <a href="/en/developpement-web.html" lang="en" hreflang="en" aria-label="English">EN</a>
+          <a href="/ar/developpement-web.html" lang="ar" hreflang="ar" aria-label="العربية">AR</a>
         </div>
         <button class="hamburger" id="hamburger" type="button" aria-label="Menu" data-i18n="nav.menu" data-i18n-attr="aria-label" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       </div>
@@ -326,7 +347,7 @@
             </li>
           </ol>
         </div>
-        <img class="detail-feature__media reveal" src="/img/atelier-tableau-de-bord.webp" width="1536" height="1024" loading="lazy" decoding="async"
+        <img class="detail-feature__media reveal" src="/img/atelier-tableau-de-bord.webp" srcset="/img/atelier-tableau-de-bord-768.webp 768w, /img/atelier-tableau-de-bord.webp 1536w" sizes="(max-width: 760px) 100vw, 50vw" width="1536" height="1024" loading="lazy" decoding="async"
              alt="L’équipe IMMEIT examine un tableau de bord de maintenance en réunion" data-i18n="web.support.alt" data-i18n-attr="alt">
       </div>
     </section>
@@ -387,7 +408,7 @@
       </div>
       <div class="footer__bottom">
         <span data-i18n="footer.copyright">© 2026 IMMEIT</span>
-        <nav aria-label="Informations légales" data-i18n="footer.legalTitle" data-i18n-attr="aria-label">
+        <nav aria-label="Légal" data-i18n="footer.legalTitle" data-i18n-attr="aria-label">
           <ul class="footer__legal" role="list">
             <li><a href="/mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
             <li><a href="/politique-confidentialite.html" data-i18n="footer.privacy">Politique de confidentialité</a></li>
@@ -402,7 +423,8 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script src="/i18n.js?v=31"></script>
-  <script src="/script.js?v=82"></script>
+  <script id="messages" type="application/json">{"services.preview.close":"Fermer"}</script>
+  <script src="/i18n.js?v=157"></script>
+  <script src="/script.js?v=157"></script>
 </body>
 </html>

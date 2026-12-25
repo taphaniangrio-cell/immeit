@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,15 +21,16 @@
   <meta name="twitter:description" content="Mentions légales du site IMMEIT — Informations légales, éditeur, hébergeur et politique de données personnelles." />
 
   <link rel="canonical" href="https://www.immeit.com/mentions-legales.html" />
-  <link rel="alternate" hreflang="fr" href="https://www.immeit.com/mentions-legales.html" />
-  <link rel="alternate" hreflang="en" href="https://www.immeit.com/mentions-legales.html" />
-  <link rel="alternate" hreflang="x-default" href="https://www.immeit.com/mentions-legales.html" />
+  <link rel="alternate" hreflang="fr" href="https://www.immeit.com/mentions-legales.html">
+  <link rel="alternate" hreflang="en" href="https://www.immeit.com/en/mentions-legales.html">
+  <link rel="alternate" hreflang="ar" href="https://www.immeit.com/ar/mentions-legales.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.immeit.com/mentions-legales.html">
   <title data-i18n="legal.meta.title">Mentions légales — IMMEIT</title>
   <link rel="icon" type="image/jpeg" href="/logo-immeit.jpeg">
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=153">
+  <link rel="stylesheet" href="/style.css?v=157">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <script type="application/ld+json">
   {
@@ -66,10 +67,15 @@
         <li><a href="/#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
+        <button type="button" class="motion-control" hidden aria-label="Réduire les animations" aria-pressed="false" data-i18n="nav.motion" data-i18n-attr="aria-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
+            <circle cx="15" cy="12" r="6"/><path class="motion-lines" d="M3 7h4M1 12h5M3 17h4"/><path class="motion-stop" d="M3 3l18 18"/>
+          </svg>
+        </button>
         <div class="lang-switcher" role="group" aria-label="Langue" data-i18n="nav.language" data-i18n-attr="aria-label">
-          <button type="button" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
-          <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
-          <button type="button" lang="ar" aria-label="العربية" aria-pressed="false">AR</button>
+          <a href="/mentions-legales.html" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
+          <a href="/en/mentions-legales.html" lang="en" hreflang="en" aria-label="English">EN</a>
+          <a href="/ar/mentions-legales.html" lang="ar" hreflang="ar" aria-label="العربية">AR</a>
         </div>
         <button class="hamburger" id="hamburger" type="button" aria-label="Menu" data-i18n="nav.menu" data-i18n-attr="aria-label" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       </div>
@@ -126,19 +132,12 @@
           <section id="donnees" aria-labelledby="donnees-titre">
             <h2 id="donnees-titre">4. <span data-i18n="legal.donnees">Données personnelles</span></h2>
         <p data-i18n="legal.donnees.1">IMMEIT utilise les informations communiquées exclusivement pour répondre à vos demandes. Aucune donnée personnelle n’est vendue, cédée ou partagée à des fins commerciales. Conformément à la réglementation en vigueur, vous disposez d'un droit d'accès, de rectification et de suppression de vos données en nous écrivant à <a href="mailto:contact@immeit.com">contact@immeit.com</a>.</p>
-        <p data-i18n="legal.cookies.3">
-          Les messages transmis via le formulaire de contact transitent sous protocole sécurisé par <strong>Cloudflare, Inc.</strong> (réception du formulaire, sous-traitant technique, États-Unis), puis par la messagerie d'<strong>AMEN SAS</strong> (envoi et réception du courriel, France).
-        </p>
+        <p data-i18n="legal.cookies.3">Les messages transmis via le formulaire de contact transitent sous protocole sécurisé par <strong>Cloudflare, Inc.</strong> (réception du formulaire, sous-traitant technique, États-Unis), puis par la messagerie d'<strong>AMEN SAS</strong> (envoi et réception du courriel, France).</p>
         <p data-i18n="legal.cookies.4">Si l’envoi via Cloudflare et AMEN échoue, le formulaire tente de transmettre votre message via <a href="https://web3forms.com/dpa" lang="en" dir="ltr">Web3Forms</a> (Web3Creative, Inde). Ce prestataire utilise Amazon Web Services, Cloudflare et Hetzner pour son infrastructure. Il indique que ses services de filtrage des courriers indésirables, CleanTalk et Akismet, reçoivent votre adresse IP et votre adresse e-mail. Ces données peuvent être traitées en dehors de l’Espace économique européen.</p>
           </section>
           <section id="cookies" aria-labelledby="cookies-titre">
             <h2 id="cookies-titre">5. <span data-i18n="legal.cookies">Cookies</span></h2>
-        <p data-i18n="legal.cookies.1">
-          Ce site utilise Google Analytics, un service de mesure d'audience de Google LLC,
-          qui dépose un cookie à des fins statistiques (audiences anonymisées).
-          Conformément au RGPD et aux recommandations de la CNIL, votre consentement
-          est recueilli avant tout dépôt de ce cookie via notre bandeau de gestion des cookies.
-        </p>
+        <p data-i18n="legal.cookies.1">Ce site utilise Google Analytics, un service de mesure d'audience de Google LLC, qui dépose un cookie à des fins statistiques (audiences anonymisées). Conformément au RGPD et aux recommandations de la CNIL, votre consentement est recueilli avant tout dépôt de ce cookie via notre bandeau de gestion des cookies.</p>
         <p data-i18n="legal.cookies.2">Pour modifier vos préférences à tout moment, cliquez sur « <a href="/?cookies=1">Gérer mes cookies</a> » en bas de page.</p>
           </section>
           <section id="responsabilite" aria-labelledby="responsabilite-titre">
@@ -192,7 +191,7 @@
       </div>
       <div class="footer__bottom">
         <span data-i18n="footer.copyright">© 2026 IMMEIT</span>
-        <nav aria-label="Informations légales" data-i18n="footer.legalTitle" data-i18n-attr="aria-label">
+        <nav aria-label="Légal" data-i18n="footer.legalTitle" data-i18n-attr="aria-label">
           <ul class="footer__legal" role="list">
             <li><a href="/mentions-legales.html" aria-current="page" data-i18n="footer.legal">Mentions légales</a></li>
             <li><a href="/politique-confidentialite.html" data-i18n="footer.privacy">Politique de confidentialité</a></li>
@@ -207,7 +206,8 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script src="/i18n.js?v=31"></script>
-  <script src="/script.js?v=82"></script>
+  <script id="messages" type="application/json">{"services.preview.close":"Fermer"}</script>
+  <script src="/i18n.js?v=157"></script>
+  <script src="/script.js?v=157"></script>
 </body>
 </html>
