@@ -1,0 +1,21 @@
+name: Vérifier le site trilingue
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix tools --ignore-scripts
+      - run: npm run build --prefix tools
+      - name: Contrôler les pages générées
+        run: git diff --exit-code -- '*.html' sitemap.xml
+      - run: npm test --prefix tools
+      - run: npm run test:browser --prefix tools

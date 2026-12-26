@@ -1,6 +1,16 @@
 {
   "name": "immeit-static-build",
   "private": true,
-  "scripts": { "test": "cd .. && node tools/check.cjs", "build": "cd .. && node tools/build-locales.cjs" },
-  "dependencies": { "parse5": "7.3.0" }
+  "scripts": {
+    "test": "cd .. && node tools/check.cjs",
+    "build": "cd .. && node tools/build-locales.cjs",
+    "test:browser": "cd .. && node tools/browser-check.cjs"
+  },
+  "dependencies": {
+    "parse5": "7.3.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright-core": "1.65.2"
+  }
 }

@@ -310,6 +310,14 @@ document.addEventListener('DOMContentLoaded', () => {
         else links[i].removeAttribute('aria-current');
       });
       picker.selectedIndex = selected;
+      if (catalog.id === 'realisations') {
+        document.querySelectorAll('a[href*="request=demo"], a[data-demo]').forEach(link => {
+          link.dataset.demo = '';
+          const dest = new URL(link.href);
+          dest.searchParams.set('request', entries[selected].id);
+          link.href = dest.href;
+        });
+      }
       catalog.setAttribute('data-catalog-ready', '');
       // Keep the choices in view when opening a sheet by name.
       if (position >= 0) catalog.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -647,24 +655,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3000);
   }
 
-  // ===== GA — liens de contact =====
-  document.querySelectorAll('.contact__links a').forEach(el => {
-    el.addEventListener('click', function () {
-      if (typeof gtag !== 'function') return;
-      const href = this.getAttribute('href') || '';
-      if (href.startsWith('tel:+221')) {
-        gtag('event', 'phone_click_sn', { event_category: 'Contact', event_label: 'Téléphone Sénégal' });
-      } else if (href.startsWith('tel:+33')) {
-        gtag('event', 'phone_click_fr', { event_category: 'Contact', event_label: 'Téléphone France' });
-      } else if (href.startsWith('mailto:')) {
-        gtag('event', 'email_click', { event_category: 'Contact', event_label: 'Email cliqué' });
-      }
-    });
+
+  // Report only fixed codes. Never send form content, phone numbers or URLs.
+  const track = (name, props) => window.trackSiteEvent?.(name, props);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    const channel = link.protocol === 'tel:' ? (link.href.startsWith('tel:+221') ? 'phone_click_sn' : 'phone_click_fr')
+      : link.protocol === 'mailto:' ? 'email_click' : link.hostname === 'wa.me' ? 'whatsapp_click' : '';
+    const placement = link.closest('footer') ? 'footer' : link.closest('#contact') ? 'contact'
+      : link.closest('#hero') ? 'hero' : 'page';
+    if (channel) track(channel, {placement});
+    if (link.hash === '#contact') track('contact_intent', {placement});
+    if (link.matches('.svc, .svc a')) {
+      const service = link.pathname.split('/').pop();
+      track('service_open', {service});
+    }
+  });
+  window.addEventListener('catalogchange', () => {
+    const item = document.querySelector('[data-catalog] [data-selected]');
+    if (item) track('catalog_select', {item_id: item.id});
   });
 
   // ===== Formulaire de contact =====
   const form = document.getElementById('contactForm');
-  if (!form) return;
+  if (!form || !window.I18N) return;
 
   const mobileQuery = window.matchMedia('(max-width: 899px)');
   const prenomInput = document.getElementById('prenom');
@@ -683,7 +698,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const submitLabel = submitBtn.querySelector('.btn__text');
 
   const charCounter = document.getElementById('charCounter');
-  const MAX_CHARS = 2000;
+  const MAX_CHARS = messageInput.maxLength;
+  const status = document.getElementById('formStatus');
+  const request = new URLSearchParams(location.search).get('request');
+  const demo = window.I18N.__('request.demo');
+  const subjects = new Map([
+    ['maintenance', window.I18N.__('request.maintenance')],
+    ['air', window.I18N.__('request.air')],
+    ['immeitrix', demo + ' — IMMEITRIX'], ['demo', demo],
+    ...['maintenance','team','dashboard','showcase'].map(key =>
+      ['web-' + key, demo + ' — ' + window.I18N.__('web.' + key + '.title')])
+  ]);
+  if (!subjectInput.value && subjects.has(request)) subjectInput.value = subjects.get(request);
+  if (request === 'air') {
+    document.getElementById('messageHint').hidden = false;
+    messageInput.setAttribute('aria-describedby', 'messageError messageLimit messageHint');
+  }
+  form.addEventListener('input', () => { if (status.textContent) announce(''); });
+  form.addEventListener('input', () => track('contact_start'), {once: true});
+
 
   updateCharCounter();
 
@@ -760,7 +793,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.I18N?.__('toast.subject') || 'Veuillez indiquer le sujet');
       return submitting ? false : null;
     }
-    if (val.length > 200) { setFieldState(subjectInput, subjectError, false, (window.I18N?.__('validation.subject.max') || 'Le sujet ne peut pas dépasser 200 caractères')); return false; }
+    if (val.length > subjectInput.maxLength) { setFieldState(subjectInput, subjectError, false, (window.I18N?.__('validation.subject.max') || 'Le sujet ne peut pas dépasser 185 caractères')); return false; }
     setFieldState(subjectInput, subjectError, true);
     return true;
   }
@@ -790,7 +823,6 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const [input, validate] of fields) {
       if (input.classList.contains('error')) validate();
     }
-    if (submitBtn.disabled) setLoading(true);
   });
   fields.forEach(([input, validate]) => {
     input.addEventListener('blur', event => {
@@ -827,6 +859,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ? (window.I18N?.__('form.sending') || 'Envoi en cours...')
       : (window.I18N?.__('form.send') || 'Envoyer');
     submitBtn.disabled = loading;
+    fields.forEach(([field]) => { field.readOnly = loading; });
   }
 
   function clearForm() {
@@ -840,24 +873,24 @@ document.addEventListener('DOMContentLoaded', () => {
     messageInput.style.height = '';
   }
 
-  function showConfirmation(bannerHtml) {
-    const banner = document.createElement('div');
-    banner.className = 'form-banner';
-    banner.setAttribute('role', 'status');
-    banner.innerHTML = bannerHtml;
-    submitBtn.closest('.form__foot').before(banner);
-    setTimeout(() => { banner.classList.add('form-banner--hide'); setTimeout(() => banner.remove(), 400); }, 8000);
+  function announce(text, link) {
+    status.textContent = text;
+    if (link) status.append(link);
+    status.classList.toggle('form-banner', !!text);
   }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    if (submitBtn.disabled) return;
+    announce('');
     for (const [, validate] of fields) validate(true);
     const invalid = fields.find(([input]) => input.classList.contains('error'));
     if (invalid) {
+      track('contact_error', {stage: 'validation'});
       const [input] = invalid;
       input.focus();
-      showToast(document.getElementById(input.getAttribute('aria-describedby')).textContent, 'error');
+      showToast(document.getElementById(input.getAttribute('aria-describedby').split(' ')[0]).textContent, 'error');
       form.classList.add('shake');
       setTimeout(() => form.classList.remove('shake'), 500);
       return;
@@ -871,13 +904,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const telephone = phoneNumber();
     const sujet = subjectInput.value.trim() || (window.I18N?.__('form.subject') || 'Nouveau message');
     const message = messageInput.value.trim();
+    // Both delivery routes carry the same non-personal reference.
+    const ref = Array.from(crypto.getRandomValues(new Uint8Array(6)), byte => byte.toString(16).padStart(2,'0')).join('');
+    const ticket = '[' + ref + '] ' + sujet;
     const fromName = `${prenom} ${nom}`;
 
     const WORKER_API  = window.WORKER_API_URL  || '';
     const fallbackKey = form.elements.namedItem('access_key')?.value;
 
     function buildApiPayload() {
-      return { prenom, nom, email, telephone, sujet, message, botcheck: !!form.querySelector('[name="botcheck"]')?.checked };
+      return { prenom, nom, email, telephone, sujet: ticket, message, botcheck: !!form.querySelector('[name="botcheck"]')?.checked };
     }
 
     async function readJson(r) {
@@ -895,15 +931,16 @@ document.addEventListener('DOMContentLoaded', () => {
           signal: AbortSignal.timeout(15000)
         });
         const d = await readJson(r);
-        if (d && d.success) ok = true;
+        if (r.ok && d?.success === true) ok = true;
       } catch (e) { console.warn('Worker API failed:', e); }
     }
 
     if (!ok && fallbackKey) {
+      announce(window.I18N.__('form.retry'));
       try {
         const params = new URLSearchParams({
           access_key: fallbackKey,
-          subject: '[IMMEIT - Demande] ' + sujet,
+          subject: '[IMMEIT - Demande] ' + ticket,
           from_name: fromName,
           email,
           Prenom: prenom,
@@ -920,26 +957,44 @@ document.addEventListener('DOMContentLoaded', () => {
           signal: AbortSignal.timeout(15000)
         });
         const d = await readJson(r);
-        if (r.ok && d && d.success) ok = true;
+        if (r.ok && d?.success === true) ok = true;
         else console.warn('Web3Forms failed:', r.status, d && d.message);
       } catch (e) { console.warn('Web3Forms failed:', e); }
     }
 
     if (ok) {
       setLoading(false);
-      showConfirmation(window.I18N?.__('toast.success') || 'Message envoyé avec succès ! Nous vous répondrons sous 24 heures ouvrées.');
+      announce(window.I18N?.__('toast.success') || 'Message envoyé avec succès ! Nous vous répondrons sous 24 heures ouvrées.');
       clearForm();
-      if (typeof gtag === 'function') gtag('event', 'generate_lead', { value: 1, currency: 'EUR', event_category: 'Contact', lead_source: 'Formulaire site web' });
+      track('generate_lead', {service: subjects.has(request) ? request : 'general'});
       return;
     }
 
-    const mailBody = `Prénom: ${prenom}\nNom: ${nom}\nEmail: ${email}\nTéléphone: ${telephone}\nSujet: ${sujet}\n\n${message}`;
-    window.location.href = 'mailto:contact@immeit.com'
-      + '?subject=' + encodeURIComponent('[IMMEIT - Demande] ' + sujet)
-      + '&body='   + encodeURIComponent(mailBody);
-
     setLoading(false);
-    showConfirmation((window.I18N?.__('toast.fallback') || 'Votre message n’a pas été envoyé par le formulaire. Envoyez-le depuis votre messagerie. Si elle ne s’ouvre pas, écrivez-nous à ') + '<a href="mailto:contact@immeit.com">contact@immeit.com</a>');
+    track('contact_error', {stage: 'delivery'});
+    const draft = document.createElement('a');
+    draft.textContent = 'contact@immeit.com';
+    draft.dir = 'ltr';
+    draft.href = 'mailto:contact@immeit.com';
+    // A long draft can exceed the limit of some email clients. Keep the
+    // original fields in place and create the draft only on explicit click.
+    draft.addEventListener('click', event => {
+      event.preventDefault();
+      const body = [
+        [window.I18N.__('form.firstname'), prenom],
+        [window.I18N.__('form.lastname'), nom],
+        [window.I18N.__('form.email'), email],
+        [window.I18N.__('form.phone'), telephone]
+      ].filter(([,v]) => v).map(([label,v]) => label + ' – ' + v).join('\n');
+      window.location.href = 'mailto:contact@immeit.com?subject=' + encodeURIComponent(ticket)
+        + '&body=' + encodeURIComponent(body + '\n\n' + message);
+    });
+    announce(window.I18N.__('form.copy'), draft);
   });
 
+  // Reveal the form only after registration of its submit handler.
+  form.inert = false;
+  form.hidden = false;
+  submitBtn.disabled = false;
+  document.getElementById('contactFallback').hidden = true;
 });

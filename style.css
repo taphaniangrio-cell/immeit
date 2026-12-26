@@ -1178,7 +1178,7 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
   padding: clamp(.5rem, 1.4vw, 1.3rem);
   color: var(--ink);
 }
-.detail-page .web-hero__proof > img { aspect-ratio: auto; object-fit: contain; border: 1px solid #c7cec9; }
+.detail-page .web-hero__proof > img { aspect-ratio: 16/10; object-fit: contain; border: 1px solid #c7cec9; }
 .web-hero__proof figcaption, .web-shot figcaption {
   display: flex;
   justify-content: space-between;
@@ -1473,7 +1473,7 @@ html[dir="rtl"] .sheet__drawing { scale: -1 1; }
 /* La conclusion reprend exactement la police du texte d’ouverture de la rubrique. */
 .tools__note { padding-top: var(--heading-gap); hyphens: none; font-size: var(--t-intro); color: #d5e1e7; }
 @media (min-width: 48rem) {
-  .tools__note { font-stretch: 95%; letter-spacing: -.01em; }
+  .tools__note { line-height: 1.5; }
 }
 
 .clim-services__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap); }
@@ -3020,20 +3020,17 @@ html #cc-main {
    La largeur en em garde le même remplissage quelle que soit la taille du texte. */
 @media screen and (min-width: 64rem) {
   .detail-page #outils > .container { container-type: inline-size; }
-  .detail-page #outils .section__head .section__text:lang(fr), .tools__note:not(:lang(ar)), #maintenance-contact-title + .band__text:lang(fr) {
+  .detail-page #outils .section__head .section__text:lang(fr), #maintenance-contact-title + .band__text:lang(fr) {
     hyphens: none;
     text-wrap: balance;
     text-align-last: justify;
   }
-  .detail-page #outils .section__head .section__text:lang(fr), .tools__note:lang(fr) {
+  .detail-page #outils .section__head .section__text:lang(fr) {
     font-size: min(1.62cqi, 1.125rem);
     font-stretch: 90%;
     max-width: calc(48.8em + clamp(.8rem, 1.35vw, 1.45rem) + 3px);
   }
-  .tools__note:lang(fr) { max-width: 46.3em; }
-  /* Première ligne composée de mots longs : répartir un peu d’espace dans les mots. */
-  .tools__note:lang(fr)::first-line { letter-spacing: .01em; }
-  .tools__note:lang(en) { max-width: 40.4em; }
+  #outils .tools__note { max-width: 78ch; text-align: start; text-wrap: pretty; }
   #maintenance-contact-title + .band__text:lang(fr) {
     font-size: min(1.74cqi, 1.125rem);
     font-stretch: 95%;
@@ -3041,12 +3038,11 @@ html #cc-main {
   }
 }
 @media screen and (min-width: 78rem) {
-  .detail-page #outils .section__head .section__text:lang(fr), .tools__note:lang(fr) {
+  .detail-page #outils .section__head .section__text:lang(fr) {
     font-size: min(1.53cqi, 1.125rem);
     font-stretch: 100%;
     max-width: calc(53.2em + clamp(.8rem, 1.35vw, 1.45rem) + 3px);
   }
-  .tools__note:lang(fr) { max-width: 50.5em; }
 }
 .btn--primary { box-shadow: var(--soft-shadow); }
 @media (max-width: 40rem) {
@@ -3179,4 +3175,20 @@ html.reduce-motion { scroll-behavior: auto; }
 
 .js .motion-control[hidden] { display: inline-grid; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .js .motion-control[hidden] { display: none; } }
-html:not(.js) .contact__form { display: none; }
+
+.contact__form[hidden], #contactFallback[hidden], #formStatus:empty { display: none; }
+#contactFallback { grid-area: form; align-self: center; }
+.form__info, #messageHint { font-size: .9rem; line-height: 1.45; color: var(--ink); }
+.form__info a, .proof-link { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.form__info a { font-weight: 650; }
+#contact .form__info a:focus-visible { outline-color: #0a5268; box-shadow: none; }
+#contact .field :is(input, textarea), #p2m { scroll-margin-block: calc(var(--nav-h) + 1rem); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#contact .form__error { line-height: 1.45; }
+.proof-link { display: inline-flex; align-items: center; min-height: 44px; color: #ffca65; font-weight: 650; }
+#p2m:target { outline: 3px solid var(--signal); outline-offset: 3px; }
+#contact .form__char-counter--warn { color: #794100; }
+@media (max-width: 35rem) {
+  #contact .form__row { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  #contact .field :is(input, textarea) { font-size: max(16px, 1rem); }
+}

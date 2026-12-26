@@ -42,6 +42,19 @@ for (const lang of langs) {
       assert(schema.length);
       if (!index) schema.find(n=>n['@type']==='FAQPage').mainEntity.forEach((q,i)=>assert.equal(q.name,messages['faq.q'+(i+1)]));
     }
+    const policy = nodes.find(n=>n['http-equiv']==='Content-Security-Policy')?.content;
+    assert(policy?.includes("form-action 'none'"), path+' native form policy');
+    for (const n of nodes.filter(n=>n.tag==='script' && n.src)) {
+      assert(n.src.startsWith('/') && fs.existsSync(n.src.slice(1).split('?')[0]), path+' local script '+n.src);
+    }
+    if (!index) {
+      const form = nodes.find(n=>n.id==='contactForm');
+      assert.equal(form.method,'post');
+      assert('hidden' in form && 'inert' in form);
+      assert('disabled' in nodes.find(n=>n.id==='submitBtn'));
+      assert(nodes.some(n=>n.id==='contactFallback'));
+      assert(nodes.some(n=>n.href===route(lang,'politique-confidentialite.html')));
+    }
     ids.set(path,new Set(nodes.map(n=>n.id).filter(Boolean)));
     for (const n of nodes) {
       if (n.tag==='img') assert.notEqual(n.alt,undefined);

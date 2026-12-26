@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
    <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="robots" content="index, follow">
    <meta name="description" content="Air conditioning sales, installation, maintenance and repair for homes, offices and shops in Dakar and Paris. Get a free quote from IMMEIT." />
@@ -13,7 +14,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=157">
+  <link rel="stylesheet" href="/style.css?v=158">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
     <link rel="canonical" href="https://www.immeit.com/en/climatisation.html">
   <link rel="alternate" hreflang="fr" href="https://www.immeit.com/climatisation.html">
@@ -72,6 +73,9 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
+  <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
+  <script defer src="/consent.js?v=158"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to main content</a>
@@ -123,7 +127,7 @@
             <p class="page-intro__lead" data-i18n="clim.hero.p">Sales, installation, maintenance and repairs for homes, offices and shops.</p>
             <div class="page-intro__actions">
               <a href="#prestations" class="btn btn--primary"><span data-i18n="service.offer">See our services</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-              <a href="/en/#contact" class="btn btn--ghost"><span data-i18n="clim.quote.cta">Request a free quote</span></a>
+              <a href="/en/?request=air#contact" class="btn btn--ghost"><span data-i18n="clim.quote.cta">Request a free quote</span></a>
             </div>
           </div>
           <div class="page-intro__frame page-intro__frame--clim">
@@ -201,7 +205,7 @@
           <h2 class="section__title" id="clim-quote-title" data-i18n="clim.quote.title">Let’s talk about your project</h2>
           <p class="band__text" data-i18n="clim.quote.desc">Tell us about your space and the air conditioning service you need. Our team will respond within 24 working hours.</p>
         </div>
-        <a href="/en/#contact" class="btn btn--primary"><span data-i18n="clim.quote.cta">Request a free quote</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        <a href="/en/?request=air#contact" class="btn btn--primary"><span data-i18n="clim.quote.cta">Request a free quote</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       </div>
     </section>
   </main>
@@ -264,7 +268,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"Close"}</script>
-  <script src="/i18n.js?v=157"></script>
-  <script src="/script.js?v=157"></script>
+  <script src="/i18n.js?v=158"></script>
+  <script src="/script.js?v=158"></script>
 </body>
 </html>

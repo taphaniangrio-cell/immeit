@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const { parse, parseFragment } = require('parse5');
 const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-const assetVersion = 157;
+const assetVersion = 158;
 const origin = 'https://www.immeit.com';
 const langs = ['fr', 'en', 'ar'];
 const pages = {
@@ -17,9 +17,25 @@ const esc = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll
 const text = node => node.nodeName === '#text' ? node.value : node.childNodes.map(text).join('');
 const plain = s => text(parseFragment(s.replace(/<br\s*\/?>/gi,' '))).replace(/\s+/g,' ').trim();
 const attr = (node, key) => node.attrs.find(x => x.name === key)?.value;
-const keys = [...read('script.js').matchAll(/__\('([^']+)'/g)].map(m => m[1]);
+const keys = ['web.maintenance.title','web.team.title','web.dashboard.title','web.showcase.title', ...Array.from(read('script.js').matchAll(/__\('([^']+)'\)/g), m => m[1])];
 const dicts = Object.fromEntries(langs.map(l => [l, JSON.parse(read('locales/' + l + '.json'))]));
 const out = new Map();
+
+// Allow the exact boot scripts produced for this page. HTTP-only protections
+// (frame-ancestors, HSTS, nosniff) must be configured at the hosting layer.
+function protect(html) {
+  const hashes = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), ([,code]) =>
+    "'sha256-" + require('node:crypto').createHash('sha256').update(code).digest('base64') + "'");
+  const policy = [
+    "default-src 'self'", "base-uri 'none'", "object-src 'none'", "form-action 'none'",
+    "script-src 'self' https://www.googletagmanager.com " + hashes.join(' '),
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
+    "connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
+  ].join('; ');
+  return html.replace(/^ *<meta http-equiv="Content-Security-Policy".*\n/gm,'')
+    .replace(/(<meta charset=[^>]+>)/i, '$1\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">');
+}
 
 function schema(obj, l, file, t) {
   const type = obj['@type'];
@@ -110,19 +126,26 @@ function render(source, file, l) {
   visit(parse(source,{sourceCodeLocationInfo:true}));
   for(const [start,end,repl] of edits.sort((a,b)=>b[0]-a[0])) source=source.slice(0,start)+repl+source.slice(end);
   const alternates = [...langs,'x-default'].map(code=>'  <link rel="alternate" hreflang="'+code+'" href="'+origin+url(code==='x-default'?'fr':code,file)+'">').join('\n');
-  const runtime = Object.fromEntries(keys.filter(k=>!prefix||k==='services.preview.close').map(k=>[k,t[k]]));
+  const runtime = Object.fromEntries(keys.filter(k=>!prefix||k==='services.preview.close').map(k=>[k,k.startsWith('web.') ? plain(t[k]) : t[k]]));
   // Prioritise the fonts used above the fold instead of preloading Latin on Arabic pages.
   if (l === 'ar') {
     source = source.replace(/<link rel="preload" href="\/fonts\/archivo-[^>]*>/,
       [400,600,700].map(weight => '<link rel="preload" href="/fonts/ibm-plex-sans-arabic-'+weight+'.woff2" as="font" type="font/woff2" crossorigin>').join('\n  '));
   }
+  if (!source.includes('src="/consent.js')) {
+    source = source.replace('</head>', [
+      '  <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">',
+      '  <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>',
+      '  <script defer src="/consent.js?v='+assetVersion+'"></script>',
+      '</head>'
+    ].join('\n'));
+  }
   return source
     .replace(/^ *<link rel="alternate" hreflang=.*\n/gm,'')
     .replace(/( *<link rel="canonical" [^>]*>)/,s=>file==='404.html'?s:s+'\n'+alternates)
-    .replace(/(footer: '.*)/g,s=>s.replaceAll('href="/','href="/'+folder(l)))
     .replace(/<script id="messages" type="application\/json">.*?<\/script>\n  /g,'')
     .replace(/<script (?:defer )?src="\/i18n.js[^>]+>/,s=>'<script id="messages" type="application/json">'+JSON.stringify(runtime).replaceAll('<','\\u003c')+'</script>\n  '+s)
-    .replace(/(\/(?:style\.css|i18n\.js|script\.js))\?v=\d+/g,'$1?v='+assetVersion);
+    .replace(/(\/(?:style\.css|consent\.js|i18n\.js|script\.js))\?v=\d+/g,'$1?v='+assetVersion);
 }
 
 for (const file of Object.keys(pages)) {
@@ -151,5 +174,6 @@ for (const l of langs) {
 }
 for (const l of langs.slice(1)) fs.mkdirSync(l,{recursive:true});
 for (const [file,content] of out) {
-  if (!fs.existsSync(file) || read(file)!==content) fs.writeFileSync(file,content);
+  const output = file.endsWith('.html') ? protect(content) : content;
+  if (!fs.existsSync(file) || read(file)!==output) fs.writeFileSync(file,output);
 }

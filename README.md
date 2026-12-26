@@ -45,10 +45,10 @@ fournisseurs dans l'ordre et retombe sur `mailto:` si aucun ne répond.
 | Ordre | Fournisseur | Configuration |
 |---|---|---|
 | 1 | Cloudflare Worker `immeit-contact` | `window.WORKER_API_URL` — envoi par la boîte mail AMEN (SMTP) avec le modèle de mail IMMEIT. Code sur la branche `cloudflare/contact-worker` |
-| 2 | Web3Forms | `window.WEB3FORMS_KEY` — secours si le Worker échoue ; clé d'accès dans `index.html`, publique par conception (offre gratuite : 250 envois par mois) |
-| 3 | `mailto:` | Repli automatique, ouvre le client mail du visiteur |
+| 2 | Web3Forms | champ caché `access_key` — secours si le Worker échoue ; clé d'accès dans `index.html`, publique par conception (offre gratuite : 250 envois par mois) |
+| 3 | `mailto:` | Lien de secours, ouvre un brouillon sur demande |
 
-Les deux points de configuration sont dans `index.html` (bloc `<script>` en tête de page).
+Le point d’entrée principal est défini en tête de `index.html` et le champ de secours dans le formulaire. Une même référence de demande accompagne les deux tentatives.
 
 ---
 
@@ -89,12 +89,24 @@ Le français reste à la racine. Les versions anglaise et arabe sont publiées d
     npm ci --prefix tools
     npm run build --prefix tools
     npm test --prefix tools
+    npm run test:browser --prefix tools
 
 Après modification des scripts ou du CSS, augmenter assetVersion dans tools/build-locales.cjs avant la génération. Inclure les HTML générés et sitemap.xml dans le commit. GitHub Pages sert directement ces fichiers. Les anciens liens engagements.html sont redirigés côté navigateur.
 
 Pour la recette, ouvrir les liens directs des fiches dans les trois langues et vérifier le menu, le réglage des animations, le formulaire et les captures au clavier. Refaire les mesures de chargement sur les URL publiées.
 
 ---
+
+## Recette et exploitation
+
+Le dernier contrôle demande Chrome et travaille sur une copie locale en mémoire. Les appels de mesure et de messagerie sont simulés. Le workflow site-checks vérifie les demandes de fusion et les envois. Pour bloquer une fusion sur échec, rendre ce contrôle obligatoire dans les règles du dépôt.
+
+- Les pages portent une politique CSP générée automatiquement. Après tout changement de script intégré, régénérer les fichiers et relancer les contrôles.
+- CookieConsent 3.0.1 et sa licence sont dans vendor. Conserver le même nom de cookie lors des mises à jour et contrôler les trois parcours de consentement. Les événements personnalisés ne doivent jamais contenir de texte saisi. Examiner aussi la mesure améliorée dans la propriété Analytics.
+- Sur le serveur ou le frontal HTTPS, tester en préproduction les en-têtes nosniff, Permissions-Policy et CSP frame-ancestors. Vérifier les sous-domaines et la couverture TLS avant HSTS. Une balise HTML ne peut pas se substituer à ces en-têtes.
+- Vérifier les liens directs, le zoom et la navigation clavier dans Chrome, Safari et Firefox, puis sur téléphone. Contrôler les confirmations avec un lecteur d’écran.
+- Après publication, relever les indicateurs de chargement par appareil, langue et marché. Vérifier les douze pages commerciales dans Search Console. Comparer chaque mois les demandes reçues, qualifiées et les devis acceptés, en excluant les tests et doublons.
+- Avec une boîte de recette autorisée, vérifier la réception réelle et le rapprochement des références. Le service de contact se publie séparément. En cas de régression, restaurer la dernière version vérifiée par un commit de rétablissement sur la branche concernée, puis rejouer la recette.
 
 ## Publication
 

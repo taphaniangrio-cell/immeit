@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta data-i18n="legal.meta.description" data-i18n-attr="content" name="description" content="البيانات القانونية لموقع IMMEIT والناشر ومزوّد الاستضافة وسياسة البيانات الشخصية." />
   <meta name="theme-color" content="#fbfaf6" />
@@ -32,7 +33,7 @@
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=157">
+  <link rel="stylesheet" href="/style.css?v=158">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <script type="application/ld+json">
   {
@@ -49,6 +50,9 @@
     "inLanguage": "ar"
   }
   </script>
+  <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
+  <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
+  <script defer src="/consent.js?v=158"></script>
 </head>
 <body data-static-meta>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">انتقل إلى المحتوى الرئيسي</a>
@@ -139,7 +143,7 @@
           </section>
           <section id="cookies" aria-labelledby="cookies-titre">
             <h2 id="cookies-titre">5. <span data-i18n="legal.cookies">ملفات تعريف الارتباط</span></h2>
-        <p data-i18n="legal.cookies.1">يستخدم الموقع خدمة Google Analytics التابعة لشركة Google LLC لقياس الزيارات، وهي تضع ملف تعريف ارتباط لأغراض إحصائية مع إخفاء الهوية. وفقًا للائحة العامة لحماية البيانات وتوصيات الهيئة الفرنسية CNIL، نطلب موافقتكم عبر شريط إدارة ملفات تعريف الارتباط قبل وضع هذا الملف.</p>
+        <p data-i18n="legal.cookies.1">لا يتم تحميل خدمة Google Analytics إلا بموافقتكم. تقيس هذه الخدمة من Google الزيارات والتفاعل مع عروضنا ووسائل الاتصال. يمكنكم رفضها ومواصلة استخدام الموقع.</p>
         <p data-i18n="legal.cookies.2">لتعديل تفضيلاتكم في أي وقت، اختاروا «<a href="/ar/?cookies=1">إدارة ملفات تعريف الارتباط</a>» أسفل الصفحة.</p>
           </section>
           <section id="responsabilite" aria-labelledby="responsabilite-titre">
@@ -209,7 +213,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"إغلاق"}</script>
-  <script src="/i18n.js?v=157"></script>
-  <script src="/script.js?v=157"></script>
+  <script src="/i18n.js?v=158"></script>
+  <script src="/script.js?v=158"></script>
 </body>
 </html>

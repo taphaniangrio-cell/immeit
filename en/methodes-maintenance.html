@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
    <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="robots" content="index, follow">
    <meta name="description" content="IMMEIT helps you improve equipment reliability through audits, preventive maintenance and CMMS implementation." />
@@ -13,7 +14,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=157">
+  <link rel="stylesheet" href="/style.css?v=158">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
     <link rel="canonical" href="https://www.immeit.com/en/methodes-maintenance.html">
   <link rel="alternate" hreflang="fr" href="https://www.immeit.com/methodes-maintenance.html">
@@ -71,6 +72,9 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
+  <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
+  <script defer src="/consent.js?v=158"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to main content</a>
@@ -122,7 +126,7 @@
             <p class="page-intro__lead" data-i18n="mm.hero.p1">IMMEIT helps industrial and service-sector sites improve equipment reliability, organise maintenance and control operating costs.</p>
             <div class="page-intro__actions">
               <a href="#prestations" class="btn btn--primary"><span data-i18n="service.offer">See our services</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-              <a href="/en/#contact" class="btn btn--ghost"><span data-i18n="cta.btn">Contact us</span></a>
+              <a href="/en/?request=maintenance#contact" class="btn btn--ghost"><span data-i18n="cta.btn">Contact us</span></a>
             </div>
           </div>
           <div class="page-intro__frame">
@@ -240,8 +244,8 @@
               <li data-i18n="mm.card8.l2">Computerised Maintenance Management System (CMMS).</li>
               <li data-i18n="mm.card8.l3">Stock and spare parts management.</li>
               <li data-i18n="mm.card8.l4">Maintenance performance indicators (KPIs).</li>
-              <li data-i18n="mm.card8.l5">Remote monitoring of type D or E IMC projects (integration of maintenance into the design process).</li>
-              <li data-i18n="mm.card8.l6">Type A, B or C IMC projects in industry and the service sector: on-site management and monitoring.</li>
+              <li data-i18n="mm.card8.l5">Remote monitoring of type D and E projects involving the integration of maintenance into the design process (IMC).</li>
+              <li data-i18n="mm.card8.l6">On-site management and monitoring of type A, B and C IMC projects in industry and the service sector.</li>
               <li data-i18n="mm.card8.l7">Microsoft Office suite (Microsoft 365).</li>
             </ul>
           </article>
@@ -295,6 +299,7 @@
             </ul>
           </div>
         </article>
+        <a class="proof-link" href="/en/?request=immeitrix#contact" data-i18n="request.product">Request an IMMEITRIX demo</a>
         <div class="tools">
           <article class="tool reveal">
             <h3 data-i18n="mm.tools.cat1">CMMS</h3>
@@ -323,7 +328,7 @@
           <h2 class="section__title" id="maintenance-contact-title" data-i18n="mm.closing.title">Let’s discuss your maintenance project</h2>
           <p class="band__text" data-i18n="mm.closing">Trust IMMEIT to optimise your maintenance activities, improve the availability of your equipment and sustainably strengthen your company's performance. Together, let's build solutions adapted to the challenges you face in industry and the service sector.</p>
         </div>
-        <a href="/en/#contact" class="btn btn--primary"><span data-i18n="cta.btn">Contact us</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        <a href="/en/?request=maintenance#contact" class="btn btn--primary"><span data-i18n="cta.btn">Contact us</span><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       </div>
     </section>
   </main>
@@ -386,7 +391,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"Close"}</script>
-  <script src="/i18n.js?v=157"></script>
-  <script src="/script.js?v=157"></script>
+  <script src="/i18n.js?v=158"></script>
+  <script src="/script.js?v=158"></script>
 </body>
 </html>

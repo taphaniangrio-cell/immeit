@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta data-i18n="privacy.meta.description" data-i18n-attr="content" name="description" content="IMMEIT website privacy policy and protection of your personal data." />
   <meta name="theme-color" content="#fbfaf6" />
@@ -30,7 +31,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=157">
+  <link rel="stylesheet" href="/style.css?v=158">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <script type="application/ld+json">
   {
@@ -47,6 +48,9 @@
     "inLanguage": "en"
   }
   </script>
+  <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
+  <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
+  <script defer src="/consent.js?v=158"></script>
 </head>
 <body data-static-meta>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to main content</a>
@@ -118,6 +122,7 @@
           <section id="utilisation" aria-labelledby="utilisation-titre">
             <h2 id="utilisation-titre">2. <span data-i18n="privacy.utilisation">Use of data</span></h2>
         <p data-i18n="privacy.utilisation.1">IMMEIT uses the information you provide solely to respond to your enquiries.</p>
+        <p data-i18n="privacy.basis">Where the GDPR applies, preparing a quotation at your request is a step taken before entering into a contract. We rely on your consent for analytics.</p>
           </section>
           <section id="partage" aria-labelledby="partage-titre">
             <h2 id="partage-titre">3. <span data-i18n="privacy.partage">Data sharing</span></h2>
@@ -138,10 +143,11 @@
           <li data-i18n="privacy.droits.6">Data portability</li>
         </ul>
         <p data-i18n="privacy.droits.7">To exercise your rights, contact us at <a href="mailto:contact@immeit.com">contact@immeit.com</a></p>
+        <p data-i18n="privacy.redress">You may also lodge a complaint with the relevant data protection authority, such as the CNIL in France or the CDP in Senegal, depending on your circumstances.</p>
           </section>
           <section id="cookies" aria-labelledby="cookies-titre">
             <h2 id="cookies-titre">6. <span data-i18n="privacy.cookies">Cookies</span></h2>
-        <p data-i18n="privacy.cookies.1">This site uses technical cookies required for it to work. A Google Analytics cookie may be set for anonymised audience measurement only if you agree. We do not set advertising or social media tracking cookies without your consent. You can change your choice at any time via <a href="/en/?cookies=1">Manage cookies</a>.</p>
+        <p data-i18n="privacy.cookies.1">The site stores your cookie choices and motion preferences on your device. Google Analytics only loads with your consent to measure visits and interactions. You can withdraw consent at any time via <a href="/en/?cookies=1">Manage cookies</a>.</p>
           </section>
           <section id="contact-confidentialite" aria-labelledby="contact-confidentialite-titre">
             <h2 id="contact-confidentialite-titre">7. <span data-i18n="privacy.contact-confidentialite">Contact</span></h2>
@@ -213,7 +219,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"Close"}</script>
-  <script src="/i18n.js?v=157"></script>
-  <script src="/script.js?v=157"></script>
+  <script src="/i18n.js?v=158"></script>
+  <script src="/script.js?v=158"></script>
 </body>
 </html>

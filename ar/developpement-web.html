@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
   <meta name="description" content="مواقع إلكترونية ومتاجر إلكترونية وتطبيقات مهنية ولوحات متابعة وأتمتة. اكتشف حلول IMMEIT الرقمية ومشاريعها المنجزة.">
@@ -15,7 +16,7 @@
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=157">
+  <link rel="stylesheet" href="/style.css?v=158">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <link rel="canonical" href="https://www.immeit.com/ar/developpement-web.html">
   <link rel="alternate" hreflang="fr" href="https://www.immeit.com/developpement-web.html">
@@ -78,6 +79,9 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
+  <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
+  <script defer src="/consent.js?v=158"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">انتقل إلى المحتوى الرئيسي</a>
@@ -198,7 +202,7 @@
           <h2 class="section__title" id="web-projects-title" data-i18n="web.projects.title"><span class="highlight">أعمالنا</span></h2>
           <div class="web-projects__intro">
             <p class="section__text" data-i18n="web.projects.note">تعرض لقطات التطبيقات واجهات المسؤول باستخدام بيانات تجريبية.</p>
-            <a href="/ar/#contact" data-i18n="web.contact.cta">اطلبوا عرضًا توضيحيًا</a>
+            <a href="/ar/?request=demo#contact" data-i18n="web.contact.cta">اطلبوا عرضًا توضيحيًا</a>
           </div>
         </div>
         <nav class="detail-index reveal" aria-label="انتقلوا إلى أعمالنا" data-i18n="web.projects.navigation" data-i18n-attr="aria-label">
@@ -360,7 +364,7 @@
           <h2 class="section__title" id="web-contact-title" data-i18n="web.contact.title">عرض توضيحي يناسب نشاطكم</h2>
           <p class="band__text" data-i18n="web.contact.lead">أخبرونا بالحل الذي يهمّكم لنستعرض معكم الوظائف الأكثر فائدة لمؤسستكم.</p>
         </div>
-        <a href="/ar/#contact" class="btn btn--primary">
+        <a href="/ar/?request=demo#contact" class="btn btn--primary">
           <span data-i18n="web.contact.cta">اطلبوا عرضًا توضيحيًا</span>
           <svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
         </a>
@@ -426,7 +430,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"إغلاق"}</script>
-  <script src="/i18n.js?v=157"></script>
-  <script src="/script.js?v=157"></script>
+  <script src="/i18n.js?v=158"></script>
+  <script src="/script.js?v=158"></script>
 </body>
 </html>

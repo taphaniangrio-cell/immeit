@@ -2,6 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta data-i18n="privacy.meta.description" data-i18n-attr="content" name="description" content="Politique de confidentialité du site IMMEIT — Protection de vos données personnelles et respect de la vie privée." />
   <meta name="theme-color" content="#fbfaf6" />
@@ -30,7 +31,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=157">
+  <link rel="stylesheet" href="/style.css?v=158">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <script type="application/ld+json">
   {
@@ -47,6 +48,9 @@
     "inLanguage": "fr"
   }
   </script>
+  <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
+  <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
+  <script defer src="/consent.js?v=158"></script>
 </head>
 <body data-static-meta>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Aller au contenu principal</a>
@@ -118,6 +122,7 @@
           <section id="utilisation" aria-labelledby="utilisation-titre">
             <h2 id="utilisation-titre">2. <span data-i18n="privacy.utilisation">Utilisation des données</span></h2>
         <p data-i18n="privacy.utilisation.1">IMMEIT utilise les informations communiquées exclusivement pour répondre à vos demandes.</p>
+        <p data-i18n="privacy.basis">Lorsque le RGPD s’applique, la préparation d’un devis à votre demande relève des mesures précontractuelles. La mesure d’audience repose sur votre consentement.</p>
           </section>
           <section id="partage" aria-labelledby="partage-titre">
             <h2 id="partage-titre">3. <span data-i18n="privacy.partage">Partage des données</span></h2>
@@ -138,10 +143,11 @@
           <li data-i18n="privacy.droits.6">Droit à la portabilité</li>
         </ul>
         <p data-i18n="privacy.droits.7">Pour exercer vos droits, écrivez-nous à <a href="mailto:contact@immeit.com">contact@immeit.com</a>.</p>
+        <p data-i18n="privacy.redress">Vous pouvez également adresser une réclamation à l’autorité de protection des données compétente, notamment à la CNIL en France ou à la CDP au Sénégal, selon votre situation.</p>
           </section>
           <section id="cookies" aria-labelledby="cookies-titre">
             <h2 id="cookies-titre">6. <span data-i18n="privacy.cookies">Cookies</span></h2>
-        <p data-i18n="privacy.cookies.1">Ce site utilise des cookies techniques nécessaires à son fonctionnement. Un cookie Google Analytics peut être déposé pour mesurer l'audience de manière anonymisée, uniquement si vous l'acceptez. Aucun cookie de traçage publicitaire ou de réseaux sociaux n'est déposé sans votre consentement. Vous pouvez modifier votre choix à tout moment via le lien <a href="/?cookies=1">Gérer mes cookies</a>.</p>
+        <p data-i18n="privacy.cookies.1">Le site enregistre votre choix de cookies et votre préférence de réduction des animations sur votre appareil. Google Analytics ne se charge qu’avec votre accord pour mesurer les visites et les interactions. Vous pouvez retirer cet accord à tout moment via <a href="/?cookies=1">Gérer mes cookies</a>.</p>
           </section>
           <section id="contact-confidentialite" aria-labelledby="contact-confidentialite-titre">
             <h2 id="contact-confidentialite-titre">7. <span data-i18n="privacy.contact-confidentialite">Contact</span></h2>
@@ -213,7 +219,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"Fermer"}</script>
-  <script src="/i18n.js?v=157"></script>
-  <script src="/script.js?v=157"></script>
+  <script src="/i18n.js?v=158"></script>
+  <script src="/script.js?v=158"></script>
 </body>
 </html>
