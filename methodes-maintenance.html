@@ -2,7 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
    <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="robots" content="index, follow">
    <meta name="description" content="IMMEIT vous aide à fiabiliser vos équipements grâce aux audits, à la maintenance préventive et à la mise en place de votre GMAO." />
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=158">
+  <link rel="stylesheet" href="/style.css?v=159">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
     <link rel="canonical" href="https://www.immeit.com/methodes-maintenance.html">
   <link rel="alternate" hreflang="fr" href="https://www.immeit.com/methodes-maintenance.html">
@@ -74,7 +74,7 @@
   </script>
   <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
   <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
-  <script defer src="/consent.js?v=158"></script>
+  <script defer src="/consent.js?v=159"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Aller au contenu principal</a>
@@ -132,7 +132,7 @@
           <div class="page-intro__frame">
             <img src="/img/engrenages.webp"
                  srcset="/img/engrenages-860.webp 860w, /img/engrenages.webp 1536w"
-                 sizes="(max-width: 899px) 94vw, 55vw" width="1536" height="1024" fetchpriority="high" decoding="async"
+                 sizes="(max-width: 46rem) calc(92.5vw - .7rem), 46vw" width="1536" height="1024" fetchpriority="high" decoding="async"
                  alt="Gros plan sur les engrenages métalliques d’un équipement industriel" data-i18n="mm.hero.alt" data-i18n-attr="alt">
           </div>
         </div>
@@ -262,7 +262,7 @@
         </div>
         <img class="detail-feature__media reveal" src="/img/ligne-production.webp"
              srcset="/img/ligne-production-768.webp 768w, /img/ligne-production.webp 1280w"
-             sizes="(max-width: 759px) 94vw, 45vw" width="1280" height="853" loading="lazy" decoding="async"
+             sizes="auto, (max-width: 759px) 94vw, 45vw" width="1280" height="853" loading="lazy" decoding="async"
              alt="Techniciens au milieu des machines et des tuyauteries d’une ligne de production" data-i18n="mm.terrain.alt" data-i18n-attr="alt">
       </div>
     </section>
@@ -391,7 +391,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"Fermer"}</script>
-  <script src="/i18n.js?v=158"></script>
-  <script src="/script.js?v=158"></script>
+  <script src="/i18n.js?v=159"></script>
+  <script src="/script.js?v=159"></script>
 </body>
 </html>

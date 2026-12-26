@@ -47,7 +47,9 @@
     document.head.append(script);
   }
   window.trackSiteEvent = (name, properties = {}) => {
-    if (loaded && !window[disabled]) tag('event', name, {language: lang, ...properties});
+    if (!loaded) return;
+    checkWithdrawal();
+    if (!window[disabled]) tag('event', name, {language: lang, ...properties});
   };
   // Keep the existing three translations and previous consent choices.
   const language = {
@@ -134,13 +136,35 @@
     if (settings) location.replace(prefix + '/politique-confidentialite.html#cookies');
     return;
   }
+  // A refusal in another tab must also stop measurement on this page.
+  let channel;
+  try { channel = new BroadcastChannel('immeit-consent'); } catch { /* check on focus and events */ }
+  function checkWithdrawal() {
+    if (!loaded || window[disabled]) return;
+    const choice = cc.getCookie();
+    if (!choice?.services?.analytics?.includes('ga4')) reject();
+  }
+  // Cookies may reach a second browser process after the notification.
+  // Act immediately on withdrawals. Never grant consent via a broadcast.
+  if (channel) channel.onmessage = ({data}) => {
+    if (data === 'withdraw' && loaded && !window[disabled]) reject();
+  };
+  function withdraw() {
+    reject();
+    channel?.postMessage('withdraw');
+  }
+  window.addEventListener('pageshow', checkWithdrawal);
+  window.addEventListener('focus', checkWithdrawal);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) checkWithdrawal();
+  });
   const ready = cc.run({
     hideFromBots: false,
     autoShow: !settings,
     guiOptions: { consentModal: { layout: 'box', position: 'bottom right' } },
     categories: {
       necessary: { enabled: true, readOnly: true },
-      analytics: { services: { ga4: { label: 'Google Analytics 4', onAccept: accept, onReject: reject } } }
+      analytics: { services: { ga4: { label: 'Google Analytics 4', onAccept: accept, onReject: withdraw } } }
     },
     language
   });

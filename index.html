@@ -2,7 +2,7 @@
 <html lang="fr" class="site-home" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-4EAY9FcdW7JKWJ11oWXEN97XTbMUOaVscIsKBJDZx3g=' 'sha256-fBhCHPOPEB3X073SbCneehVzXwjnVBl/7lRUM6ppnCY=' 'sha256-pAtdj1G/nt64paxDxPDVJujjjJ4nFcrULzlmfqDhBCw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-4EAY9FcdW7JKWJ11oWXEN97XTbMUOaVscIsKBJDZx3g=' 'sha256-e8IpCc0I7ZTQUq88N0OSt7mmb/PkSrIkdBReCvy3TeA=' 'sha256-pAtdj1G/nt64paxDxPDVJujjjJ4nFcrULzlmfqDhBCw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow">
     <meta name="description" content="IMMEIT accompagne vos projets de maintenance industrielle, de climatisation, de développement d’applications et de création de sites web à Dakar et Paris." />
@@ -42,14 +42,14 @@
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=158">
+  <link rel="stylesheet" href="/style.css?v=159">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
    <script>
     // --- Configuration du formulaire de contact -----------------------------
     // Le site est hébergé en statique (GitHub Pages) : aucun PHP n'est exécuté.
     // 1) Worker Cloudflare  : immeit-contact, envoi par la messagerie AMEN avec le modèle de mail IMMEIT
-    // 2) Web3Forms         : secours, clé d'accès issue de web3forms.com (publique par conception)
-    // 3) Repli mailto:      proposé si aucun des deux ne répond
+    // 2) Web3Forms         : secours uniquement sur indisponibilité confirmée avant envoi
+    // 3) Repli mailto:      brouillon sur demande ou vérification avec la référence
     window.WORKER_API_URL = 'https://immeit-contact.taphaniangrio.workers.dev/api/contact';
   </script>
   <!-- Données structurées Schema.org — Organization + Services + FAQ -->
@@ -274,7 +274,7 @@
   </script>
   <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
   <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
-  <script defer src="/consent.js?v=158"></script>
+  <script defer src="/consent.js?v=159"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Aller au contenu principal</a>
@@ -480,7 +480,7 @@
       <a class="svc" href="/methodes-maintenance.html">
         <img src="/img/atelier-maintenance.webp"
              srcset="/img/atelier-maintenance-768.webp 768w, /img/atelier-maintenance.webp 1280w"
-             sizes="(max-width: 640px) 94vw, (max-width: 1440px) 31vw, 440px" alt="" width="1280" height="853" loading="lazy" decoding="async">
+             sizes="auto, (max-width: 640px) 94vw, (max-width: 1440px) 31vw, 440px" alt="" width="1280" height="853" loading="lazy" decoding="async">
         <div class="svc__body">
           <span class="svc__tags">
             <span data-i18n="services.card1.tags">Audit · AMDEC · GMAO · KPI · HSE · Fiabilisation · Maintenance préventive · Formation · IMMEITRIX</span>
@@ -494,7 +494,7 @@
         <div class="svc__media">
           <img class="svc__photo" src="/img/developpement-web-600.webp"
                srcset="/img/developpement-web-600.webp 600w, /img/developpement-web.webp 1200w"
-               sizes="(max-width: 640px) 94vw, (max-width: 1440px) 31vw, 440px" alt="" width="600" height="400" loading="lazy" decoding="async">
+               sizes="auto, (max-width: 640px) 94vw, (max-width: 1440px) 31vw, 440px" alt="" width="600" height="400" loading="lazy" decoding="async">
           <div class="svc__screens">
             <div class="svc__screen svc__screen--monitor">
               <img fetchpriority="low" src="/img/solutions/tableau-de-bord-720.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
@@ -577,7 +577,7 @@
     <figure class="method-visual reveal">
       <img src="/img/salle-supervision.webp"
            srcset="/img/salle-supervision-768.webp 768w, /img/salle-supervision.webp 1280w"
-           sizes="(max-width: 895px) 94vw, 46vw" width="1280" height="853" loading="lazy" decoding="async"
+           sizes="auto, (max-width: 895px) 94vw, 46vw" width="1280" height="853" loading="lazy" decoding="async"
            alt="Trois techniciens autour d’un poste de supervision dans un atelier industriel" data-i18n="methodo.photo.alt" data-i18n-attr="alt">
     </figure>
     <ol class="steps" role="list">
@@ -662,7 +662,7 @@
       <figure class="engagement-page__visual reveal">
         <img src="/img/reunion-equipe.webp"
              srcset="/img/reunion-equipe-768.webp 768w, /img/reunion-equipe.webp 1536w"
-             sizes="(max-width: 899px) 94vw, 48vw" width="1536" height="1024" loading="lazy" decoding="async"
+             sizes="auto, (max-width: 899px) 94vw, 48vw" width="1536" height="1024" loading="lazy" decoding="async"
              alt="Une équipe en réunion autour d’une table de travail" data-i18n="engagement.photo.alt" data-i18n-attr="alt">
       </figure>
       <div class="commitments">
@@ -975,8 +975,8 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script id="messages" type="application/json">{"web.maintenance.title":"Planning Unique Maintenance","web.team.title":"Planning d’équipe","web.dashboard.title":"Tableau de bord d’activité","web.showcase.title":"Site vitrine IMMEIT","services.preview.close":"Fermer","request.demo":"Démo","request.maintenance":"Diagnostic de maintenance","request.air":"Devis de climatisation","toast.firstname":"Veuillez saisir votre prénom","validation.firstname.required":"Le prénom doit contenir au moins 2 caractères","validation.firstname.max":"Le prénom ne peut pas dépasser 50 caractères","toast.lastname":"Veuillez saisir votre nom","validation.lastname.required":"Le nom doit contenir au moins 2 caractères","validation.lastname.max":"Le nom ne peut pas dépasser 50 caractères","toast.email":"Veuillez indiquer votre adresse e-mail","validation.email.invalid":"Adresse e-mail invalide (ex. : nom@domaine.com)","validation.phone.invalid":"Numéro de téléphone invalide","toast.subject":"Veuillez indiquer le sujet","validation.subject.max":"Le sujet ne peut pas dépasser 185 caractères","toast.message":"Veuillez rédiger votre message","validation.message.required":"Le message doit contenir au moins 10 caractères","validation.message.max":"Le message ne peut pas dépasser 2000 caractères","form.sending":"Envoi en cours...","form.send":"Envoyer","form.subject":"Sujet","form.retry":"Nouvelle tentative via le service de secours…","toast.success":"Message envoyé avec succès ! Nous vous répondrons sous 24 heures ouvrées.","form.firstname":"Prénom","form.lastname":"Nom","form.email":"Adresse e-mail","form.phone":"Téléphone","form.copy":"L’envoi a échoué. Votre message reste dans le formulaire. Envoyez-le à "}</script>
-  <script defer src="/i18n.js?v=158"></script>
-  <script defer src="/script.js?v=158"></script>
+  <script id="messages" type="application/json">{"web.maintenance.title":"Planning Unique Maintenance","web.team.title":"Planning d’équipe","web.dashboard.title":"Tableau de bord d’activité","web.showcase.title":"Site vitrine IMMEIT","services.preview.close":"Fermer","request.demo":"Démo","request.maintenance":"Diagnostic de maintenance","request.air":"Devis de climatisation","toast.firstname":"Veuillez saisir votre prénom","validation.firstname.required":"Le prénom doit contenir au moins 2 caractères","validation.firstname.max":"Le prénom ne peut pas dépasser 50 caractères","toast.lastname":"Veuillez saisir votre nom","validation.lastname.required":"Le nom doit contenir au moins 2 caractères","validation.lastname.max":"Le nom ne peut pas dépasser 50 caractères","toast.email":"Veuillez indiquer votre adresse e-mail","validation.email.invalid":"Adresse e-mail invalide (ex. : nom@domaine.com)","validation.phone.invalid":"Numéro de téléphone invalide","toast.subject":"Veuillez indiquer le sujet","validation.subject.max":"Le sujet ne peut pas dépasser 185 caractères","toast.message":"Veuillez rédiger votre message","validation.message.required":"Le message doit contenir au moins 10 caractères","validation.message.max":"Le message ne peut pas dépasser 2000 caractères","form.sending":"Envoi en cours...","form.send":"Envoyer","form.subject":"Sujet","form.retry":"Nouvelle tentative via le service de secours…","toast.success":"Message envoyé avec succès ! Nous vous répondrons sous 24 heures ouvrées.","form.unconfirmed":"Envoi non confirmé. Avant de renvoyer votre demande, vérifiez sa réception en indiquant la référence {ref} à ","form.firstname":"Prénom","form.lastname":"Nom","form.email":"Adresse e-mail","form.phone":"Téléphone","form.copy":"L’envoi a échoué. Votre message reste dans le formulaire. Envoyez-le à "}</script>
+  <script defer src="/i18n.js?v=159"></script>
+  <script defer src="/script.js?v=159"></script>
 </body>
 </html>

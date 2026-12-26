@@ -6,6 +6,12 @@ jobs:
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, webkit]
+    env:
+      SITE_BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,4 +24,7 @@ jobs:
       - name: Contrôler les pages générées
         run: git diff --exit-code -- '*.html' sitemap.xml
       - run: npm test --prefix tools
+      - name: Installer le moteur de test
+        if: matrix.browser != 'chrome'
+        run: node tools/node_modules/playwright-core/cli.js install --with-deps "$SITE_BROWSER"
       - run: npm run test:browser --prefix tools

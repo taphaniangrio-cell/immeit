@@ -9,6 +9,8 @@ assert.equal(new Set(sitemap).size,12);
 const ids = new Map(), links = [];
 const langs = ['fr','en','ar'];
 const route = (lang,file) => (lang === 'fr' ? '/' : '/'+lang+'/') + (file==='index.html'?'':file);
+assert.equal(sitemap.length,12);
+assert.equal(new Set(sitemap).size,12);
 const files = ['index.html','methodes-maintenance.html','climatisation.html','developpement-web.html','mentions-legales.html','politique-confidentialite.html','404.html'];
 for (const lang of langs) {
   const messages = JSON.parse(read('locales/'+lang+'.json'));
@@ -43,7 +45,9 @@ for (const lang of langs) {
       if (!index) schema.find(n=>n['@type']==='FAQPage').mainEntity.forEach((q,i)=>assert.equal(q.name,messages['faq.q'+(i+1)]));
     }
     const policy = nodes.find(n=>n['http-equiv']==='Content-Security-Policy')?.content;
-    assert(policy?.includes("form-action 'none'"), path+' native form policy');
+    for (const directive of ['form-action','object-src','base-uri','frame-src','worker-src','script-src-attr']) {
+      assert(policy?.split('; ').includes(directive+" 'none'"), path+' '+directive);
+    }
     for (const n of nodes.filter(n=>n.tag==='script' && n.src)) {
       assert(n.src.startsWith('/') && fs.existsSync(n.src.slice(1).split('?')[0]), path+' local script '+n.src);
     }

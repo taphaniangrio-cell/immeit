@@ -2,7 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
    <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="robots" content="index, follow">
    <meta name="description" content="Vente, installation, entretien et dépannage de climatiseurs pour logements, bureaux et commerces à Dakar et à Paris. Devis gratuit avec IMMEIT." />
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="/logo-immeit.jpeg">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=158">
+  <link rel="stylesheet" href="/style.css?v=159">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
     <link rel="canonical" href="https://www.immeit.com/climatisation.html">
   <link rel="alternate" hreflang="fr" href="https://www.immeit.com/climatisation.html">
@@ -75,7 +75,7 @@
   </script>
   <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
   <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
-  <script defer src="/consent.js?v=158"></script>
+  <script defer src="/consent.js?v=159"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Aller au contenu principal</a>
@@ -133,7 +133,7 @@
           <div class="page-intro__frame page-intro__frame--clim">
             <img src="/img/climatisation/salon.webp"
                  srcset="/img/climatisation/salon-640.webp 640w, /img/climatisation/salon.webp 1130w"
-                 sizes="(max-width: 899px) 94vw, 55vw" width="1130" height="722" fetchpriority="high" decoding="async"
+                 sizes="(max-width: 46rem) calc(92.5vw - .7rem), 46vw" width="1130" height="722" fetchpriority="high" decoding="async"
                  alt="Salon équipé d’un climatiseur mural au-dessus d’un buffet" data-i18n="clim.hero.alt" data-i18n-attr="alt">
           </div>
         </div>
@@ -165,7 +165,7 @@
           <article class="clim-service reveal">
             <img class="clim-service__installation" src="/img/climatisation/installation.webp"
                  srcset="/img/climatisation/installation-640.webp 640w, /img/climatisation/installation.webp 1024w"
-                 sizes="(max-width: 599px) 94vw, (max-width: 1099px) 46vw, 23vw" width="1024" height="1024" loading="lazy" decoding="async"
+                 sizes="auto, (max-width: 599px) 94vw, (max-width: 1099px) 46vw, 23vw" width="1024" height="1024" loading="lazy" decoding="async"
                  alt="Technicien posant un climatiseur mural" data-i18n="clim.card2.alt" data-i18n-attr="alt">
             <h3 data-i18n="clim.card2.title">Installation et mise en service</h3>
             <p data-i18n="clim.card2.p">Pose selon les normes en vigueur, réglages et essais de performance à la mise en service.</p>
@@ -179,7 +179,7 @@
           <article class="clim-service reveal">
             <img class="clim-service__repair" src="/img/climatisation/depannage.webp"
                  srcset="/img/climatisation/depannage.webp 800w, /img/climatisation/depannage-1024.webp 1024w"
-                 sizes="(max-width: 599px) 94vw, (max-width: 1099px) 46vw, 23vw" width="800" height="535" loading="lazy" decoding="async"
+                 sizes="auto, (max-width: 599px) 94vw, (max-width: 1099px) 46vw, 23vw" width="800" height="535" loading="lazy" decoding="async"
                  alt="Technicien raccordant un manomètre à l’unité extérieure d’un climatiseur" data-i18n="clim.card4.alt" data-i18n-attr="alt">
             <h3 data-i18n="clim.card4.title">Dépannage et réparation</h3>
             <p data-i18n="clim.card4.p">Diagnostic de panne, réparation et service après-vente inclus. Intervention sous 24 heures ouvrées.</p>
@@ -268,7 +268,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"Fermer"}</script>
-  <script src="/i18n.js?v=158"></script>
-  <script src="/script.js?v=158"></script>
+  <script src="/i18n.js?v=159"></script>
+  <script src="/script.js?v=159"></script>
 </body>
 </html>

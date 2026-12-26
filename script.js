@@ -922,20 +922,27 @@ document.addEventListener('DOMContentLoaded', () => {
       try { return await r.json(); } catch { return null; }
     }
 
+    // Only a confirmed pre-delivery outage permits the secondary provider.
+    // A dropped reply or SMTP error can occur after the message was accepted.
     let ok = false;
+    let uncertain = true;
+    let backupAllowed = false;
 
-    if (!ok && WORKER_API) {
+    if (WORKER_API) {
       try {
         const r = await fetch(WORKER_API, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildApiPayload()),
+          method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildApiPayload()),
           signal: AbortSignal.timeout(15000)
         });
         const d = await readJson(r);
-        if (r.ok && d?.success === true) ok = true;
-      } catch (e) { console.warn('Worker API failed:', e); }
+        ok = r.ok && d?.success === true;
+        backupAllowed = r.status === 503 && d?.success === false;
+        uncertain = !backupAllowed && !(r.status >= 400 && r.status < 500 && d?.success === false);
+      } catch { /* No reliable acknowledgement. Keep the original text. */ }
     }
 
-    if (!ok && fallbackKey) {
+    if (backupAllowed && fallbackKey) {
+      uncertain = true;
       announce(window.I18N.__('form.retry'));
       try {
         const params = new URLSearchParams({
@@ -952,14 +959,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (form.querySelector('[name="botcheck"]')?.checked) params.append('botcheck', 'true');
         const r = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Accept': 'application/json' },
+          redirect: 'error', headers: { 'Accept': 'application/json' },
           body: params,
           signal: AbortSignal.timeout(15000)
         });
         const d = await readJson(r);
-        if (r.ok && d?.success === true) ok = true;
-        else console.warn('Web3Forms failed:', r.status, d && d.message);
-      } catch (e) { console.warn('Web3Forms failed:', e); }
+        ok = r.ok && d?.success === true;
+        uncertain = !(r.status < 500 && d?.success === false);
+      } catch { /* Never retry an unacknowledged delivery. */ }
     }
 
     if (ok) {
@@ -971,11 +978,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     setLoading(false);
-    track('contact_error', {stage: 'delivery'});
+    track('contact_error', {stage: uncertain ? 'unconfirmed' : 'delivery'});
     const draft = document.createElement('a');
     draft.textContent = 'contact@immeit.com';
     draft.dir = 'ltr';
     draft.href = 'mailto:contact@immeit.com';
+    if (uncertain) {
+      // Only offer a status enquiry. Do not send the original message twice.
+      draft.href += '?subject=' + encodeURIComponent('IMMEIT [' + ref + ']');
+      announce(window.I18N.__('form.unconfirmed').replace('{ref}', '\u2066' + ref + '\u2069'), draft);
+      return;
+    }
     // A long draft can exceed the limit of some email clients. Keep the
     // original fields in place and create the draft only on explicit click.
     draft.addEventListener('click', event => {

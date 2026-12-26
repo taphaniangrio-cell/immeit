@@ -39,13 +39,12 @@ L'apex `immeit.com` redirige (301) vers `www.immeit.com`.
 
 ## Formulaire de contact
 
-Le site est **100 % statique** : aucun PHP n'est exécuté. `script.js` essaie les
-fournisseurs dans l'ordre et retombe sur `mailto:` si aucun ne répond.
+Le site statique utilise un service principal et un secours. Un double clic ne déclenche qu’une demande. Un délai dépassé, une réponse illisible ou une erreur SMTP peuvent masquer un envoi réussi. Dans ce cas, le formulaire conserve le texte et propose de vérifier la réception avec la référence, sans retransmettre les coordonnées. Les refus de validation et de limitation de débit ne déclenchent pas le secours.
 
 | Ordre | Fournisseur | Configuration |
 |---|---|---|
 | 1 | Cloudflare Worker `immeit-contact` | `window.WORKER_API_URL` — envoi par la boîte mail AMEN (SMTP) avec le modèle de mail IMMEIT. Code sur la branche `cloudflare/contact-worker` |
-| 2 | Web3Forms | champ caché `access_key` — secours si le Worker échoue ; clé d'accès dans `index.html`, publique par conception (offre gratuite : 250 envois par mois) |
+| 2 | Web3Forms | champ caché `access_key` — secours uniquement si le Worker répond HTTP 503 avec `success: false` avant tout envoi, clé d'accès dans `index.html`, publique par conception (offre gratuite : 250 envois par mois) |
 | 3 | `mailto:` | Lien de secours, ouvre un brouillon sur demande |
 
 Le point d’entrée principal est défini en tête de `index.html` et le champ de secours dans le formulaire. Une même référence de demande accompagne les deux tentatives.
@@ -99,7 +98,7 @@ Pour la recette, ouvrir les liens directs des fiches dans les trois langues et v
 
 ## Recette et exploitation
 
-Le dernier contrôle demande Chrome et travaille sur une copie locale en mémoire. Les appels de mesure et de messagerie sont simulés. Le workflow site-checks vérifie les demandes de fusion et les envois. Pour bloquer une fusion sur échec, rendre ce contrôle obligatoire dans les règles du dépôt.
+Le dernier contrôle utilise Chrome par défaut. Pour Firefox et WebKit, installer les moteurs avec `node tools/node_modules/playwright-core/cli.js install firefox webkit`, puis définir la variable SITE_BROWSER à `firefox` ou `webkit`. Les trois moteurs sont vérifiés en intégration continue. Les appels de mesure et de messagerie sont simulés. Le workflow site-checks vérifie les demandes de fusion et les envois. Pour bloquer une fusion sur échec, rendre ce contrôle obligatoire dans les règles du dépôt.
 
 - Les pages portent une politique CSP générée automatiquement. Après tout changement de script intégré, régénérer les fichiers et relancer les contrôles.
 - CookieConsent 3.0.1 et sa licence sont dans vendor. Conserver le même nom de cookie lors des mises à jour et contrôler les trois parcours de consentement. Les événements personnalisés ne doivent jamais contenir de texte saisi. Examiner aussi la mesure améliorée dans la propriété Analytics.

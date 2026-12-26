@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
   <meta name="description" content="مواقع إلكترونية ومتاجر إلكترونية وتطبيقات مهنية ولوحات متابعة وأتمتة. اكتشف حلول IMMEIT الرقمية ومشاريعها المنجزة.">
@@ -16,7 +16,7 @@
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=158">
+  <link rel="stylesheet" href="/style.css?v=159">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <link rel="canonical" href="https://www.immeit.com/ar/developpement-web.html">
   <link rel="alternate" hreflang="fr" href="https://www.immeit.com/developpement-web.html">
@@ -81,7 +81,7 @@
   </script>
   <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
   <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
-  <script defer src="/consent.js?v=158"></script>
+  <script defer src="/consent.js?v=159"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">انتقل إلى المحتوى الرئيسي</a>
@@ -142,7 +142,7 @@
           <figure class="page-intro__frame web-hero__proof">
             <img src="/img/solutions/maintenance-kpi.webp"
                  srcset="/img/solutions/maintenance-kpi-720.webp 720w, /img/solutions/maintenance-kpi.webp 1440w"
-                 sizes="(max-width: 899px) 94vw, 55vw" width="1440" height="900" fetchpriority="high" decoding="async"
+                 sizes="(max-width: 46rem) calc(92.5vw - 1.7rem), 43vw" width="1440" height="900" fetchpriority="high" decoding="async"
                  alt="لوحة تحكم المسؤول في تطبيق التخطيط الموحّد للصيانة (Planning Unique Maintenance)، تعرض المؤشرات وحجم العمل الأسبوعي" data-i18n="web.hero.alt" data-i18n-attr="alt">
             <figcaption>
               <div class="web-hero__caption" id="web-hero-caption">
@@ -225,7 +225,7 @@
           <figure class="web-shot web-shot--primary">
             <img src="/img/solutions/maintenance-optimisation.webp"
                  srcset="/img/solutions/maintenance-optimisation-720.webp 720w, /img/solutions/maintenance-optimisation.webp 1440w"
-                 sizes="(max-width: 899px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async"
+                 sizes="auto, (max-width: 899px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async"
                  alt="شاشة توزيع حجم العمل تعرض فترات انخفاض القدرة والتأجيلات المقترحة وزر الاعتماد" data-i18n="web.maintenance.admin.alt" data-i18n-attr="alt">
             <figcaption>
               <span id="web-maintenance-admin-caption" data-i18n="web.maintenance.admin.preview">محاكاة حجم العمل واعتماد التأجيلات</span>
@@ -255,7 +255,7 @@
           <figure class="web-shot web-shot--primary">
             <img src="/img/solutions/demandes-equipe.webp"
                  srcset="/img/solutions/demandes-equipe-720.webp 720w, /img/solutions/demandes-equipe.webp 1440w"
-                 sizes="(max-width: 899px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async"
+                 sizes="auto, (max-width: 899px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async"
                  alt="واجهة إدارة الطلبات مع تفاصيل الإجازة وزرّي القبول والرفض" data-i18n="web.team.admin.alt" data-i18n-attr="alt">
             <figcaption>
               <span id="web-team-admin-caption" data-i18n="web.team.admin.preview">معالجة طلب إجازة</span>
@@ -285,7 +285,7 @@
           <figure class="web-shot web-shot--primary">
             <img src="/img/solutions/edition-sharepoint.webp"
                  srcset="/img/solutions/edition-sharepoint-720.webp 720w, /img/solutions/edition-sharepoint.webp 1440w"
-                 sizes="(max-width: 899px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async"
+                 sizes="auto, (max-width: 899px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async"
                  alt="محرّر ملف المتابعة على SharePoint مع صفوف الطلبات وخيارات التصفية وإضافة الصفوف" data-i18n="web.dashboard.admin.alt" data-i18n-attr="alt">
             <figcaption>
               <span id="web-dashboard-admin-caption" data-i18n="web.dashboard.admin.preview">تعديل ملف المتابعة على SharePoint</span>
@@ -317,7 +317,7 @@
             <div class="web-shot__devices">
               <img src="/img/apercu-site-immeit.webp"
                  srcset="/img/solutions/site-immeit-720.webp 720w, /img/apercu-site-immeit.webp 1440w"
-                 sizes="(max-width: 899px) 72vw, 50vw" width="1440" height="900" loading="lazy" decoding="async"
+                 sizes="auto, (max-width: 899px) 72vw, 50vw" width="1440" height="900" loading="lazy" decoding="async"
                  alt="الصفحة الرئيسية لموقع IMMEIT على الحاسوب" data-i18n="web.showcase.alt" data-i18n-attr="alt">
               <a class="web-shot__phone" href="/img/solutions/site-immeit-mobile.webp" target="_blank" rel="noopener"
                  aria-label="تكبير لقطة شاشة الهاتف" data-i18n="web.showcase.mobileOpen" data-i18n-attr="aria-label">
@@ -353,7 +353,7 @@
             </li>
           </ol>
         </div>
-        <img class="detail-feature__media reveal" src="/img/atelier-tableau-de-bord.webp" srcset="/img/atelier-tableau-de-bord-768.webp 768w, /img/atelier-tableau-de-bord.webp 1536w" sizes="(max-width: 760px) 100vw, 50vw" width="1536" height="1024" loading="lazy" decoding="async"
+        <img class="detail-feature__media reveal" src="/img/atelier-tableau-de-bord.webp" srcset="/img/atelier-tableau-de-bord-768.webp 768w, /img/atelier-tableau-de-bord.webp 1536w" sizes="auto, (max-width: 760px) 100vw, 50vw" width="1536" height="1024" loading="lazy" decoding="async"
              alt="فريق IMMEIT يراجع لوحة متابعة الصيانة خلال اجتماع" data-i18n="web.support.alt" data-i18n-attr="alt">
       </div>
     </section>
@@ -430,7 +430,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"إغلاق"}</script>
-  <script src="/i18n.js?v=158"></script>
-  <script src="/script.js?v=158"></script>
+  <script src="/i18n.js?v=159"></script>
+  <script src="/script.js?v=159"></script>
 </body>
 </html>

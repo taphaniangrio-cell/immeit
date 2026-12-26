@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const { parse, parseFragment } = require('parse5');
 const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-const assetVersion = 158;
+const assetVersion = 159;
 const origin = 'https://www.immeit.com';
 const langs = ['fr', 'en', 'ar'];
 const pages = {
@@ -27,8 +27,9 @@ function protect(html) {
   const hashes = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), ([,code]) =>
     "'sha256-" + require('node:crypto').createHash('sha256').update(code).digest('base64') + "'");
   const policy = [
-    "default-src 'self'", "base-uri 'none'", "object-src 'none'", "form-action 'none'",
+    "default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-src 'none'", "worker-src 'none'", "form-action 'none'",
     "script-src 'self' https://www.googletagmanager.com " + hashes.join(' '),
+    "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
     "connect-src 'self' https://immeit-contact.taphaniangrio.workers.dev https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
