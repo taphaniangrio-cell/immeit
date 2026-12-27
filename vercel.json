@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "immeit\\.com" }],
+      "destination": "https://www.immeit.com/:path*",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -27,7 +35,7 @@
         },
         {
           "key": "Strict-Transport-Security",
-          "value": "max-age=300"
+          "value": "max-age=2592000"
         }
       ]
     },
