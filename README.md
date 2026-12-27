@@ -1,41 +1,18 @@
 # IMMEIT — site vitrine
 
-Site statique (HTML, CSS et JavaScript, traductions prégénérées). Déploiement principal :
-**GitHub Pages** sur la branche `main`.
+Le site trilingue est publié sur **Vercel** à partir de la branche `main`. Le domaine et le DNS restent chez AMEN. La messagerie reste indépendante de la publication du site.
 
----
+## Déploiement et DNS
 
-## Branches
-
-| Branche | Rôle |
-|---|---|
-| `main` | **Source de vérité + site publié** par GitHub Pages. Ne contient que des fichiers statiques servables tels quels. |
-| `cloudflare/contact-worker` | Code du Worker `immeit-contact` qui envoie les messages du formulaire. Voir son `README.md`. |
-
----
-
-## DNS — configuration requise
-
-Le domaine est enregistré chez AMEN (`ns1/ns2.amenworld.com`) mais doit pointer
-vers GitHub Pages :
-
-| Type | Nom | Valeur |
+| Entrée | Valeur en production | TTL |
 |---|---|---|
-| `A` | `@` (apex) | `185.199.108.153` |
-| `A` | `@` (apex) | `185.199.109.153` |
-| `A` | `@` (apex) | `185.199.110.153` |
-| `A` | `@` (apex) | `185.199.111.153` |
-| `CNAME` | `www` | `taphaniangrio-cell.github.io` |
+| A de la racine | 216.150.1.1 | 300 s |
+| A de la racine | 216.150.16.1 | 300 s |
+| CNAME www | 5dddf70f6dfa8549.vercel-dns-016.com. | 300 s |
 
-GitHub émet et renouvelle automatiquement le certificat TLS pour `immeit.com` **et**
-`www.immeit.com`. `https_enforced` est actif : HTTP est redirigé vers HTTPS.
-L'apex `immeit.com` redirige (301) vers `www.immeit.com`.
+Dans le projet Vercel `immeit`, le domaine `immeit.com` renvoie un 301 vers `https://www.immeit.com` en conservant les chemins et paramètres. Vercel gère le renouvellement des deux certificats. HSTS vaut 30 jours sur www et 730 jours sur la redirection de la racine, sans includeSubDomains ni preload. Vérifier les valeurs recommandées dans le projet avant tout changement de DNS. Préserver les serveurs de noms, les enregistrements de messagerie et les autres applications. L’ancienne configuration GitHub Pages ne constitue plus une référence de production.
 
-> ⚠️ Ne pas remettre l'apex sur l'IP AMEN : le port 443 n'y est pas ouvert et le
-> navigateur expire en `ERR_CONNECTION_TIMED_OUT` (le HSTS force le passage direct
-> en HTTPS).
-
----
+La branche `cloudflare/contact-worker` contient le service de contact. Une mise à jour du site n’exige aucun redéploiement du Worker. Ne jamais déposer de secrets, rapports internes ou données commerciales dans le dépôt public.
 
 ## Formulaire de contact
 
@@ -90,7 +67,7 @@ Le français reste à la racine. Les versions anglaise et arabe sont publiées d
     npm test --prefix tools
     npm run test:browser --prefix tools
 
-Après modification des scripts ou du CSS, augmenter assetVersion dans tools/build-locales.cjs avant la génération. Inclure les HTML générés et sitemap.xml dans le commit. GitHub Pages sert directement ces fichiers. Les anciens liens engagements.html sont redirigés côté navigateur.
+Après modification des scripts ou du CSS, augmenter assetVersion dans tools/build-locales.cjs avant la génération. Inclure les HTML générés et sitemap.xml dans le commit. Vercel publie uniquement les fichiers sélectionnés par `tools/build-vercel.cjs` dans `dist`, avec les mentions d’hébergement et de confidentialité adaptées aux trois langues. Les anciens liens engagements.html sont redirigés côté navigateur.
 
 Pour la recette, ouvrir les liens directs des fiches dans les trois langues et vérifier le menu, le réglage des animations, le formulaire et les captures au clavier. Refaire les mesures de chargement sur les URL publiées.
 
@@ -102,17 +79,23 @@ Le dernier contrôle utilise Chrome par défaut. Pour Firefox et WebKit, install
 
 - Les pages portent une politique CSP générée automatiquement. Après tout changement de script intégré, régénérer les fichiers et relancer les contrôles.
 - CookieConsent 3.0.1 et sa licence sont dans vendor. Conserver le même nom de cookie lors des mises à jour et contrôler les trois parcours de consentement. Les événements personnalisés ne doivent jamais contenir de texte saisi. Examiner aussi la mesure améliorée dans la propriété Analytics.
-- Sur le serveur ou le frontal HTTPS, tester en préproduction les en-têtes nosniff, Permissions-Policy et CSP frame-ancestors. Vérifier les sous-domaines et la couverture TLS avant HSTS. Une balise HTML ne peut pas se substituer à ces en-têtes.
+- Exécuter `node tools/monitor.cjs` après la publication. Les en-têtes HTTP du site sont définis dans `vercel.json`. La redirection de la racine est gérée dans le projet Vercel.
 - Vérifier les liens directs, le zoom et la navigation clavier dans Chrome, Safari et Firefox, puis sur téléphone. Contrôler les confirmations avec un lecteur d’écran.
 - Après publication, relever les indicateurs de chargement par appareil, langue et marché. Vérifier les douze pages commerciales dans Search Console. Comparer chaque mois les demandes reçues, qualifiées et les devis acceptés, en excluant les tests et doublons.
 - Avec une boîte de recette autorisée, vérifier la réception réelle et le rapprochement des références. Le service de contact se publie séparément. En cas de régression, restaurer la dernière version vérifiée par un commit de rétablissement sur la branche concernée, puis rejouer la recette.
 
-## Publication
+## Publication et surveillance
 
-Le site est publié automatiquement à chaque `push` sur `main` :
+Avant publication, vérifier le diff, les tests et le répertoire généré par `node tools/build-vercel.cjs`. Utiliser une copie de travail propre. Après revue, publier la branche main. Vérifier le déploiement associé au commit sur Vercel puis les pages FR, EN et AR. En cas de régression du site, rétablir le dernier déploiement Vercel validé et corriger la branche main. Laisser le DNS et la messagerie inchangés.
 
-```bash
-git push origin main
-```
+Le [workflow de surveillance](https://github.com/taphaniangrio-cell/immeit/actions/workflows/monitor.yml) fonctionne sur demande et chaque demi-heure, à 17 et 47 minutes. Les horaires GitHub Actions sont indicatifs. Une exécution interroge les accueils, le certificat des deux domaines, la redirection, les en-têtes, le MX et la réponse OPTIONS du formulaire. Elle ne soumet aucun formulaire. Un certificat à dix jours ou moins de son échéance ou trois échecs du même contrôle font échouer le job. Tester les cas d’erreur hors ligne avec `node tools/monitor.cjs --self-test`.
 
-Statut du build : `gh api repos/taphaniangrio-cell/immeit/pages/builds/latest`
+- Contrôler les notifications GitHub Actions du compte responsable et les exécutions récentes. [GitHub peut suspendre le calendrier après 60 jours d’inactivité d’un dépôt public](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+- En cas d’alerte, vérifier le contrôle en échec depuis un autre réseau. Pour TLS, contrôler la configuration et le renouvellement dans Vercel. Pour un échec du formulaire, vérifier les métriques du Worker et la réception dans AMEN. Un contrôle OPTIONS ne confirme pas la livraison SMTP.
+- Après un incident, consigner la date, le service, la version restaurée et le résultat des contrôles dans le registre privé. Ne pas publier d’adresses de clients ni de messages dans les journaux.
+
+## Restauration isolée du service de contact
+
+Dans une copie séparée de la branche `cloudflare/contact-worker`, vérifier la révision attendue et exécuter `node test.mjs` avec Node 22.15 ou ultérieur compatible. Le test remplace les sockets Cloudflare par un serveur fictif. Il n’utilise ni compte de production ni authentifiants réels.
+
+En cas de régression confirmée du Worker, identifier le dernier déploiement sain et vérifier la compatibilité de ses liaisons, de la configuration SMTP et du limiteur. Utiliser la [procédure de retour arrière de Cloudflare](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/) après validation de l’intervention. Contrôler ensuite la réponse OPTIONS puis la réception d’un essai autorisé. Éviter de rejouer un message dont la livraison est incertaine. Ne jamais utiliser un changement du MX comme solution à une erreur applicative.

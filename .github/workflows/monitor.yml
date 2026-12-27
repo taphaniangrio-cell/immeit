@@ -1,0 +1,28 @@
+name: Surveillance IMMEIT
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/monitor.yml
+      - tools/monitor.cjs
+permissions:
+  contents: read
+concurrency:
+  group: immeit-monitor
+  cancel-in-progress: false
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier le site, les certificats et le contact sans envoi
+        run: node tools/monitor.cjs
