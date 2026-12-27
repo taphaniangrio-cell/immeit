@@ -2,7 +2,7 @@
 
 Reçoit le formulaire de https://www.immeit.com sur `POST /api/contact` et envoie le message,
 avec le modèle de mail IMMEIT, par la boîte AMEN `demandes-p2m@immeit.com`
-(`smtp-fr.securemail.pro`, port 465). En cas d'échec, le site passe sur Web3Forms, puis sur `mailto:`.
+(`smtp-fr.securemail.pro`, port 465). Le site ne tente un envoi de secours via Web3Forms que si le Worker répond HTTP 503 avec `success: false` avant tout envoi. Si la réponse est perdue ou si le serveur SMTP signale une erreur, vérifier la référence dans la boîte de réception avant toute nouvelle tentative pour éviter un doublon.
 
 En ligne : https://immeit-contact.taphaniangrio.workers.dev/api/contact
 
@@ -61,5 +61,5 @@ npx wrangler deploy
 
 ## Si le mot de passe de la boîte change
 
-Le Worker ne peut plus envoyer et le site passe sur Web3Forms. Pour le remettre à jour, connecter Wrangler
+En cas de refus SMTP, le Worker signale une erreur et le site ne renvoie pas automatiquement la demande. Pour rétablir le service, connecter Wrangler
 puis lancer `saisir-mot-de-passe.ps1`.
