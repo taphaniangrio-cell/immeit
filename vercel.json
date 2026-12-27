@@ -1,14 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "immeit\\.com" }],
-      "destination": "https://www.immeit.com/:path*",
-      "statusCode": 301
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
