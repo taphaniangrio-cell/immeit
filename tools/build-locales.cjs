@@ -6,6 +6,7 @@ const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const assetVersion = 159;
 const origin = 'https://www.immeit.com';
 const langs = ['fr', 'en', 'ar'];
+const ogLocale = {fr:'fr_FR', en:'en_GB', ar:'ar_SA'};
 const pages = {
   'index.html': '', 'methodes-maintenance.html': 'mm.', 'developpement-web.html': 'web.',
   'climatisation.html': 'clim.', 'mentions-legales.html': 'legal.',
@@ -77,7 +78,7 @@ function render(source, file, l) {
   const title = plain(t[prefix+'meta.title']), desc = plain(t[prefix+'meta.description']);
   const here = origin + url(l,file);
   const meta = {language:l,description:desc,'og:title':title,'twitter:title':title,
-    'og:description':desc,'twitter:description':desc,'og:image:alt':title,'og:url':here};
+    'og:description':desc,'twitter:description':desc,'og:image:alt':title,'og:url':here,'og:locale':ogLocale[l]};
   const edits = [];
   const replace = (loc,value) => edits.push([loc.startOffset,loc.endOffset,value]);
   const inside = (loc,value) => edits.push([loc.startTag.endOffset,loc.endTag.startOffset,value]);

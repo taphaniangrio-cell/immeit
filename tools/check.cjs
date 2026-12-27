@@ -40,6 +40,9 @@ for (const lang of langs) {
       }
       assert.equal(meta('twitter:title'),one('title').contentText);
       assert.equal(meta('og:title'),one('title').contentText);
+      assert.equal(meta('og:url'),canon);
+      assert.deepEqual(nodes.filter(n=>n.property==='og:locale').map(n=>n.content),
+        [{fr:'fr_FR',en:'en_GB',ar:'ar_SA'}[lang]],path+' Open Graph locale');
       const schema = nodes.filter(n=>n.type==='application/ld+json').map(n=>JSON.parse(n.contentText));
       assert(schema.length);
       if (!index) schema.find(n=>n['@type']==='FAQPage').mainEntity.forEach((q,i)=>assert.equal(q.name,messages['faq.q'+(i+1)]));
