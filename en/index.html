@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=159">
+  <link rel="stylesheet" href="/style.css?v=161">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
    <script>
     // --- Configuration du formulaire de contact -----------------------------
@@ -260,7 +260,7 @@
   </script>
   <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
   <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
-  <script defer src="/consent.js?v=159"></script>
+  <script defer src="/consent.js?v=161"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to main content</a>
@@ -281,11 +281,6 @@
         <li><a href="#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
-        <button type="button" class="motion-control" hidden aria-label="Reduce motion" aria-pressed="false" data-i18n="nav.motion" data-i18n-attr="aria-label">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
-            <circle cx="15" cy="12" r="6"/><path class="motion-lines" d="M3 7h4M1 12h5M3 17h4"/><path class="motion-stop" d="M3 3l18 18"/>
-          </svg>
-        </button>
         <div class="lang-switcher" role="group" aria-label="Language" data-i18n="nav.language" data-i18n-attr="aria-label">
           <a href="/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
           <a href="/en/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
@@ -875,10 +870,10 @@
           <label for="message" data-i18n="form.message">Message</label>
           <span id="messageHint" hidden data-i18n="request.location">Please tell us your town or city and the type of premises. No street address is needed.</span>
           <span id="messageLimit" class="sr-only" data-i18n="form.limit">10 to 2,000 characters</span>
-          <span class="form__char-counter" id="charCounter" aria-hidden="true">2000</span>
+          <span class="form__char-counter" id="charCounter"><span class="sr-only" data-i18n="form.remaining">Characters remaining</span> <span id="charCountValue">2000</span></span>
+          <span class="sr-only" id="charCountNotice" role="status" aria-atomic="true"></span>
           <span class="form__error" id="messageError"></span>
         </div>
-        <div class="form__info"><span data-i18n="form.info">IMMEIT uses your details to respond to your enquiry. Your phone number is optional.</span> <a href="/en/politique-confidentialite.html" data-i18n="footer.privacy">Privacy policy</a></div>
         <div id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
         <div class="form__foot">
           <span class="form__note" data-i18n="form.requiredNote">* Required fields</span>
@@ -961,8 +956,8 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script id="messages" type="application/json">{"web.maintenance.title":"Planning Unique Maintenance","web.team.title":"Team scheduling","web.dashboard.title":"Operations dashboard","web.showcase.title":"IMMEIT company website","services.preview.close":"Close","request.demo":"Demo","request.maintenance":"Maintenance assessment","request.air":"Air conditioning quotation","toast.firstname":"Enter your first name","validation.firstname.required":"First name must contain at least 2 characters","validation.firstname.max":"First name cannot exceed 50 characters","toast.lastname":"Enter your surname","validation.lastname.required":"Last name must contain at least 2 characters","validation.lastname.max":"Last name cannot exceed 50 characters","toast.email":"Enter your email address","validation.email.invalid":"Invalid email (e.g., name@domain.com)","validation.phone.invalid":"Invalid phone number","toast.subject":"Enter a subject","validation.subject.max":"Subject cannot exceed 185 characters","toast.message":"Enter your message","validation.message.required":"Message must contain at least 10 characters","validation.message.max":"Message cannot exceed 2000 characters","form.sending":"Sending...","form.send":"Send","form.subject":"Subject","form.retry":"Trying the backup service…","toast.success":"Message sent successfully! We will respond within 24 working hours.","form.unconfirmed":"Delivery not confirmed. Before resending, check whether we received your message by quoting reference {ref} in an email to ","form.firstname":"First name","form.lastname":"Last name","form.email":"Email","form.phone":"Phone","form.copy":"Delivery failed. Your message is still in the form. Please email it to "}</script>
-  <script defer src="/i18n.js?v=159"></script>
-  <script defer src="/script.js?v=159"></script>
+  <script id="messages" type="application/json">{"web.maintenance.title":"Planning Unique Maintenance","web.team.title":"Team scheduling","web.dashboard.title":"Operations dashboard","web.showcase.title":"IMMEIT company website","services.preview.close":"Close","request.demo":"Demo","request.maintenance":"Maintenance assessment","request.air":"Air conditioning quotation","toast.firstname":"Enter your first name","validation.firstname.required":"First name must contain at least 2 characters","validation.firstname.max":"First name cannot exceed 50 characters","toast.lastname":"Enter your surname","validation.lastname.required":"Last name must contain at least 2 characters","validation.lastname.max":"Last name cannot exceed 50 characters","toast.email":"Enter your email address","validation.email.invalid":"Invalid email (e.g., name@domain.com)","validation.phone.invalid":"Invalid phone number","toast.subject":"Enter a subject","validation.subject.max":"Subject cannot exceed 185 characters","toast.message":"Enter your message","validation.message.required":"Message must contain at least 10 characters","validation.message.max":"Message cannot exceed 2000 characters","form.limitReached":"You have reached the character limit.","form.remaining":"Characters remaining","form.sending":"Sending...","form.send":"Send","form.subject":"Subject","form.retry":"Trying the backup service…","toast.success":"Message sent successfully! We will respond within 24 working hours.","form.unconfirmed":"Delivery not confirmed. Before resending, check whether we received your message by quoting reference {ref} in an email to ","form.firstname":"First name","form.lastname":"Last name","form.email":"Email","form.phone":"Phone","form.copy":"Delivery failed. Your message is still in the form. Please email it to "}</script>
+  <script defer src="/i18n.js?v=161"></script>
+  <script defer src="/script.js?v=161"></script>
 </body>
 </html>

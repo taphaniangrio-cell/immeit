@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const { parse, parseFragment } = require('parse5');
 const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-const assetVersion = 159;
+const assetVersion = 161;
 const origin = 'https://www.immeit.com';
 const langs = ['fr', 'en', 'ar'];
 const ogLocale = {fr:'fr_FR', en:'en_GB', ar:'ar_SA'};

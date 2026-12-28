@@ -3031,6 +3031,7 @@ html #cc-main {
     max-width: calc(48.8em + clamp(.8rem, 1.35vw, 1.45rem) + 3px);
   }
   #outils .tools__note { max-width: 78ch; text-align: start; text-wrap: pretty; }
+  #outils .tools__note:lang(fr) { max-width: 56em; text-wrap: balance; }
   #maintenance-contact-title + .band__text:lang(fr) {
     font-size: min(1.74cqi, 1.125rem);
     font-stretch: 95%;

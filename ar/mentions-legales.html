@@ -34,7 +34,7 @@
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=159">
+  <link rel="stylesheet" href="/style.css?v=161">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
   <script type="application/ld+json">
   {
@@ -53,7 +53,7 @@
   </script>
   <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
   <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
-  <script defer src="/consent.js?v=159"></script>
+  <script defer src="/consent.js?v=161"></script>
 </head>
 <body data-static-meta>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">انتقل إلى المحتوى الرئيسي</a>
@@ -74,11 +74,6 @@
         <li><a href="/ar/#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">تواصلوا معنا</a></li>
       </ul>
       <div class="nav__actions">
-        <button type="button" class="motion-control" hidden aria-label="تقليل الحركة" aria-pressed="false" data-i18n="nav.motion" data-i18n-attr="aria-label">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
-            <circle cx="15" cy="12" r="6"/><path class="motion-lines" d="M3 7h4M1 12h5M3 17h4"/><path class="motion-stop" d="M3 3l18 18"/>
-          </svg>
-        </button>
         <div class="lang-switcher" role="group" aria-label="اللغة" data-i18n="nav.language" data-i18n-attr="aria-label">
           <a href="/mentions-legales.html" lang="fr" hreflang="fr" aria-label="Français">FR</a>
           <a href="/en/mentions-legales.html" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -103,8 +98,7 @@
     <div class="detail-section surface-light">
       <div class="container document-layout">
         <aside class="document-aside">
-          <nav class="document-index" aria-labelledby="document-index-title">
-            <p id="document-index-title" data-i18n="document.navigation">في هذه الصفحة</p>
+          <nav class="document-index" aria-label="فهرس الصفحة" data-i18n="document.navigation" data-i18n-attr="aria-label">
             <ul role="list">
               <li><a href="#editeur" data-i18n="legal.editeur">ناشر الموقع</a></li>
               <li><a href="#hebergeur" data-i18n="legal.hebergeur">استضافة الموقع</a></li>
@@ -214,7 +208,7 @@
   </button>
 
   <script id="messages" type="application/json">{"services.preview.close":"إغلاق"}</script>
-  <script src="/i18n.js?v=159"></script>
-  <script src="/script.js?v=159"></script>
+  <script src="/i18n.js?v=161"></script>
+  <script src="/script.js?v=161"></script>
 </body>
 </html>

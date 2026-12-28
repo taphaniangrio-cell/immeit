@@ -698,6 +698,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const submitLabel = submitBtn.querySelector('.btn__text');
 
   const charCounter = document.getElementById('charCounter');
+  const charCountValue = document.getElementById('charCountValue');
+  const charCountNotice = document.getElementById('charCountNotice');
+  let countTimer;
   const MAX_CHARS = messageInput.maxLength;
   const status = document.getElementById('formStatus');
   const request = new URLSearchParams(location.search).get('request');
@@ -843,7 +846,20 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateCharCounter() {
     if (!charCounter) return;
     const remaining = MAX_CHARS - messageInput.value.length;
-    charCounter.textContent = remaining;
+    (charCountValue || charCounter).textContent = remaining;
+    // Keep the count readable at any time. Announce only near the limit, after a pause.
+    clearTimeout(countTimer);
+    if (charCountNotice) {
+      charCountNotice.textContent = '';
+      if (remaining <= 100) {
+        countTimer = setTimeout(() => {
+          if (document.activeElement !== messageInput || messageInput.readOnly) return;
+          charCountNotice.textContent = remaining === 0
+            ? window.I18N.__('form.limitReached')
+            : window.I18N.__('form.remaining') + ' ' + remaining;
+        }, 800);
+      }
+    }
     charCounter.classList.remove('form__char-counter--warn', 'form__char-counter--danger');
     if (remaining <= 20) charCounter.classList.add('form__char-counter--danger');
     else if (remaining <= 100) charCounter.classList.add('form__char-counter--warn');

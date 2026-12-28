@@ -101,6 +101,22 @@ async function check(browser, language) {
     await page.goto(base+file);
     assert.equal(await page.locator('script[src*="googletagmanager"]').count(),files.indexOf(file)<4 ? 1 : 0);
   }
+  await page.goto(base + '#contact');
+  const message = page.locator('#message');
+  const notice = page.locator('#charCountNotice');
+  const labels = JSON.parse(fs.readFileSync('locales/'+language+'.json','utf8'));
+  assert.equal(await page.locator('#charCounter .sr-only').textContent(),labels['form.remaining']);
+  await message.fill('x'.repeat(1980));
+  assert.equal(await page.locator('#charCountValue').textContent(),'20');
+  await page.waitForFunction(text=>document.querySelector('#charCountNotice').textContent===text,labels['form.remaining']+' 20');
+  await message.fill('x'.repeat(1999));
+  await message.fill('x'.repeat(2000));
+  await page.waitForFunction(text=>document.querySelector('#charCountNotice').textContent===text,labels['form.limitReached']);
+  await message.fill('');
+  assert.equal(await notice.textContent(),'');
+  assert.equal(await page.locator('#charCountValue').textContent(),'2000');
+  assert.equal(posts.length,0);
+
   const ambiguous = ['smtp','lost','invalid-json','lost-backup'];
   for (const scenarioName of ['empty','success','backup','failure','limited','denied','invalid',...ambiguous]) {
     scenario = scenarioName;

@@ -43,7 +43,7 @@
   <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-usine.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-usine-860.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=159">
+  <link rel="stylesheet" href="/style.css?v=161">
   <script defer src="/vendor/gsap-3.13.0.min.js"></script>
    <script>
     // --- Configuration du formulaire de contact -----------------------------
@@ -275,7 +275,7 @@
   </script>
   <link rel="stylesheet" href="/vendor/cookieconsent-3.0.1/consent.css">
   <script defer src="/vendor/cookieconsent-3.0.1/consent.umd.js"></script>
-  <script defer src="/consent.js?v=159"></script>
+  <script defer src="/consent.js?v=161"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Aller au contenu principal</a>
@@ -296,11 +296,6 @@
         <li><a href="#contact" class="nav__link nav__link--cta" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
-        <button type="button" class="motion-control" hidden aria-label="Réduire les animations" aria-pressed="false" data-i18n="nav.motion" data-i18n-attr="aria-label">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
-            <circle cx="15" cy="12" r="6"/><path class="motion-lines" d="M3 7h4M1 12h5M3 17h4"/><path class="motion-stop" d="M3 3l18 18"/>
-          </svg>
-        </button>
         <div class="lang-switcher" role="group" aria-label="Langue" data-i18n="nav.language" data-i18n-attr="aria-label">
           <a href="/" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
           <a href="/en/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -890,10 +885,10 @@
           <label for="message" data-i18n="form.message">Message</label>
           <span id="messageHint" hidden data-i18n="request.location">Indiquez votre ville et le type de local, sans préciser votre adresse.</span>
           <span id="messageLimit" class="sr-only" data-i18n="form.limit">10 à 2 000 caractères</span>
-          <span class="form__char-counter" id="charCounter" aria-hidden="true">2000</span>
+          <span class="form__char-counter" id="charCounter"><span class="sr-only" data-i18n="form.remaining">Caractères restants</span> <span id="charCountValue">2000</span></span>
+          <span class="sr-only" id="charCountNotice" role="status" aria-atomic="true"></span>
           <span class="form__error" id="messageError"></span>
         </div>
-        <div class="form__info"><span data-i18n="form.info">IMMEIT utilise vos informations pour répondre à votre demande. Le téléphone est facultatif.</span> <a href="/politique-confidentialite.html" data-i18n="footer.privacy">Politique de confidentialité</a></div>
         <div id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
         <div class="form__foot">
           <span class="form__note" data-i18n="form.requiredNote">* Champs obligatoires</span>
@@ -976,8 +971,8 @@
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg>
   </button>
 
-  <script id="messages" type="application/json">{"web.maintenance.title":"Planning Unique Maintenance","web.team.title":"Planning d’équipe","web.dashboard.title":"Tableau de bord d’activité","web.showcase.title":"Site vitrine IMMEIT","services.preview.close":"Fermer","request.demo":"Démo","request.maintenance":"Diagnostic de maintenance","request.air":"Devis de climatisation","toast.firstname":"Veuillez saisir votre prénom","validation.firstname.required":"Le prénom doit contenir au moins 2 caractères","validation.firstname.max":"Le prénom ne peut pas dépasser 50 caractères","toast.lastname":"Veuillez saisir votre nom","validation.lastname.required":"Le nom doit contenir au moins 2 caractères","validation.lastname.max":"Le nom ne peut pas dépasser 50 caractères","toast.email":"Veuillez indiquer votre adresse e-mail","validation.email.invalid":"Adresse e-mail invalide (ex. : nom@domaine.com)","validation.phone.invalid":"Numéro de téléphone invalide","toast.subject":"Veuillez indiquer le sujet","validation.subject.max":"Le sujet ne peut pas dépasser 185 caractères","toast.message":"Veuillez rédiger votre message","validation.message.required":"Le message doit contenir au moins 10 caractères","validation.message.max":"Le message ne peut pas dépasser 2000 caractères","form.sending":"Envoi en cours...","form.send":"Envoyer","form.subject":"Sujet","form.retry":"Nouvelle tentative via le service de secours…","toast.success":"Message envoyé avec succès ! Nous vous répondrons sous 24 heures ouvrées.","form.unconfirmed":"Envoi non confirmé. Avant de renvoyer votre demande, vérifiez sa réception en indiquant la référence {ref} à ","form.firstname":"Prénom","form.lastname":"Nom","form.email":"Adresse e-mail","form.phone":"Téléphone","form.copy":"L’envoi a échoué. Votre message reste dans le formulaire. Envoyez-le à "}</script>
-  <script defer src="/i18n.js?v=159"></script>
-  <script defer src="/script.js?v=159"></script>
+  <script id="messages" type="application/json">{"web.maintenance.title":"Planning Unique Maintenance","web.team.title":"Planning d’équipe","web.dashboard.title":"Tableau de bord d’activité","web.showcase.title":"Site vitrine IMMEIT","services.preview.close":"Fermer","request.demo":"Démo","request.maintenance":"Diagnostic de maintenance","request.air":"Devis de climatisation","toast.firstname":"Veuillez saisir votre prénom","validation.firstname.required":"Le prénom doit contenir au moins 2 caractères","validation.firstname.max":"Le prénom ne peut pas dépasser 50 caractères","toast.lastname":"Veuillez saisir votre nom","validation.lastname.required":"Le nom doit contenir au moins 2 caractères","validation.lastname.max":"Le nom ne peut pas dépasser 50 caractères","toast.email":"Veuillez indiquer votre adresse e-mail","validation.email.invalid":"Adresse e-mail invalide (ex. : nom@domaine.com)","validation.phone.invalid":"Numéro de téléphone invalide","toast.subject":"Veuillez indiquer le sujet","validation.subject.max":"Le sujet ne peut pas dépasser 185 caractères","toast.message":"Veuillez rédiger votre message","validation.message.required":"Le message doit contenir au moins 10 caractères","validation.message.max":"Le message ne peut pas dépasser 2000 caractères","form.limitReached":"Vous avez atteint la limite de caractères.","form.remaining":"Caractères restants","form.sending":"Envoi en cours...","form.send":"Envoyer","form.subject":"Sujet","form.retry":"Nouvelle tentative via le service de secours…","toast.success":"Message envoyé avec succès ! Nous vous répondrons sous 24 heures ouvrées.","form.unconfirmed":"Envoi non confirmé. Avant de renvoyer votre demande, vérifiez sa réception en indiquant la référence {ref} à ","form.firstname":"Prénom","form.lastname":"Nom","form.email":"Adresse e-mail","form.phone":"Téléphone","form.copy":"L’envoi a échoué. Votre message reste dans le formulaire. Envoyez-le à "}</script>
+  <script defer src="/i18n.js?v=161"></script>
+  <script defer src="/script.js?v=161"></script>
 </body>
 </html>
